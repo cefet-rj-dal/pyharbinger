@@ -354,6 +354,20 @@ congelar 7 arquivos `*_ref.json`, pareados com **7 guards R-free** em `tests/tes
 - `datasets`: checksums elemento-a-elemento dos 4 conjuntos embarcados (`examples_*`).
 Atualizado `develop/parity.md` §4/§7. **Próximo:** M2 (exemplos 1:1 com plots) → M6 (auditoria de crédito) → M4 (Beta `0.17.0`).
 
+## M3 — Paridade formal R↔Python retroativa (`develop/parity/` + `tests/test_quality_*`) (2026-11-28, branch `milestone-m3-parity`)
+Espelha o M3 do `pytspredit` e `pydaltoolbox`. Criados 7 geradores R (`pkgload::load_all` sobre R
+`harbinger 2.2.757` limpo, sem os 7 pacotes removidos) → 7 JSONs congelados em `develop/parity/`
++ 7 guards **R-free** em `tests/test_quality_<fam>.py` (**63 testes de paridade verdes**, 381 no
+total, `ruff` limpo):
+- `core`: `mas`, desvios L1/L2/Huber, 6 filtros, seleção `firstgroup`/`highgroup`, `HarEval` + `HarEvalSoft`.
+- `anomalies`: 15 detectores (`fft`, `histogram`, `fbiad`, `fft_sma`, `wavelet`, `emd`, `rtad`, `ml_knn` exatos 10/10; `garch` SoftED-F1 exato 8.6722; `fft_*` e `arima`/`remd` por SoftED-F1).
+- `changepoints`: 13 detectores (`page_hinkley`, `cf_lr`, `scp`, `joinpoint`, `chow`, `gft`, `cf_arima`, `cf_ets`, `bocpd`, `garch` exatos; `amoc`/`binseg`/`pelt` por SoftED-F1).
+- `clustering_mv`: `HanctDtw` (`seq=1` e `seq=4` exatos 10/10), `HmuPca`, `HancMl` (`ClaKnn`).
+- `symbolic_mp`: `TransSax`/`TransXsax`, `HmoSax`/`HmoXsax`/`HdisSax` (3/3 exatos), `HdisMp` nativo Keogh++ (10/10 exato + SoftED-F1).
+- `ensemble_online`: `HarEnsemble`, `HarOnlineSession`, `HarStreamEval`.
+- `datasets`: checksums elemento-a-elemento de `examples_anomalies`, `examples_changepoints`, `examples_motifs` e `examples_harbinger`.
+`parity.md` §4 e §7 atualizados.
+
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** **`0.16.0` PUBLICADA no PyPI** e mesclada em `main` (fecha **100% do Ciclo 2**
   com `HanrWavelet` 0.12.0 + EMD 0.13.0 + Matrix Profile Keogh++ 0.14.0 + GARCH++ 0.15.0 +
