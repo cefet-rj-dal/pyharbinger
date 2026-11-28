@@ -19,9 +19,9 @@ dependência pesada nova:
 R `harbinger` master em **2.2.757** (pushed) largou 7 pacotes (`strucchange`, `ocp`, `forecast`,
 `hht`, `tsmp`, `rugarch`, `dtwclust`).
 Próximo trabalho: concluir a trilha de **Maturidade / Beta (`0.17.0`)** — **M3 (paridade formal:
-7 geradores `develop/parity/*.R` + 7 guards `tests/test_quality_*.py`, 63 testes) ✅ FEITO** na
-branch `milestone-m3-parity`; restam **M2 (exemplos 1:1 com plots)**, **M6 (auditoria de crédito
-Py+R)** e **M4 (metadados Beta)** → **1.0.0**, conforme `planejamento.md`.
+7 geradores `develop/parity/*.R` + 7 guards R-free `tests/test_quality_*.py`, 63 testes) ✅ FEITO
+e mesclado na `main`** (sem branches abertas); restam **M2 (exemplos 1:1 com plots)**, **M6
+(auditoria de crédito Py+R)** e **M4 (metadados Beta)** → **1.0.0**, conforme `planejamento.md`.
 
 PRINCÍPIOS (confirme em poucas linhas e siga)
 - Python = releitura canônica / R = backport; **incrementar métodos ++ + reduzir dependência**
