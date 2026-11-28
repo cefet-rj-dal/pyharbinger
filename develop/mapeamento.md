@@ -63,7 +63,7 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 | `hanct_kmeans.R` | `HanctKmeans` | k-means sklearn (anomalia seq=1 / discord seq>1) | ✅ |
 | `hanc_ml.R` | `HancMl` | classificador pydaltoolbox/sklearn (caminho multivariado) | ✅ |
 | `hmu_pca.R` | `HmuPca` | PCA sklearn (🐞 bug do R corrigido — ver parity.md) | ✅ |
-| `hanct_dtw.R` | `HanctDtw` | DTW (`dtwclust` no R → `dtaidistance`/`tslearn`) | 🧩 `[dtw]` |
+| `hanct_dtw.R` | `HanctDtw` | DTW + DBA nativo em NumPy puro (Sakoe-Chiba + DTW real no `detect`; zero dep externa) | ✅ ➕ (paridade exata 10/10 com R nativo `dtw_native.R`) |
 
 ## Motif / discord (simbólico + matrix profile)
 | R | Python | Backend | Status |

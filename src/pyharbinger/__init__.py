@@ -38,7 +38,7 @@ from .changepoint import (
     HcpScp,
 )
 from .classification import HancMl
-from .clustering import HanctKmeans
+from .clustering import HanctDtw, HanctKmeans
 from .decomposition import HanrEmd, HanrRemd, HanrRtad, HanrWavelet
 from .ensemble import HarEnsemble, HarEnsembleFuzzy
 from .evaluation import HarEval, HarEvalSoft
@@ -81,10 +81,11 @@ from .utils import (
     mas,
 )
 
-__version__ = "0.15.0"
+__version__ = "0.16.0"
 
 __all__ = [
     "HancMl",
+    "HanctDtw",
     "HanctKmeans",
     "HanrArima",
     "HanrEmd",

@@ -77,7 +77,12 @@ sem torch e sem duplicar esses modelos. Demais famílias a refinar.
    `examples_changepoints` (**2.6444 > R `rugarch` 2.3733**). Backport R concluído (`2.2.747`,
    pushed): motor `garch_native.R` idêntico ao Python (**8.6722** / **2.6444**) e `rugarch` 100%
    removido de DESCRIPTION/NAMESPACE.
-8. 🚧 **DTW** — `HanctDtw`, avaliar nativo vs extra `[dtw]` (`dtaidistance`/`tslearn`). Próximo marco.
+8. ✅ **DTW (0.16.0) — FECHA O CICLO 2!** — `HanctDtw`, **100% nativo em NumPy** (DTW +
+   banda de Sakoe-Chiba + centroides DBA de Petitjean et al. 2011; zero dep externa, sem extra
+   `[dtw]`). Usa DTW real tanto no `fit` quanto no `detect` (corrige o fallback Euclidiano do R
+   legado). **Paridade R↔Python EXATA 10/10** em `seq=1` (4.7341) e `seq=4` (2.4143) contra o
+   backport R nativo (`dtw_native.R`, `2.2.757`, **`dtwclust` 100% removido**).
+   **→ Ciclo 2 FECHADO com ZERO dependência externa nova no Python e 7 pacotes removidos no R!**
 ### Fechamento
 10. ⬜ **Maturidade (espelhar pydaltoolbox/pytspredit)** — promover as checagens asseridas para
     `develop/parity/<fam>.R` + `tests/test_quality_*` (R-free); auditoria de crédito Py+R

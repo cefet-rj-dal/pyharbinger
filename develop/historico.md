@@ -326,13 +326,25 @@ verdes. **Backport R concluído (`2.2.747`, pushed):** motor `garch_native.R` em
 e **`rugarch` 100% removido** de DESCRIPTION/NAMESPACE. Versões 0.14.0→0.15.0 (branch
 `milestone-garch` publicada). **Próximo:** DTW (`HanctDtw`) — fecha o Ciclo 2!
 
+## M25 — Ciclo 2 FECHADO: DTW+DBA nativo (`HanctDtw`) em NumPy puro (0.16.0, 2026-11-28, branch `milestone-dtw`)
+`src/pyharbinger/clustering.py`: implementa **`HanctDtw`** **100% nativo em NumPy** (zero dep
+`dtaidistance`/`tslearn`, sem extra `[dtw]`): distância DTW com banda opcional de Sakoe-Chiba
+(Sakoe & Chiba 1978; Berndt & Clifford 1994), inicialização determinística por quantis das médias
+de janela e atualização de centroides via **DBA** (*DTW Barycenter Averaging*, Petitjean et al.
+2011). Usa distância DTW real tanto no `fit` quanto no `detect` (corrigindo o fallback Euclidiano
+do `hanct_dtw.R` legado). **Backport R concluído (`2.2.757`):** `R/dtw_native.R` + `R/hanct_dtw.R`,
+**paridade R↔Python EXATA 10/10** em `examples_anomalies` para `seq=1` (SoftED-F1 **4.7341**) e
+`seq=4` (**2.4143**), e **`dtwclust` 100% removido** de DESCRIPTION/NAMESPACE. `test_clustering.py`
+expandido (+17 testes), notebook `anomaly/05-dtw` compilado, ruff + pytest + build + twine verdes.
+Versões 0.15.0→0.16.0. **Ciclo 2 100% FECHADO!** Próximo passo: **Fechamento / Maturidade (Beta)**
+conforme `planejamento.md` item 10.
+
 ## Estado atual (o resto está em `planejamento.md`)
-- **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); `milestone-emd` (**0.13.0**), `milestone-mp`
-  (**0.14.0**, nativo) e `milestone-garch` (**0.15.0**, nativo) concluídas. Zero deps pesadas novas
-  no Ciclo 2 inteiro até aqui! Deep (`HanAutoencoder`/`HcpWaypoint`) concluído em `pydaltoolboxdp 0.6.0`.
-- **Cobertura:** Ciclo 1 **FECHADO** (0.11.0); Ciclo 2 com ✅ `HanrWavelet` (0.12.0) + ✅ família EMD
-  (0.13.0) + ✅ Matrix Profile Keogh++ (0.14.0) + ✅ GARCH++ (`HanrGarch`/`HcpGarch`, 0.15.0) + ✅
-  Deep externo (`pydaltoolboxdp`). **Falta só DTW (`HanctDtw`)** para fechar o Ciclo 2!
-- **R harbinger:** master em **2.2.747** (pushed); largou `strucchange`, `ocp`, `forecast`, `hht`,
-  `tsmp` **e `rugarch`**; ainda importa apenas `changepoint`, `wavelets` e `dtwclust`. CRAN = Eduardo.
+- **pyharbinger:** `main` em **0.12.0**; branches `milestone-emd` (**0.13.0**), `milestone-mp`
+  (**0.14.0**), `milestone-garch` (**0.15.0**) e `milestone-dtw` (**0.16.0**) fecham **100% do
+  Ciclo 2** com **ZERO dependência pesada nova**! Deep concluído externamente em `pydaltoolboxdp 0.6.0`.
+- **Cobertura:** **Ciclo 1 + Ciclo 2 100% FECHADOS.** Próximo: item 10 (Maturidade / Beta) → 1.0.0.
+- **R harbinger:** master em **2.2.757**; largou `strucchange`, `ocp`, `forecast`, `hht`, `tsmp`,
+  `rugarch` **e `dtwclust`** (restam apenas `changepoint` e `wavelets` de pacotes externos de
+  algoritmo). CRAN = Eduardo.
 - `main` é a única branch de código (os `milestone-*` já mesclados foram apagados).

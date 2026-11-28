@@ -19,9 +19,12 @@ ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico
   NumPy/SciPy** (sem `arch`), ARMA(1,1)-GARCH(1,1) MLE: `HanrGarch` **8.6722** > R `rugarch`
   **8.0372**; `HcpGarch++` **2.6444** > R `rugarch` **2.3733**. Backport R (`2.2.747`, pushed):
   `garch_native.R` idêntico ao Python (8.6722/2.6444) e `rugarch` 100% removido.
+- `milestone-dtw` (0.16.0): **DTW+DBA** (`HanctDtw`) **100% nativo em NumPy** (sem `dtaidistance`/
+  `tslearn`), paridade EXATA 10/10 com R nativo (`dtw_native.R`, `2.2.757`, `dtwclust` 100% removido)
+  em `seq=1` (4.7341) e `seq=4` (2.4143). **Ciclo 2 100% FECHADO** com zero dep pesada nova!
 - Deep concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder`/`HcpWaypoint`).
-Próximo trabalho: **DTW (`HanctDtw`)** — último item do Ciclo 2 (também candidato a nativo em
-NumPy + backport R para remover `dtwclust`) — conforme `planejamento.md`.
+Próximo trabalho: **item 10 — Maturidade / release Beta** (auditoria de crédito Py+R, guards
+`develop/parity/`, metadados `Development Status :: 4 - Beta`) → **1.0.0**, conforme `planejamento.md`.
 
 PRINCÍPIOS (confirme em poucas linhas e siga)
 - Python = releitura canônica / R = backport; **incrementar métodos ++ + reduzir dependência**

@@ -1,15 +1,21 @@
-"""Tests for the k-means clustering-based detector."""
+"""Tests for clustering-based detectors (HanctKmeans and native DTW+DBA HanctDtw)."""
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
-from pyharbinger import HanctKmeans, datasets
+from pyharbinger import HanctDtw, HanctKmeans, datasets
 
-SIMPLE = datasets.examples_anomalies()["simple"]["serie"].to_numpy()
+ANOMALIES = datasets.examples_anomalies()
+SIMPLE = ANOMALIES["simple"]["serie"].to_numpy()
 
 
 def _events(detection):
     return (np.where(detection["event"].to_numpy())[0] + 1).tolist()
+
+
+def _events0(detection):
+    return detection.loc[detection["event"], "idx"].tolist()
 
 
 def test_kmeans_default_centers():
@@ -40,3 +46,61 @@ def test_kmeans_discord_columns_for_seq_gt_1():
 def test_kmeans_warmup_not_flagged_for_seq_gt_1():
     det = HanctKmeans(seq=5, random_state=0).fit(SIMPLE).detect(SIMPLE)
     assert not det["event"].to_numpy()[:4].any()
+
+
+# --- HanctDtw (native DTW + DBA, exact parity with R dtw_native.R) ----------
+
+R_DTW_SEQ1 = {
+    "simple": [49],
+    "contextual": [],
+    "trend": [],
+    "multiple": [49],
+    "sequence": [49],
+    "tt": [11, 37, 49, 89, 100],
+    "tt_warped": [11, 23, 37, 49],
+    "increasing_amplitude": [878, 939, 971, 1000],
+    "decreasing_amplitude": [209, 391],
+}
+
+R_DTW_SEQ4 = {
+    "simple": [],
+    "multiple": [69],
+    "sequence": [51],
+    "tt_warped": [96],
+    "increasing_amplitude": [709, 880, 940, 973],
+    "decreasing_amplitude": [209, 394, 479],
+}
+
+
+@pytest.mark.parametrize("name", list(R_DTW_SEQ1))
+def test_dtw_seq1_matches_r(name):
+    serie = ANOMALIES[name]["serie"].to_numpy()
+    det = HanctDtw(seq=1).fit(serie).detect(serie)
+    assert _events0(det) == R_DTW_SEQ1[name]
+    if det["event"].any():
+        assert set(det.loc[det["event"], "type"]) == {"anomaly"}
+
+
+@pytest.mark.parametrize("name", list(R_DTW_SEQ4))
+def test_dtw_seq4_matches_r(name):
+    serie = ANOMALIES[name]["serie"].to_numpy()
+    det = HanctDtw(seq=4).fit(serie).detect(serie)
+    assert _events0(det) == R_DTW_SEQ4[name]
+    if det["event"].any():
+        assert set(det.loc[det["event"], "type"]) == {"discord"}
+        assert set(det.loc[det["event"], "seqlen"]) == {4}
+
+
+def test_dtw_sakoe_chiba_window_and_na_handling():
+    serie = SIMPLE.copy()
+    serie[3] = np.nan
+    det = HanctDtw(seq=4, window=1).fit(serie).detect(serie)
+    assert len(det) == len(serie)
+    assert not det.loc[3, "event"]
+
+
+def test_dtw_validation_errors():
+    with pytest.raises(ValueError, match="seq must be an integer >= 1"):
+        HanctDtw(seq=0)
+    with pytest.raises(ValueError, match="No data"):
+        HanctDtw().detect(None)
