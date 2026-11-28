@@ -4,18 +4,17 @@
 > em `historico.md`; a correspondência de classes R↔Python em `mapeamento.md`; a metodologia
 > e a matriz de paridade em `parity.md`; o kickoff em `PROMPT.md`.
 
-Última atualização: 2026-11-26 (sessão da tarde)
+Última atualização: 2026-11-28
 
 ---
 
 ## Onde estamos (resumo)
 
 Port Python do R **harbinger** (detecção de eventos em TS), último da família DAL, depende de
-**pydaltoolbox + pytspredit** (PyPI). Núcleo + avaliação + anomalias base + FFT-híbridos +
-change points (ruptures/nativos/os 3 **++** strucchange/forecast/ocp) + clustering +
-multivariado + ensemble fuzzy + `HanrArima` (ARIMA++) + `HanrFftSma` + **simbólico
-(`TransSax`/`TransXsax`/`HmoSax`/`HmoXsax`/`HdisSax`)** já prontos. **PyPI latest = 0.5.0**
-(`HanrFftSma`, publicada em 2026-11-25). História completa: `historico.md`.
+**pydaltoolbox + pytspredit** (PyPI). **Ciclo 1 + Ciclo 2 100% FECHADOS** (sem nenhuma dep pesada
+nova no Ciclo 2: `HanrWavelet`, família EMD, Matrix Profile Keogh++, GARCH++ e DTW+DBA nativos;
+Deep concluído externamente em `pydaltoolboxdp 0.6.0`). **`pyharbinger 0.16.0` PUBLICADA no PyPI**
+e mesclada em `main`. História completa: `historico.md`.
 
 ---
 

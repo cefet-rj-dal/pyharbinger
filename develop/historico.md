@@ -340,11 +340,12 @@ Versões 0.15.0→0.16.0. **Ciclo 2 100% FECHADO!** Próximo passo: **Fechamento
 conforme `planejamento.md` item 10.
 
 ## Estado atual (o resto está em `planejamento.md`)
-- **pyharbinger:** `main` em **0.12.0**; branches `milestone-emd` (**0.13.0**), `milestone-mp`
-  (**0.14.0**), `milestone-garch` (**0.15.0**) e `milestone-dtw` (**0.16.0**) fecham **100% do
-  Ciclo 2** com **ZERO dependência pesada nova**! Deep concluído externamente em `pydaltoolboxdp 0.6.0`.
+- **pyharbinger:** **`0.16.0` PUBLICADA no PyPI** e mesclada em `main` (fecha **100% do Ciclo 2**
+  com `HanrWavelet` 0.12.0 + EMD 0.13.0 + Matrix Profile Keogh++ 0.14.0 + GARCH++ 0.15.0 +
+  DTW+DBA 0.16.0, **ZERO dependência pesada nova**). Deep concluído externamente em
+  `pydaltoolboxdp 0.6.0`.
 - **Cobertura:** **Ciclo 1 + Ciclo 2 100% FECHADOS.** Próximo: item 10 (Maturidade / Beta) → 1.0.0.
-- **R harbinger:** master em **2.2.757**; largou `strucchange`, `ocp`, `forecast`, `hht`, `tsmp`,
-  `rugarch` **e `dtwclust`** (restam apenas `changepoint` e `wavelets` de pacotes externos de
-  algoritmo). CRAN = Eduardo.
+- **R harbinger:** master em **2.2.757** (`7dbe4254`, pushed); largou `strucchange`, `ocp`,
+  `forecast`, `hht`, `tsmp`, `rugarch` **e `dtwclust`** (7 pacotes removidos; restam apenas
+  `changepoint` e `wavelets` de pacotes externos de algoritmo). CRAN = Eduardo.
 - `main` é a única branch de código (os `milestone-*` já mesclados foram apagados).

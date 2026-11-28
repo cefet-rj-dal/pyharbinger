@@ -3,28 +3,24 @@ memória do projeto (pyharbinger-port, back-implementation-initiative, boeing-ve
 verify-dependency-backends — se existirem nesta máquina) e, no develop/: planejamento.md (só o
 que falta), historico.md (a história), mapeamento.md (R↔Python), parity.md (metodologia + matriz).
 
-ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico. O `main` está em
-0.12.0 (`HanrWavelet`). Concluídos na sequência:
-- `milestone-emd` (0.13.0, publicada): família EMD (`HanrEmd`/`HanrRtad`/`HanrRemd`) via
-  `pytspredit.emd.emd` (sem dep externa; `HanrEmd`/`HanrRtad` exatos 10/10 vs R; `HanrRemd`
-  SoftED-F1 8.1327 > R `hht` 7.6020). Backport R (`8c20ef60`, `2.2.727`, pushed) migrou
-  `hanr_remd.R` para `.har_ceemd` (8.0303) e removeu `hht` 100%.
-- `milestone-mp` (0.14.0): Matrix Profile **Keogh++** (`HmoMp`/`HdisMp`) **100% nativo em NumPy
-  puro** (sem `stumpy`), STOMP/MASS + Annotation Vectors (Dau & Keogh 2017) + discord adaptativo:
-  `HdisMp` **5.0905** (Top-1 AV) / **4.9302** (Adaptativo AV) > R `tsmp` legado **3.2610** em
-  `examples_anomalies`. Expõe `mp_`/`mpi_`/`av_`. Backport R (`3ad69b5e`, `2.2.737`): motor STOMP
-  nativo (`R/mp_native.R`), `hmo_mp`/`hdis_mp` Keogh++ (SoftED-F1 idêntico ao Python: 4.9302/5.0905)
-  e `tsmp` 100% removido de DESCRIPTION/NAMESPACE.
-- `milestone-garch` (0.15.0, publicada): **GARCH++** (`HanrGarch`/`HcpGarch`) **100% nativo em
-  NumPy/SciPy** (sem `arch`), ARMA(1,1)-GARCH(1,1) MLE: `HanrGarch` **8.6722** > R `rugarch`
-  **8.0372**; `HcpGarch++` **2.6444** > R `rugarch` **2.3733**. Backport R (`2.2.747`, pushed):
-  `garch_native.R` idêntico ao Python (8.6722/2.6444) e `rugarch` 100% removido.
-- `milestone-dtw` (0.16.0): **DTW+DBA** (`HanctDtw`) **100% nativo em NumPy** (sem `dtaidistance`/
-  `tslearn`), paridade EXATA 10/10 com R nativo (`dtw_native.R`, `2.2.757`, `dtwclust` 100% removido)
-  em `seq=1` (4.7341) e `seq=4` (2.4143). **Ciclo 2 100% FECHADO** com zero dep pesada nova!
+ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico. **`pyharbinger 0.16.0`
+está mesclada em `main` e PUBLICADA no PyPI**, fechando **100% do Ciclo 1 + Ciclo 2** sem nenhuma
+dependência pesada nova:
+- `0.12.0`: `HanrWavelet` (MODWT nativo via `pytspredit.wavelet`).
+- `0.13.0`: família EMD (`HanrEmd`/`HanrRtad`/`HanrRemd`) via `pytspredit.emd.emd`; backport R
+  (`2.2.727`) removeu `hht`.
+- `0.14.0`: Matrix Profile **Keogh++** (`HmoMp`/`HdisMp`) nativo em NumPy puro (STOMP/MASS +
+  Annotation Vectors + discord adaptativo); backport R (`2.2.737`) removeu `tsmp`.
+- `0.15.0`: **GARCH++** (`HanrGarch`/`HcpGarch`) nativo em NumPy/SciPy (ARMA(1,1)-GARCH(1,1) MLE);
+  backport R (`2.2.747`) removeu `rugarch`.
+- `0.16.0`: **DTW+DBA** (`HanctDtw`) nativo em NumPy puro (Sakoe-Chiba + DBA + DTW real no
+  `detect`); backport R (`2.2.757`, pushed) removeu `dtwclust`.
 - Deep concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder`/`HcpWaypoint`).
-Próximo trabalho: **item 10 — Maturidade / release Beta** (auditoria de crédito Py+R, guards
-`develop/parity/`, metadados `Development Status :: 4 - Beta`) → **1.0.0**, conforme `planejamento.md`.
+R `harbinger` master em **2.2.757** (pushed) largou 7 pacotes (`strucchange`, `ocp`, `forecast`,
+`hht`, `tsmp`, `rugarch`, `dtwclust`).
+Próximo trabalho: **item 10 — Maturidade / release Beta** (promover guards `develop/parity/` +
+`tests/test_quality_*`, auditoria de crédito Py+R, metadados `Development Status :: 4 - Beta`) →
+**1.0.0**, conforme `planejamento.md`.
 
 PRINCÍPIOS (confirme em poucas linhas e siga)
 - Python = releitura canônica / R = backport; **incrementar métodos ++ + reduzir dependência**
