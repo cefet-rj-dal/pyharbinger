@@ -307,15 +307,19 @@ via `har_outliers` quando `qtd=None` (ou Top-K com `qtd=k`). **Gate Ação 1++ P
 `examples_anomalies` (10 séries, `w=10`): Top-1 AV **5.09** / Adaptativo AV **4.93** > R `tsmp`
 **3.26** (+51–56%). Documentação completa referenciando a linhagem Keogh (2005/2014/2016/2017).
 `test_matrix_profile.py` (+8 testes), notebook `symbolic/02-matrix-profile` compilado, ruff +
-pytest + build + twine verdes. Versões 0.13.0→0.14.0. **Próximo:** GARCH (`HanrGarch`/`HcpGarch`).
+pytest + build + twine verdes. **Backport R concluído (`2.2.737`):** motor STOMP/MASS nativo em
+base R (`R/mp_native.R`), `hmo_mp.R`/`hdis_mp.R` alinhados ao Keogh++ (sem `mode` legado do `tsmp`,
+`type="discord"`, SoftED-F1 `hdis_mp` = **4.9302** Adaptativo / **5.0905** Top-1, idêntico ao
+Python), e **`tsmp` 100% removido** de DESCRIPTION/NAMESPACE. Versões 0.13.0→0.14.0. **Próximo:**
+GARCH (`HanrGarch`/`HcpGarch`).
 
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); `milestone-emd` (**0.13.0**) e `milestone-mp`
   (**0.14.0**) prontas para revisão. Deep (`HanAutoencoder`/`HcpWaypoint`) concluído externamente em
   `pydaltoolboxdp 0.6.0`. Extra opcional `[motif]` (`stumpy>=1.12`) adicionado.
 - **Cobertura:** Ciclo 1 **FECHADO** (0.11.0); Ciclo 2 com ✅ `HanrWavelet` (0.12.0) + ✅ família EMD
-  (`HanrEmd`/`HanrRtad`/`HanrRemd`, 0.13.0) + ✅ Matrix Profile (`HmoMp`/`HdisMp`, 0.14.0) + ✅ Deep
-  externo (`pydaltoolboxdp`). **Próximos:** GARCH (`HanrGarch`/`HcpGarch`), DTW (`HanctDtw`).
-- **R harbinger:** master em **2.2.727** (`8c20ef60`, pushed); largou `strucchange`, `ocp`, `forecast`
-  **e `hht`**; ainda importa `changepoint`, `wavelets`, `rugarch`, `tsmp` e `dtwclust`. CRAN = Eduardo.
+  (`HanrEmd`/`HanrRtad`/`HanrRemd`, 0.13.0) + ✅ Matrix Profile Keogh++ (`HmoMp`/`HdisMp`, 0.14.0) +
+  ✅ Deep externo (`pydaltoolboxdp`). **Próximos:** GARCH (`HanrGarch`/`HcpGarch`), DTW (`HanctDtw`).
+- **R harbinger:** master em **2.2.737** (commit local); largou `strucchange`, `ocp`, `forecast`,
+  `hht` **e `tsmp`**; ainda importa `changepoint`, `wavelets`, `rugarch` e `dtwclust`. CRAN = Eduardo.
 - `main` é a única branch de código (os `milestone-*` já mesclados foram apagados).

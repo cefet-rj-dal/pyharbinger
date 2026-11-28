@@ -13,6 +13,8 @@ ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico
   (`stumpy>=1.12`, import preguiçoso), STOMP + Annotation Vector (Dau & Keogh 2017) + discord
   adaptativo: `HmoMp` F1 **1.00** vs R 0.43 em `examples_motifs$simple`; `HdisMp` **5.09** (Top-1 AV)
   / **4.93** (Adaptativo AV) > R `tsmp` **3.26** em `examples_anomalies`. Expõe `mp_`/`mpi_`/`av_`.
+  Backport R (`2.2.737`): motor STOMP nativo (`R/mp_native.R`), `hmo_mp`/`hdis_mp` Keogh++ (SoftED-F1
+  idêntico ao Python: 4.9302/5.0905) e `tsmp` 100% removido de DESCRIPTION/NAMESPACE.
 - Deep concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder`/`HcpWaypoint`).
 Próximo trabalho: **GARCH (`HanrGarch`/`HcpGarch`, extra `[garch]`)**, seguido de **DTW
 (`HanctDtw`, extra `[dtw]`)**, conforme `planejamento.md`.
