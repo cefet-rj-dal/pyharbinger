@@ -75,17 +75,18 @@ the score vector to ≈1e-4; there is no split variance or RNG to hide behind.
 
 ## 4. The committed-parity ritual
 
-Each ported detector lands with (a) an R↔Python check on the frozen `examples_*` series
-and (b) a guard test in `tests/`. The `++` detectors additionally carry the SoftED-F1 gate
-in `develop/benchmark_backimpl.py`. Current guards: `test_changepoint*.py` (incl.
-`_structural`, `_cf_forecast`, `_bocpd`, `_extended`), `test_anomaly.py`,
-`test_fft_hybrids.py`, `test_evaluation.py`, `test_clustering.py`,
-`test_classification.py`, `test_multivariate.py`, `test_datasets.py`, `test_utils.py`.
+Each family is guarded by a committed R generator (`develop/parity/<fam>.R`) that runs
+R `harbinger` (`pkgload::load_all` on master 2.2.757+) over the frozen inputs and writes
+a JSON reference (`develop/parity/<fam>_ref.json`), paired with an **R-free** pytest guard
+(`tests/test_quality_<fam>.py`):
 
-> **TODO (1.0.0 hardening):** promote the frozen references into `develop/parity/<fam>.R`
-> generators + R-free `tests/test_quality_<fam>.py` guards, as done retroactively in
-> pytspredit M3. Today several checks are asserted in the unit tests rather than
-> regenerated from a committed `.R` script.
+- `develop/parity/core.R` → `tests/test_quality_core.py` (mas, deviations, filters, selection, HarEval, HarEvalSoft)
+- `develop/parity/anomalies.R` → `tests/test_quality_anomalies.py` (15 anomaly detectors across `examples_anomalies`)
+- `develop/parity/changepoints.R` → `tests/test_quality_changepoints.py` (13 change-point detectors across `examples_changepoints`)
+- `develop/parity/clustering_mv.R` → `tests/test_quality_clustering_mv.py` (`HanctDtw` seq=1/4, `HmuPca`, `HancMl`)
+- `develop/parity/symbolic_mp.R` → `tests/test_quality_symbolic_mp.py` (SAX/xSAX + native Keogh++ `HdisMp`)
+- `develop/parity/ensemble_online.R` → `tests/test_quality_ensemble_online.py` (`HarEnsemble`, `HarOnlineSession`, `HarStreamEval`)
+- `develop/parity/datasets.R` → `tests/test_quality_datasets.py` (element-wise checksums of embedded example datasets)
 
 ---
 
@@ -183,10 +184,4 @@ fixed on both sides).
 ---
 
 ## 7. Open items
-- Confirm with Eduardo the R `hdis_sax` `type=="motif"` copy-paste slip (port uses
-  `"discord"`); fix in the R backport if agreed (idx-set parity is unaffected).
-- Promote the asserted checks into `develop/parity/<fam>.R` + `tests/test_quality_*`
-  (R-free), mirroring the pytspredit M3 backfill.
-- Finish the `hanr_arima`++ gate on `examples_anomalies` (10 series) and record its row.
-- When the benchmark/streaming datasets land, add element-wise dataset parity guards
-  (mirror pytspredit `test_quality_datasets.py`).
+- Audit remaining docstrings/roxygen (M6 credit audit) and complete 1:1 examples (M2) before the Beta release.

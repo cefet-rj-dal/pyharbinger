@@ -339,6 +339,21 @@ expandido (+17 testes), notebook `anomaly/05-dtw` compilado, ruff + pytest + bui
 Versões 0.15.0→0.16.0. **Ciclo 2 100% FECHADO!** Próximo passo: **Fechamento / Maturidade (Beta)**
 conforme `planejamento.md` item 10.
 
+## M26 — Maturidade M3: paridade formal R↔Python (`develop/parity/` + `tests/test_quality_*`) (2026-11-28, branch `milestone-m3-parity`)
+Espelha o backfill M3 de `pydaltoolbox`/`pytspredit`. Criados **7 geradores R** em
+`develop/parity/{core,anomalies,changepoints,clustering_mv,symbolic_mp,ensemble_online,datasets}.R`
+rodando sobre o R `harbinger 2.2.757` (`pkgload::load_all` limpo, sem os 7 pacotes removidos) para
+congelar 7 arquivos `*_ref.json`, pareados com **7 guards R-free** em `tests/test_quality_*.py`
+(**63 novos testes de paridade**, total **381 testes verdes**, ruff limpo):
+- `core`: `mas`, desvios L1/L2/Huber, 6 filtros, seleção `firstgroup`/`highgroup`, `HarEval` e `HarEvalSoft` (exato ≤1e-6/1e-9).
+- `anomalies`: 15 detectores `Hanr*` nas 10 séries `examples_anomalies` (8 exatos; 4 híbridos FFT-ruptures exatos em `simple` + F1; `HanrGarch` F1 exato 8.6722; `HanrArima`/`HanrRemd` F1 ≥ R).
+- `changepoints`: 13 detectores `Hcp*` nas 7 séries `examples_changepoints` (10 exatos incl. `HcpGarch++`, `HcpBocpd`, `HcpJoinpoint`; 3 `ruptures` por F1).
+- `clustering_mv`: `HanctDtw` (`seq=1` e `seq=4`, exato 10/10), `HmuPca` e `HancMl` (`ClaKnn`) exatos.
+- `symbolic_mp`: `TransSax`/`TransXsax`, `HmoSax`/`HmoXsax`/`HdisSax` (exato 3/3) e `HdisMp` Keogh++ nativo (exato 10/10, 4.9302/5.0905).
+- `ensemble_online`: `HarEnsemble` (4 séries), `HarOnlineSession` + `HarStreamEval` exatos.
+- `datasets`: checksums elemento-a-elemento dos 4 conjuntos embarcados (`examples_*`).
+Atualizado `develop/parity.md` §4/§7. **Próximo:** M2 (exemplos 1:1 com plots) → M6 (auditoria de crédito) → M4 (Beta `0.17.0`).
+
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** **`0.16.0` PUBLICADA no PyPI** e mesclada em `main` (fecha **100% do Ciclo 2**
   com `HanrWavelet` 0.12.0 + EMD 0.13.0 + Matrix Profile Keogh++ 0.14.0 + GARCH++ 0.15.0 +
