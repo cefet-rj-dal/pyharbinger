@@ -70,8 +70,13 @@ sem torch e sem duplicar esses modelos. Demais famílias a refinar.
    vence o gate SoftED-F1 em `examples_anomalies` (**5.0905** Top-1 AV / **4.9302** Adaptativo AV vs
    **3.2610** do R `tsmp` legado), com paridade exata contra o backport R nativo (`mp_native.R`,
    `2.2.737`, `tsmp` 100% removido). Expõe `mp_`/`mpi_`/`av_` para evoluções futuras.
-5. 🚧 **GARCH** — `HanrGarch`/`HcpGarch`, extra `[garch]` (`arch`). Próximo marco.
-8. ⬜ **DTW** — `HanctDtw`, extra `[dtw]` (`dtaidistance`/`tslearn`).
+5. ✅ **GARCH++ (0.15.0)** — `HanrGarch`/`HcpGarch`, **100% nativo em NumPy/SciPy** (sem `arch`,
+   sem extra `[garch]`). Estimador ARMA(1,1)-GARCH(1,1) MLE nativo (Engle 1982; Bollerslev 1986):
+   `HanrGarch` vence o gate SoftED-F1 em `examples_anomalies` (**8.6722 > R `rugarch` 8.0372**);
+   `HcpGarch++` (segmentação BIC de $\log\sigma_t^2$ $\cup$ ChangeFinder sobre $z_t$) vence em
+   `examples_changepoints` (**2.6444 > R `rugarch` 2.3733**). Backport R (`rugarch` removido) pendente
+   de aprovação do Eduardo.
+8. 🚧 **DTW** — `HanctDtw`, avaliar nativo vs extra `[dtw]` (`dtaidistance`/`tslearn`). Próximo marco.
 ### Fechamento
 10. ⬜ **Maturidade (espelhar pydaltoolbox/pytspredit)** — promover as checagens asseridas para
     `develop/parity/<fam>.R` + `tests/test_quality_*` (R-free); auditoria de crédito Py+R

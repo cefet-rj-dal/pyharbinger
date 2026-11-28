@@ -15,9 +15,12 @@ ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico
   `examples_anomalies`. Expõe `mp_`/`mpi_`/`av_`. Backport R (`3ad69b5e`, `2.2.737`): motor STOMP
   nativo (`R/mp_native.R`), `hmo_mp`/`hdis_mp` Keogh++ (SoftED-F1 idêntico ao Python: 4.9302/5.0905)
   e `tsmp` 100% removido de DESCRIPTION/NAMESPACE.
+- `milestone-garch` (0.15.0): **GARCH++** (`HanrGarch`/`HcpGarch`) **100% nativo em NumPy/SciPy**
+  (sem `arch`), ARMA(1,1)-GARCH(1,1) MLE: `HanrGarch` **8.6722** > R `rugarch` **8.0372**;
+  `HcpGarch++` **2.6444** > R `rugarch` **2.3733**.
 - Deep concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder`/`HcpWaypoint`).
-Próximo trabalho: **GARCH (`HanrGarch`/`HcpGarch`, extra `[garch]`)**, seguido de **DTW
-(`HanctDtw`, extra `[dtw]`)**, conforme `planejamento.md`.
+Próximo trabalho: backport R do GARCH (dropar `rugarch`) e **DTW (`HanctDtw`)** (fecha Ciclo 2!),
+conforme `planejamento.md`.
 
 PRINCÍPIOS (confirme em poucas linhas e siga)
 - Python = releitura canônica / R = backport; **incrementar métodos ++ + reduzir dependência**

@@ -42,6 +42,7 @@ from .clustering import HanctKmeans
 from .decomposition import HanrEmd, HanrRemd, HanrRtad, HanrWavelet
 from .ensemble import HarEnsemble, HarEnsembleFuzzy
 from .evaluation import HarEval, HarEvalSoft
+from .garch import HanrGarch, HcpGarch
 from .harbinger import Harbinger
 from .matrix_profile import HdisMp, HmoMp
 from .multivariate import HmuPca
@@ -80,7 +81,7 @@ from .utils import (
     mas,
 )
 
-__version__ = "0.14.0"
+__version__ = "0.15.0"
 
 __all__ = [
     "HancMl",
@@ -94,6 +95,7 @@ __all__ = [
     "HanrFftBinseg",
     "HanrFftBinsegCusum",
     "HanrFftSma",
+    "HanrGarch",
     "HanrHistogram",
     "HanrMl",
     "HanrRemd",
@@ -125,6 +127,7 @@ __all__ = [
     "HcpCfEts",
     "HcpCfLr",
     "HcpChow",
+    "HcpGarch",
     "HcpGft",
     "HcpJoinpoint",
     "HcpKswin",

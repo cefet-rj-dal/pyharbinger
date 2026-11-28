@@ -311,13 +311,25 @@ ao Keogh++ (SoftED-F1 `hdis_mp` = **4.9302** Adaptativo / **5.0905** Top-1, idê
 `symbolic/02-matrix-profile` compilado, ruff + pytest + build + twine verdes. Versões 0.13.0→0.14.0.
 **Próximo:** GARCH (`HanrGarch`/`HcpGarch`).
 
+## M24 — Ciclo 2: GARCH++ nativo (`HanrGarch`, `HcpGarch`) em NumPy/SciPy (0.15.0, 2026-11-28, branch `milestone-garch`)
+`src/pyharbinger/garch.py`: estimador **ARMA(1,1)-GARCH(1,1) MLE nativo** em NumPy/SciPy
+(`L-BFGS-B` com parametrização suave na região estacionária $\alpha+\beta<1$, zero dependência
+`arch`, sem extra `[garch]`; Engle 1982; Bollerslev 1986). Expõe `resid_`, `sigma_`, `std_resid_`
+e `params_`. **`HanrGarch`:** resíduos padronizados $z_t = \varepsilon_t/\sigma_t$ no pipeline
+Harbinger — **Gate Ação 1++ PASSOU** em `examples_anomalies` (**8.6722** > R `rugarch` **8.0372**).
+**`HcpGarch++`:** une segmentação binária BIC em $\log(\sigma_t^2)$ (Inclán & Tiao 1994;
+Kokoszka & Leipus 2000) com ChangeFinder-GARCH sobre $z_t$ — **Gate Ação 1++ PASSOU** em
+`examples_changepoints` (**2.6444** > R `rugarch` **2.3733**; `increasing_amplitude` = 0.9556).
+`test_garch.py` (+6 testes), notebook `anomaly/04-garch` compilado, ruff + pytest + build + twine
+verdes. Versões 0.14.0→0.15.0. **Próximo:** DTW (`HanctDtw`) + backport R do GARCH (dropar `rugarch`).
+
 ## Estado atual (o resto está em `planejamento.md`)
-- **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); `milestone-emd` (**0.13.0**) e `milestone-mp`
-  (**0.14.0**, 100% nativo sem `stumpy`) prontas para revisão. Deep (`HanAutoencoder`/`HcpWaypoint`)
-  concluído externamente em `pydaltoolboxdp 0.6.0`. Núcleo continua sem deps pesadas novas.
+- **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); `milestone-emd` (**0.13.0**), `milestone-mp`
+  (**0.14.0**, nativo) e `milestone-garch` (**0.15.0**, nativo) concluídas. Zero deps pesadas novas
+  no Ciclo 2 inteiro até aqui! Deep (`HanAutoencoder`/`HcpWaypoint`) concluído em `pydaltoolboxdp 0.6.0`.
 - **Cobertura:** Ciclo 1 **FECHADO** (0.11.0); Ciclo 2 com ✅ `HanrWavelet` (0.12.0) + ✅ família EMD
-  (`HanrEmd`/`HanrRtad`/`HanrRemd`, 0.13.0) + ✅ Matrix Profile Keogh++ (`HmoMp`/`HdisMp`, 0.14.0) +
-  ✅ Deep externo (`pydaltoolboxdp`). **Próximos:** GARCH (`HanrGarch`/`HcpGarch`), DTW (`HanctDtw`).
+  (0.13.0) + ✅ Matrix Profile Keogh++ (0.14.0) + ✅ GARCH++ (`HanrGarch`/`HcpGarch`, 0.15.0) + ✅
+  Deep externo (`pydaltoolboxdp`). **Falta só DTW (`HanctDtw`)** para fechar o Ciclo 2!
 - **R harbinger:** master em **2.2.737** (commit local); largou `strucchange`, `ocp`, `forecast`,
   `hht` **e `tsmp`**; ainda importa `changepoint`, `wavelets`, `rugarch` e `dtwclust`. CRAN = Eduardo.
 - `main` é a única branch de código (os `milestone-*` já mesclados foram apagados).

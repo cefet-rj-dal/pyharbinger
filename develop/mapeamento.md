@@ -39,7 +39,7 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 | `hanr_fft_amoc_cusum.R` / `hanr_fft_binseg_cusum.R` | `HanrFftAmocCusum` / `HanrFftBinsegCusum` | idem + CUSUM | ✅ |
 | `hanr_fft_sma.R` | `HanrFftSma` | periodograma (`spec.pgram`) → janela da média móvel + resíduo da SMA | ✅ (port fiel; paridade exata nas 10 séries) |
 | `hanr_arima.R` | `HanrArima` | **ARIMA++** reusa `pytspredit.fit_arima` (substituto DAL do auto.arima) + resíduos in-sample → derruba `forecast` do R | ✅ ➕ |
-| `hanr_garch.R` | `HanrGarch` | `arch` (sGARCH+ARMA) | 🧩 `[garch]` |
+| `hanr_garch.R` | `HanrGarch` | **GARCH++** nativo em NumPy/SciPy (ARMA(1,1)-GARCH(1,1) MLE; zero dep externa) | ✅ ➕ (SoftED-F1 8.67 > R `rugarch` 8.04) |
 | `hanr_emd.R` / `hanr_remd.R` / `hanr_rtad.R` | `HanrEmd` / `HanrRemd` / `HanrRtad` | EMD determinístico nativo via `pytspredit.emd.emd` (+ `TsArima` no REMD; sem dep externa) | ✅ (Emd/Rtad exatos 10/10; Remd adapted ++ 8.13 > 7.60) |
 | `hanr_wavelet.R` | `HanrWavelet` | MODWT nativo via `pytspredit.wavelet` (sem dep externa) | ✅ (paridade exata nas 10 séries) |
 | `han_autoencoder.R` | `pydaltoolboxdp.HanAutoencoder` | autoencoder real (torch), especializa `pyharbinger.Harbinger` | ✅ externo (pydaltoolboxdp 0.6.0 local) |
@@ -54,7 +54,7 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 | `hcp_chow.R` / `hcp_gft.R` | `HcpChow` / `HcpGft` | **strucchange++** nativo (mean+variance + LWZ) | ✅ ➕ |
 | `hcp_cf_arima.R` / `hcp_cf_ets.R` | `HcpCfArima` / `HcpCfEts` | **forecast++** nativo (ChangeFinder robusto SDAR + mean+var) | ✅ ➕ |
 | `hcp_bocpd.R` (+`bocpd_ar.R`) | `HcpBocpd` | **ocp++** nativo (BOCPD com UPM autorregressivo) | ✅ ➕ |
-| `hcp_garch.R` | `HcpGarch` | `arch` + OLS 1º estágio | 🧩 `[garch]` |
+| `hcp_garch.R` | `HcpGarch` | **GARCH++** nativo em NumPy/SciPy (log-volatilidade BIC $\cup$ ChangeFinder $z_t$; zero dep externa) | ✅ ➕ (SoftED-F1 2.64 > R `rugarch` 2.37) |
 | `hcp_waypoint.R` | `pydaltoolboxdp.HcpWaypoint` | autoencoder real (torch), especializa `pyharbinger.Harbinger` | ✅ externo (pydaltoolboxdp 0.6.0 local) |
 
 ## Clustering / classificação / multivariado
