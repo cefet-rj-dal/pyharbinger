@@ -74,8 +74,9 @@ sem torch e sem duplicar esses modelos. Demais famílias a refinar.
    sem extra `[garch]`). Estimador ARMA(1,1)-GARCH(1,1) MLE nativo (Engle 1982; Bollerslev 1986):
    `HanrGarch` vence o gate SoftED-F1 em `examples_anomalies` (**8.6722 > R `rugarch` 8.0372**);
    `HcpGarch++` (segmentação BIC de $\log\sigma_t^2$ $\cup$ ChangeFinder sobre $z_t$) vence em
-   `examples_changepoints` (**2.6444 > R `rugarch` 2.3733**). Backport R (`rugarch` removido) pendente
-   de aprovação do Eduardo.
+   `examples_changepoints` (**2.6444 > R `rugarch` 2.3733**). Backport R concluído (`2.2.747`,
+   pushed): motor `garch_native.R` idêntico ao Python (**8.6722** / **2.6444**) e `rugarch` 100%
+   removido de DESCRIPTION/NAMESPACE.
 8. 🚧 **DTW** — `HanctDtw`, avaliar nativo vs extra `[dtw]` (`dtaidistance`/`tslearn`). Próximo marco.
 ### Fechamento
 10. ⬜ **Maturidade (espelhar pydaltoolbox/pytspredit)** — promover as checagens asseridas para

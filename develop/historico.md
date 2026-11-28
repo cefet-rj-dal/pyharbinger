@@ -321,7 +321,10 @@ Harbinger — **Gate Ação 1++ PASSOU** em `examples_anomalies` (**8.6722** > R
 Kokoszka & Leipus 2000) com ChangeFinder-GARCH sobre $z_t$ — **Gate Ação 1++ PASSOU** em
 `examples_changepoints` (**2.6444** > R `rugarch` **2.3733**; `increasing_amplitude` = 0.9556).
 `test_garch.py` (+6 testes), notebook `anomaly/04-garch` compilado, ruff + pytest + build + twine
-verdes. Versões 0.14.0→0.15.0. **Próximo:** DTW (`HanctDtw`) + backport R do GARCH (dropar `rugarch`).
+verdes. **Backport R concluído (`2.2.747`, pushed):** motor `garch_native.R` em base R
+(`stats::optim L-BFGS-B`), paridade exata a 4 casas decimais com Python (**8.6722** / **2.6444**),
+e **`rugarch` 100% removido** de DESCRIPTION/NAMESPACE. Versões 0.14.0→0.15.0 (branch
+`milestone-garch` publicada). **Próximo:** DTW (`HanctDtw`) — fecha o Ciclo 2!
 
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); `milestone-emd` (**0.13.0**), `milestone-mp`
@@ -330,6 +333,6 @@ verdes. Versões 0.14.0→0.15.0. **Próximo:** DTW (`HanctDtw`) + backport R do
 - **Cobertura:** Ciclo 1 **FECHADO** (0.11.0); Ciclo 2 com ✅ `HanrWavelet` (0.12.0) + ✅ família EMD
   (0.13.0) + ✅ Matrix Profile Keogh++ (0.14.0) + ✅ GARCH++ (`HanrGarch`/`HcpGarch`, 0.15.0) + ✅
   Deep externo (`pydaltoolboxdp`). **Falta só DTW (`HanctDtw`)** para fechar o Ciclo 2!
-- **R harbinger:** master em **2.2.737** (commit local); largou `strucchange`, `ocp`, `forecast`,
-  `hht` **e `tsmp`**; ainda importa `changepoint`, `wavelets`, `rugarch` e `dtwclust`. CRAN = Eduardo.
+- **R harbinger:** master em **2.2.747** (pushed); largou `strucchange`, `ocp`, `forecast`, `hht`,
+  `tsmp` **e `rugarch`**; ainda importa apenas `changepoint`, `wavelets` e `dtwclust`. CRAN = Eduardo.
 - `main` é a única branch de código (os `milestone-*` já mesclados foram apagados).
