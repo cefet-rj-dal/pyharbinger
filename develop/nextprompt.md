@@ -9,12 +9,12 @@ ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico
   `pytspredit.emd.emd` (sem dep externa; `HanrEmd`/`HanrRtad` exatos 10/10 vs R; `HanrRemd`
   SoftED-F1 8.1327 > R `hht` 7.6020). Backport R (`8c20ef60`, `2.2.727`, pushed) migrou
   `hanr_remd.R` para `.har_ceemd` (8.0303) e removeu `hht` 100%.
-- `milestone-mp` (0.14.0): Matrix Profile **Keogh++** (`HmoMp`/`HdisMp`) via extra `[motif]`
-  (`stumpy>=1.12`, import preguiçoso), STOMP + Annotation Vector (Dau & Keogh 2017) + discord
-  adaptativo: `HmoMp` F1 **1.00** vs R 0.43 em `examples_motifs$simple`; `HdisMp` **5.09** (Top-1 AV)
-  / **4.93** (Adaptativo AV) > R `tsmp` **3.26** em `examples_anomalies`. Expõe `mp_`/`mpi_`/`av_`.
-  Backport R (`2.2.737`): motor STOMP nativo (`R/mp_native.R`), `hmo_mp`/`hdis_mp` Keogh++ (SoftED-F1
-  idêntico ao Python: 4.9302/5.0905) e `tsmp` 100% removido de DESCRIPTION/NAMESPACE.
+- `milestone-mp` (0.14.0): Matrix Profile **Keogh++** (`HmoMp`/`HdisMp`) **100% nativo em NumPy
+  puro** (sem `stumpy`), STOMP/MASS + Annotation Vectors (Dau & Keogh 2017) + discord adaptativo:
+  `HdisMp` **5.0905** (Top-1 AV) / **4.9302** (Adaptativo AV) > R `tsmp` legado **3.2610** em
+  `examples_anomalies`. Expõe `mp_`/`mpi_`/`av_`. Backport R (`3ad69b5e`, `2.2.737`): motor STOMP
+  nativo (`R/mp_native.R`), `hmo_mp`/`hdis_mp` Keogh++ (SoftED-F1 idêntico ao Python: 4.9302/5.0905)
+  e `tsmp` 100% removido de DESCRIPTION/NAMESPACE.
 - Deep concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder`/`HcpWaypoint`).
 Próximo trabalho: **GARCH (`HanrGarch`/`HcpGarch`, extra `[garch]`)**, seguido de **DTW
 (`HanctDtw`, extra `[dtw]`)**, conforme `planejamento.md`.

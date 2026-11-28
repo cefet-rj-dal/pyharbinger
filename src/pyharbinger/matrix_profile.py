@@ -1,13 +1,13 @@
 """Matrix Profile motif and discord discovery (``HmoMp``, ``HdisMp``).
 
-Canonical Matrix Profile detectors following the Keogh Matrix Profile framework
-(STOMP / Matrix Profile I--II) with ``++`` enhancements from Matrix Profile V
-(Complexity Annotation Vector) and adaptive statistical discord selection.
+Self-contained pure-NumPy implementation of the Keogh Matrix Profile framework
+(STOMP / MASS, Matrix Profile I--II) with ``++`` enhancements from Matrix
+Profile V (Flatness and Complexity Annotation Vectors) and adaptive statistical
+discord selection via the shared Harbinger outlier pipeline.
 
-Wraps :mod:`stumpy` (optional extra ``[motif]``, imported lazily with an
-actionable ``ImportError`` when absent) and exposes ``mp_``, ``mpi_``, and
-``av_`` on the detector instance after :meth:`detect` so further ``++``
-research can build directly on the computed Matrix Profile.
+Exposes ``mp_``, ``mpi_``, and ``av_`` on the detector instance after
+:meth:`detect` so further ``++`` research can build directly on the computed
+Matrix Profile.
 
 References
 ----------
@@ -28,16 +28,13 @@ References
 - Dau HA, Keogh E (2017). Matrix Profile V: A Generic Technique to Incorporate
   Domain Knowledge into Motif Discovery. ACM SIGKDD 2017, pp. 125-134.
   doi:10.1145/3097983.3097993
-- Law SM (2019). STUMPY: A Powerful and Scalable Python Library for Time
-  Series Data Mining. JOSS 4(39):1504. doi:10.21105/joss.01504
 
 Porting
 -------
-Mirrors ``hmo_mp.R`` / ``hdis_mp.R``. Fidelity: adapted (++). Replaces the
-R ``tsmp`` wrapper (which ignored ``qtd``, injected 3 neighbors per discord,
-and tagged discords as ``"motif"``) with a canonical Keogh STOMP formulation
-plus Dau & Keogh (2017) Complexity Annotation Vector and adaptive discord
-thresholding.
+Mirrors ``mp_native.R`` / ``hmo_mp.R`` / ``hdis_mp.R``. Fidelity: exact vs
+native R backport (adapted ++ relative to legacy R ``tsmp``). Uses a native
+NumPy STOMP/MASS engine with Dau & Keogh (2017) Annotation Vectors and adaptive
+discord thresholding.
 """
 from __future__ import annotations
 
@@ -51,32 +48,63 @@ __all__ = ["HdisMp", "HmoMp"]
 _VALID_MODES = ("stomp", "stamp", "scrimp", "simple", "mstomp", "valmod", "pmp")
 
 
-def _require_stumpy():
-    """Lazily import stumpy, raising an actionable ImportError if missing."""
-    try:
-        import stumpy
-    except ImportError as exc:
-        raise ImportError(
-            "Matrix Profile detectors require the optional 'motif' dependency "
-            "(stumpy). Install it with: pip install pyharbinger[motif]"
-        ) from exc
-    return stumpy
+def _sliding_dot(x: np.ndarray, q: np.ndarray) -> np.ndarray:
+    """Sliding dot product between query ``q`` (len w) and every window of ``x`` via FFT."""
+    n = len(x)
+    w = len(q)
+    p = 1 << (n + w - 1).bit_length()
+    conv = np.fft.irfft(np.fft.rfft(x, n=p) * np.fft.rfft(q[::-1], n=p), n=p)
+    return conv[w - 1 : n]
+
+
+def _sliding_stats(x: np.ndarray, w: int) -> tuple[np.ndarray, np.ndarray]:
+    """Sliding population mean and standard deviation (``ddof=0``)."""
+    n = len(x)
+    m = n - w + 1
+    c1 = np.concatenate([[0.0], np.cumsum(x)])
+    c2 = np.concatenate([[0.0], np.cumsum(x * x)])
+    mu = (c1[w:] - c1[:m]) / w
+    var = np.maximum((c2[w:] - c2[:m]) / w - mu * mu, 0.0)
+    return mu, np.sqrt(var)
 
 
 def _compute_matrix_profile(serie: np.ndarray, w: int) -> tuple[np.ndarray, np.ndarray, int]:
-    """Compute exact 1-D z-normalized Matrix Profile with Keogh exclusion zone ``round(w / 2)``."""
-    stumpy = _require_stumpy()
+    """Compute exact 1-D z-normalized Matrix Profile via native NumPy STOMP."""
+    x = np.asarray(serie, dtype=float)
+    n = len(x)
+    m = n - w + 1
     e_zone = round(w * 0.5 + 1e-12)
 
-    old_denom = stumpy.config.STUMPY_EXCL_ZONE_DENOM
-    try:
-        stumpy.config.STUMPY_EXCL_ZONE_DENOM = 2
-        out = stumpy.stump(np.asarray(serie, dtype=float), m=w)
-    finally:
-        stumpy.config.STUMPY_EXCL_ZONE_DENOM = old_denom
+    mu, sigma = _sliding_stats(x, w)
+    qt1 = _sliding_dot(x, x[:w])
+    qt = qt1.copy()
 
-    mp = np.asarray(out[:, 0], dtype=float).copy()
-    mpi = np.asarray(out[:, 1], dtype=int).copy()
+    mp = np.full(m, np.inf, dtype=float)
+    mpi = np.full(m, -1, dtype=int)
+    flat_mask = sigma < 1e-12
+
+    for i in range(m):
+        if i > 0:
+            qt_next = np.empty(m, dtype=float)
+            qt_next[0] = qt1[i]
+            qt_next[1:] = qt[:-1] - x[i - 1] * x[: m - 1] + x[i + w - 1] * x[w:]
+            qt = qt_next
+        if flat_mask[i]:
+            continue
+        denom = w * sigma[i] * sigma
+        with np.errstate(divide="ignore", invalid="ignore"):
+            d2 = 2.0 * w * (1.0 - (qt - w * mu[i] * mu) / denom)
+        d = np.sqrt(np.maximum(d2, 0.0))
+        d[flat_mask] = np.inf
+        lo = max(0, i - e_zone)
+        hi = min(m, i + e_zone + 1)
+        d[lo:hi] = np.inf
+
+        best = int(np.argmin(d))
+        if np.isfinite(d[best]):
+            mp[i] = d[best]
+            mpi[i] = best
+
     return mp, mpi, e_zone
 
 
@@ -125,9 +153,18 @@ def _complexity_annotation_vector(serie: np.ndarray, w: int) -> np.ndarray:
 
 def _distance_profile(serie: np.ndarray, w: int, idx: int) -> np.ndarray:
     """Compute z-normalized Euclidean distance profile (MASS) from subsequence at ``idx``."""
-    stumpy = _require_stumpy()
-    query = np.asarray(serie[idx : idx + w], dtype=float)
-    return np.asarray(stumpy.core.mass(query, np.asarray(serie, dtype=float)), dtype=float)
+    x = np.asarray(serie, dtype=float)
+    mu, sigma = _sliding_stats(x, w)
+    m = len(x) - w + 1
+    if sigma[idx] < 1e-12:
+        return np.full(m, np.inf, dtype=float)
+    qt = _sliding_dot(x, x[idx : idx + w])
+    denom = w * sigma[idx] * sigma
+    with np.errstate(divide="ignore", invalid="ignore"):
+        d2 = 2.0 * w * (1.0 - (qt - w * mu[idx] * mu) / denom)
+    d = np.sqrt(np.maximum(d2, 0.0))
+    d[sigma < 1e-12] = np.inf
+    return d
 
 
 def _greedy_neighbors(dp: np.ndarray, e_zone: int, n_neighbors: int) -> list[int]:
@@ -246,7 +283,6 @@ class HmoMp(Harbinger):
           doi:10.1145/3097983.3097993
         - Batista GEAPA, Keogh EJ, Tataw OM, de Souza VMA (2014). CID: an
           efficient complexity-invariant distance for time series. DMKD 28(3).
-        - Law SM (2019). STUMPY. JOSS 4(39):1504.
 
     Porting:
         Mirrors ``hmo_mp.R``. Fidelity: adapted (++). Enforces ``qtd`` as the
@@ -385,7 +421,6 @@ class HdisMp(Harbinger):
           doi:10.1145/3097983.3097993
         - Batista GEAPA, Keogh EJ, Tataw OM, de Souza VMA (2014). CID: an
           efficient complexity-invariant distance for time series. DMKD 28(3).
-        - Law SM (2019). STUMPY. JOSS 4(39):1504.
 
     Porting:
         Mirrors ``hdis_mp.R``. Fidelity: adapted (++). Removes the spurious

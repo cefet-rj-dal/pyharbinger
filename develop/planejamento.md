@@ -64,12 +64,12 @@ sem torch e sem duplicar esses modelos. Demais famílias a refinar.
    do warm-up ARIMA) vence o gate SoftED-F1 (**8.1327 > R `hht` 7.6020**). Sem dep nova; backport
    no R concluído (`8c20ef60`, `2.2.727`: `hanr_remd.R` em `.har_ceemd`, SoftED-F1 **8.0303**,
    `hht` 100% removido de DESCRIPTION/NAMESPACE).
-4. ✅ **Motif/discord por matrix profile ++ (0.14.0)** — `HmoMp`/`HdisMp`, extra `[motif]`
-   (`stumpy>=1.12`, wheel py3.14 validado; import preguiçoso + erro acionável). Releitura canônica
-   **Keogh++** (STOMP + Annotation Vector de Dau & Keogh 2017 + discord adaptativo sem vizinhos
-   espúrios): `HmoMp` atinge F1 = **1.00** em `examples_motifs$simple` (vs 0.43 do R); `HdisMp`
-   vence o gate SoftED-F1 em `examples_anomalies` (**5.09** Top-1 AV / **4.93** Adaptativo AV vs
-   **3.26** do R `tsmp`). Expõe `mp_`/`mpi_`/`av_` para evoluções futuras.
+4. ✅ **Motif/discord por matrix profile ++ (0.14.0)** — `HmoMp`/`HdisMp`, **100% nativo em NumPy
+   puro** (sem `stumpy`, sem extra `[motif]`). Releitura canônica **Keogh++** (STOMP/MASS +
+   Annotation Vectors de Dau & Keogh 2017 + discord adaptativo sem vizinhos espúrios): `HdisMp`
+   vence o gate SoftED-F1 em `examples_anomalies` (**5.0905** Top-1 AV / **4.9302** Adaptativo AV vs
+   **3.2610** do R `tsmp` legado), com paridade exata contra o backport R nativo (`mp_native.R`,
+   `2.2.737`, `tsmp` 100% removido). Expõe `mp_`/`mpi_`/`av_` para evoluções futuras.
 5. 🚧 **GARCH** — `HanrGarch`/`HcpGarch`, extra `[garch]` (`arch`). Próximo marco.
 8. ⬜ **DTW** — `HanctDtw`, extra `[dtw]` (`dtaidistance`/`tslearn`).
 ### Fechamento

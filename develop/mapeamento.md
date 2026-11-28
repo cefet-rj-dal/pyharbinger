@@ -70,7 +70,7 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 |---|---|---|---|
 | `trans_sax.R` / `trans_xsax.R` | `TransSax` / `TransXsax` | SAX/xSAX nativo | ✅ (paridade exata) |
 | `hmo_sax.R` / `hmo_xsax.R` / `hdis_sax.R` | `HmoSax` / `HmoXsax` / `HdisSax` | motif/discord via SAX nativo | ✅ (paridade exata nas 3 séries) |
-| `hmo_mp.R` / `hdis_mp.R` | `HmoMp` / `HdisMp` | **Keogh++** Matrix Profile (`stumpy`, extra `[motif]`, STOMP + Annotation Vector + discord adaptativo) | ✅ ➕ (HmoMp F1 1.00 vs R 0.43; HdisMp 5.09/4.93 vs R 3.26) |
+| `hmo_mp.R` / `hdis_mp.R` | `HmoMp` / `HdisMp` | **Keogh++** Matrix Profile nativo em NumPy puro (STOMP/MASS + Annotation Vectors + discord adaptativo; zero dep externa) | ✅ ➕ (paridade exata com R nativo `mp_native.R`; HdisMp 5.09/4.93 vs legado `tsmp` 3.26) |
 
 ## Ensembles / visualização
 | R | Python | Status |

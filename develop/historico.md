@@ -292,31 +292,29 @@ total), notebook `anomaly/03-emd` compilado, ruff + pytest + build + twine verde
 0.12.0→0.13.0 (branch `milestone-emd` publicada). **Próximo:** Motif/discord por matrix profile
 (`HmoMp`/`HdisMp`).
 
-## M23 — Ciclo 2: Matrix Profile Keogh++ (`HmoMp`, `HdisMp`) via extra `[motif]` (`stumpy`) (0.14.0, 2026-11-28, branch `milestone-mp`)
+## M23 — Ciclo 2: Matrix Profile Keogh++ nativo (`HmoMp`, `HdisMp`) em NumPy puro (0.14.0, 2026-11-28, branch `milestone-mp`)
 `src/pyharbinger/matrix_profile.py`: releitura **Keogh++** (Opção B, decidida com o Eduardo após
 diagnóstico empírico de que o R `tsmp` ignorava `qtd`, puxava 3 vizinhos espúrios por discord e
-rotulava discords como `"motif"`). Embrulha `stumpy` (`stumpy>=1.12`, extra `[motif]` com import
-preguiçoso + `ImportError` acionável; wheel py3.14 validado) sobre um único motor STOMP exato,
-expondo `mp_`, `mpi_` e `av_` na instância para futuras extensões `++`. **`HmoMp`:** aplica
-Flatness Annotation Vector (Dau & Keogh 2017, *Matrix Profile V* §3.1) e respeita `qtd` (mínimo de
-ocorrências) + `n_motifs=1` default → recupera `[24, 49, 74]` (**SoftED-F1 = 1.00** vs 0.43 do R
-em `examples_motifs$simple`; com `n_motifs=3, annotation=False` reproduz o R exatamente).
-**`HdisMp`:** definição pura de discord do Keogh (sem vizinhos espúrios, `type="discord"`) +
-Complexity Annotation Vector (Batista & Keogh 2014; Dau & Keogh 2017 §3.2) + seleção adaptativa
-via `har_outliers` quando `qtd=None` (ou Top-K com `qtd=k`). **Gate Ação 1++ PASSOU** em
-`examples_anomalies` (10 séries, `w=10`): Top-1 AV **5.09** / Adaptativo AV **4.93** > R `tsmp`
-**3.26** (+51–56%). Documentação completa referenciando a linhagem Keogh (2005/2014/2016/2017).
-`test_matrix_profile.py` (+8 testes), notebook `symbolic/02-matrix-profile` compilado, ruff +
-pytest + build + twine verdes. **Backport R concluído (`2.2.737`):** motor STOMP/MASS nativo em
-base R (`R/mp_native.R`), `hmo_mp.R`/`hdis_mp.R` alinhados ao Keogh++ (sem `mode` legado do `tsmp`,
-`type="discord"`, SoftED-F1 `hdis_mp` = **4.9302** Adaptativo / **5.0905** Top-1, idêntico ao
-Python), e **`tsmp` 100% removido** de DESCRIPTION/NAMESPACE. Versões 0.13.0→0.14.0. **Próximo:**
-GARCH (`HanrGarch`/`HcpGarch`).
+rotulava discords como `"motif"`). Implementação **100% nativa em NumPy puro** (zero dependência
+`stumpy`/`numba`, sem extra `[motif]`): motor único STOMP/MASS via `np.fft.rfft` e produto escalar
+deslizante, expondo `mp_`, `mpi_` e `av_` na instância para futuras extensões `++`. **`HmoMp`:**
+aplica Flatness Annotation Vector (Dau & Keogh 2017, *Matrix Profile V* §3.1) e respeita `qtd`
+(mínimo de ocorrências) + `n_motifs=1` default. **`HdisMp`:** definição pura de discord do Keogh
+(sem vizinhos espúrios, `type="discord"`) + Complexity Annotation Vector (Batista & Keogh 2014;
+Dau & Keogh 2017 §3.2) + seleção adaptativa via `har_outliers` quando `qtd=None` (ou Top-K com
+`qtd=k`). **Gate Ação 1++ PASSOU** em `examples_anomalies` (10 séries, `w=10`): Top-1 AV **5.0905**
+/ Adaptativo AV **4.9302** > R `tsmp` legado **3.2610** (+51–56%). Documentação completa
+referenciando a linhagem Keogh (2005/2014/2016/2017). **Backport R concluído (`3ad69b5e`,
+`2.2.737`):** motor STOMP/MASS nativo em base R (`R/mp_native.R`), `hmo_mp.R`/`hdis_mp.R` alinhados
+ao Keogh++ (SoftED-F1 `hdis_mp` = **4.9302** Adaptativo / **5.0905** Top-1, idêntico ao Python), e
+**`tsmp` 100% removido** de DESCRIPTION/NAMESPACE. `test_matrix_profile.py` (+6 testes), notebook
+`symbolic/02-matrix-profile` compilado, ruff + pytest + build + twine verdes. Versões 0.13.0→0.14.0.
+**Próximo:** GARCH (`HanrGarch`/`HcpGarch`).
 
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); `milestone-emd` (**0.13.0**) e `milestone-mp`
-  (**0.14.0**) prontas para revisão. Deep (`HanAutoencoder`/`HcpWaypoint`) concluído externamente em
-  `pydaltoolboxdp 0.6.0`. Extra opcional `[motif]` (`stumpy>=1.12`) adicionado.
+  (**0.14.0**, 100% nativo sem `stumpy`) prontas para revisão. Deep (`HanAutoencoder`/`HcpWaypoint`)
+  concluído externamente em `pydaltoolboxdp 0.6.0`. Núcleo continua sem deps pesadas novas.
 - **Cobertura:** Ciclo 1 **FECHADO** (0.11.0); Ciclo 2 com ✅ `HanrWavelet` (0.12.0) + ✅ família EMD
   (`HanrEmd`/`HanrRtad`/`HanrRemd`, 0.13.0) + ✅ Matrix Profile Keogh++ (`HmoMp`/`HdisMp`, 0.14.0) +
   ✅ Deep externo (`pydaltoolboxdp`). **Próximos:** GARCH (`HanrGarch`/`HcpGarch`), DTW (`HanctDtw`).
