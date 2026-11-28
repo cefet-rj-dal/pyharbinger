@@ -292,14 +292,30 @@ total), notebook `anomaly/03-emd` compilado, ruff + pytest + build + twine verde
 0.12.0→0.13.0 (branch `milestone-emd` publicada). **Próximo:** Motif/discord por matrix profile
 (`HmoMp`/`HdisMp`).
 
+## M23 — Ciclo 2: Matrix Profile Keogh++ (`HmoMp`, `HdisMp`) via extra `[motif]` (`stumpy`) (0.14.0, 2026-11-28, branch `milestone-mp`)
+`src/pyharbinger/matrix_profile.py`: releitura **Keogh++** (Opção B, decidida com o Eduardo após
+diagnóstico empírico de que o R `tsmp` ignorava `qtd`, puxava 3 vizinhos espúrios por discord e
+rotulava discords como `"motif"`). Embrulha `stumpy` (`stumpy>=1.12`, extra `[motif]` com import
+preguiçoso + `ImportError` acionável; wheel py3.14 validado) sobre um único motor STOMP exato,
+expondo `mp_`, `mpi_` e `av_` na instância para futuras extensões `++`. **`HmoMp`:** aplica
+Flatness Annotation Vector (Dau & Keogh 2017, *Matrix Profile V* §3.1) e respeita `qtd` (mínimo de
+ocorrências) + `n_motifs=1` default → recupera `[24, 49, 74]` (**SoftED-F1 = 1.00** vs 0.43 do R
+em `examples_motifs$simple`; com `n_motifs=3, annotation=False` reproduz o R exatamente).
+**`HdisMp`:** definição pura de discord do Keogh (sem vizinhos espúrios, `type="discord"`) +
+Complexity Annotation Vector (Batista & Keogh 2014; Dau & Keogh 2017 §3.2) + seleção adaptativa
+via `har_outliers` quando `qtd=None` (ou Top-K com `qtd=k`). **Gate Ação 1++ PASSOU** em
+`examples_anomalies` (10 séries, `w=10`): Top-1 AV **5.09** / Adaptativo AV **4.93** > R `tsmp`
+**3.26** (+51–56%). Documentação completa referenciando a linhagem Keogh (2005/2014/2016/2017).
+`test_matrix_profile.py` (+8 testes), notebook `symbolic/02-matrix-profile` compilado, ruff +
+pytest + build + twine verdes. Versões 0.13.0→0.14.0. **Próximo:** GARCH (`HanrGarch`/`HcpGarch`).
+
 ## Estado atual (o resto está em `planejamento.md`)
-- **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); **`0.13.0` (`milestone-emd` publicada)** fecha a
-  família EMD (`HanrEmd`/`HanrRtad`/`HanrRemd`, nativo via `pytspredit.emd.emd`). Deep (`HanAutoencoder`/
-  `HcpWaypoint`) concluído externamente em `pydaltoolboxdp 0.6.0`. Depende de pydaltoolbox + pytspredit +
-  matplotlib (PyPI).
+- **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); `milestone-emd` (**0.13.0**) e `milestone-mp`
+  (**0.14.0**) prontas para revisão. Deep (`HanAutoencoder`/`HcpWaypoint`) concluído externamente em
+  `pydaltoolboxdp 0.6.0`. Extra opcional `[motif]` (`stumpy>=1.12`) adicionado.
 - **Cobertura:** Ciclo 1 **FECHADO** (0.11.0); Ciclo 2 com ✅ `HanrWavelet` (0.12.0) + ✅ família EMD
-  (`HanrEmd`/`HanrRtad`/`HanrRemd`, 0.13.0) + ✅ Deep externo (`pydaltoolboxdp`). **Próximos:**
-  matrix-profile (`HmoMp`/`HdisMp`), GARCH (`HanrGarch`/`HcpGarch`), DTW (`HanctDtw`).
+  (`HanrEmd`/`HanrRtad`/`HanrRemd`, 0.13.0) + ✅ Matrix Profile (`HmoMp`/`HdisMp`, 0.14.0) + ✅ Deep
+  externo (`pydaltoolboxdp`). **Próximos:** GARCH (`HanrGarch`/`HcpGarch`), DTW (`HanctDtw`).
 - **R harbinger:** master em **2.2.727** (`8c20ef60`, pushed); largou `strucchange`, `ocp`, `forecast`
   **e `hht`**; ainda importa `changepoint`, `wavelets`, `rugarch`, `tsmp` e `dtwclust`. CRAN = Eduardo.
 - `main` é a única branch de código (os `milestone-*` já mesclados foram apagados).

@@ -43,6 +43,7 @@ from .decomposition import HanrEmd, HanrRemd, HanrRtad, HanrWavelet
 from .ensemble import HarEnsemble, HarEnsembleFuzzy
 from .evaluation import HarEval, HarEvalSoft
 from .harbinger import Harbinger
+from .matrix_profile import HdisMp, HmoMp
 from .multivariate import HmuPca
 from .online import (
     HarMemoryFull,
@@ -79,7 +80,7 @@ from .utils import (
     mas,
 )
 
-__version__ = "0.13.0"
+__version__ = "0.14.0"
 
 __all__ = [
     "HancMl",
@@ -130,7 +131,9 @@ __all__ = [
     "HcpPageHinkley",
     "HcpPelt",
     "HcpScp",
+    "HdisMp",
     "HdisSax",
+    "HmoMp",
     "HmoSax",
     "HmoXsax",
     "HmuPca",

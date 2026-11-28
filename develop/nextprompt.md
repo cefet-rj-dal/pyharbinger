@@ -4,14 +4,18 @@ verify-dependency-backends — se existirem nesta máquina) e, no develop/: plan
 que falta), historico.md (a história), mapeamento.md (R↔Python), parity.md (metodologia + matriz).
 
 ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico. O `main` está em
-0.12.0 (`HanrWavelet`) e a branch `milestone-emd` (0.13.0, publicada) concluiu a família EMD
-(`HanrEmd`/`HanrRtad`/`HanrRemd`) via `pytspredit.emd.emd` (sem dep externa): `HanrEmd` e
-`HanrRtad` com paridade EXATA 10/10 vs R; `HanrRemd` passou o gate SoftED-F1 (8.1327 > R `hht`
-7.6020). O backport no R `harbinger` (`8c20ef60`, versão Boeing `2.2.727`, pushed) migrou
-`hanr_remd.R` para `.har_ceemd` (SoftED-F1 8.0303) e removeu `hht` 100% de DESCRIPTION/NAMESPACE.
-O item Deep foi concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder` e
-`HcpWaypoint`). Próximo trabalho: **Motif/discord por matrix profile (`HmoMp`/`HdisMp`)**, seguido
-de **GARCH (`HanrGarch`/`HcpGarch`)** e **DTW (`HanctDtw`)**, conforme `planejamento.md`.
+0.12.0 (`HanrWavelet`). Concluídos na sequência:
+- `milestone-emd` (0.13.0, publicada): família EMD (`HanrEmd`/`HanrRtad`/`HanrRemd`) via
+  `pytspredit.emd.emd` (sem dep externa; `HanrEmd`/`HanrRtad` exatos 10/10 vs R; `HanrRemd`
+  SoftED-F1 8.1327 > R `hht` 7.6020). Backport R (`8c20ef60`, `2.2.727`, pushed) migrou
+  `hanr_remd.R` para `.har_ceemd` (8.0303) e removeu `hht` 100%.
+- `milestone-mp` (0.14.0): Matrix Profile **Keogh++** (`HmoMp`/`HdisMp`) via extra `[motif]`
+  (`stumpy>=1.12`, import preguiçoso), STOMP + Annotation Vector (Dau & Keogh 2017) + discord
+  adaptativo: `HmoMp` F1 **1.00** vs R 0.43 em `examples_motifs$simple`; `HdisMp` **5.09** (Top-1 AV)
+  / **4.93** (Adaptativo AV) > R `tsmp` **3.26** em `examples_anomalies`. Expõe `mp_`/`mpi_`/`av_`.
+- Deep concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder`/`HcpWaypoint`).
+Próximo trabalho: **GARCH (`HanrGarch`/`HcpGarch`, extra `[garch]`)**, seguido de **DTW
+(`HanctDtw`, extra `[dtw]`)**, conforme `planejamento.md`.
 
 PRINCÍPIOS (confirme em poucas linhas e siga)
 - Python = releitura canônica / R = backport; **incrementar métodos ++ + reduzir dependência**

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyharbinger"
-version = "0.13.0"
+version = "0.14.0"
 description = "A unified time series event detection framework (Python port of the R harbinger framework)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -39,6 +39,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+motif = ["stumpy>=1.12"]
 dev = ["pytest>=7", "ruff>=0.1", "build", "twine"]
 docs = ["jupytext>=1.16", "nbconvert>=7", "nbclient>=0.9", "ipykernel>=6"]
 
