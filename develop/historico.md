@@ -284,26 +284,22 @@ centrada) e **`HanrRemd`** (curvatura mínima da rugosidade acumulada via `FitCu
 `max(p, d+1, q)` antes das estatísticas, eliminando o transiente difuso do statsmodels).
 **Paridade R↔Python:** `HanrEmd` e `HanrRtad` **EXATOS 10/10** em `examples_anomalies` contra o R
 (`emd_native.R`, SoftED-F1 RTAD = 7.7359 em ambos); **`HanrRemd` PASSA o gate Ação 1++** com
-SoftED-F1 soma/10 = **8.1327** > R `hanr_remd` (`hht::CEEMD`) **7.6020**. `test_decomposition.py`
-expandido (+33 testes), notebook `anomaly/03-emd` compilado, ruff + pytest + build + twine verdes.
-Versões 0.12.0→0.13.0. **Próximo:** Motif/discord por matrix profile (`stumpy`), GARCH (`arch`) ou
-DTW (`dtaidistance`/`tslearn`).
+SoftED-F1 soma/10 = **8.1327** > R `hanr_remd` (`hht::CEEMD`) **7.6020**. **Backport R concluído
+(`8c20ef60`, Boeing `2.2.727`, pushed):** `hanr_remd.R` migrado para `.har_ceemd` (com guardas
+`sd_fd == 0` e `nimf < 4`), SoftED-F1 R sobe para **8.0303** (7/8 séries limpas idênticas ao Python),
+e `hht` 100% removido de DESCRIPTION/NAMESPACE. `test_decomposition.py` expandido (+33 testes, 289
+total), notebook `anomaly/03-emd` compilado, ruff + pytest + build + twine verdes. Versões
+0.12.0→0.13.0 (branch `milestone-emd` publicada). **Próximo:** Motif/discord por matrix profile
+(`HmoMp`/`HdisMp`).
 
 ## Estado atual (o resto está em `planejamento.md`)
-- **pyharbinger:** PyPI latest **0.11.0** (benchmark datasets, publicada); **0.12.0** (HanrWavelet, Ciclo 2)
-  em branch `milestone-wavelet`, aguardando revisão. Depende de pydaltoolbox + pytspredit + matplotlib (PyPI).
-- **Cobertura:** núcleo + avaliação + anomalias base + FFT-híbridos + change points (ruptures
-  + nativos + os 3 ++ strucchange/forecast/ocp) + clustering + multivariado (HancMl/HmuPca) +
-  ensemble (`HarEnsemble` majoritário + `HarEnsembleFuzzy`) + `HanrArima` (ARIMA++) + `HanrFftSma`
-  + **simbólico (`TransSax`/`TransXsax`/`HmoSax`/`HmoXsax`/`HdisSax`)** + **plots (`har_plot`/
-  `har_ensemble_plot`/`har_ensemble_plot_models`)** + **online (`HarOnlineSession` + fontes incl. Kafka/
-  memória/execução)** + **stream eval (`HarStreamEval`/`har_stream_experiment`)** + **datasets de benchmark
-  (`datasets.benchmark`/`loadfulldata` — 26 datasets Eidolon — + `examples_harbinger`)**. **Ciclo 1
-  FECHADO** (0.11.0): não há runner `united()` a portar (o `united.R` do R é só doc de datasets; a única
-  função, `loadfulldata`, já foi portada). **Ciclo 2 iniciado:** ✅ `HanrWavelet` (0.12.0, MODWT nativo
-  via pytspredit). **Próximos:** EMD (nativo via pytspredit), matrix-profile (`stumpy`), GARCH (`arch`),
-  DTW, deep (só stub).
-- **R harbinger:** master em **2.2.717** (`hdis_sax`→discord; `har_source_kafka`→abstração sem-dep); largou
-  `strucchange`, `ocp` **e `forecast`**; ainda importa `changepoint` e as libs do Ciclo 2 (`hht`, `wavelets`,
-  `rugarch`, `tsmp`, `dtwclust`). CRAN/commits do R = Eduardo.
+- **pyharbinger:** `main` em **0.12.0** (`HanrWavelet`); **`0.13.0` (`milestone-emd` publicada)** fecha a
+  família EMD (`HanrEmd`/`HanrRtad`/`HanrRemd`, nativo via `pytspredit.emd.emd`). Deep (`HanAutoencoder`/
+  `HcpWaypoint`) concluído externamente em `pydaltoolboxdp 0.6.0`. Depende de pydaltoolbox + pytspredit +
+  matplotlib (PyPI).
+- **Cobertura:** Ciclo 1 **FECHADO** (0.11.0); Ciclo 2 com ✅ `HanrWavelet` (0.12.0) + ✅ família EMD
+  (`HanrEmd`/`HanrRtad`/`HanrRemd`, 0.13.0) + ✅ Deep externo (`pydaltoolboxdp`). **Próximos:**
+  matrix-profile (`HmoMp`/`HdisMp`), GARCH (`HanrGarch`/`HcpGarch`), DTW (`HanctDtw`).
+- **R harbinger:** master em **2.2.727** (`8c20ef60`, pushed); largou `strucchange`, `ocp`, `forecast`
+  **e `hht`**; ainda importa `changepoint`, `wavelets`, `rugarch`, `tsmp` e `dtwclust`. CRAN = Eduardo.
 - `main` é a única branch de código (os `milestone-*` já mesclados foram apagados).

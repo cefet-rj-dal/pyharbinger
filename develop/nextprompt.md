@@ -3,12 +3,15 @@ memória do projeto (pyharbinger-port, back-implementation-initiative, boeing-ve
 verify-dependency-backends — se existirem nesta máquina) e, no develop/: planejamento.md (só o
 que falta), historico.md (a história), mapeamento.md (R↔Python), parity.md (metodologia + matriz).
 
-ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico. O `main` atual
-está em 0.12.0. O item Deep foi concluído externamente no pydaltoolboxdp 0.6.0 local:
-`HanAutoencoder` e `HcpWaypoint` especializam `pyharbinger.Harbinger`, sem adicionar torch ou
-stubs a este pacote. A paridade R↔Python foi exata a `1e-7`; os 12 exemplos concretos foram
-transferidos de harbinger para daltoolboxdp. Próximo trabalho próprio continua sendo EMD,
-conforme `planejamento.md`.
+ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico. O `main` está em
+0.12.0 (`HanrWavelet`) e a branch `milestone-emd` (0.13.0, publicada) concluiu a família EMD
+(`HanrEmd`/`HanrRtad`/`HanrRemd`) via `pytspredit.emd.emd` (sem dep externa): `HanrEmd` e
+`HanrRtad` com paridade EXATA 10/10 vs R; `HanrRemd` passou o gate SoftED-F1 (8.1327 > R `hht`
+7.6020). O backport no R `harbinger` (`8c20ef60`, versão Boeing `2.2.727`, pushed) migrou
+`hanr_remd.R` para `.har_ceemd` (SoftED-F1 8.0303) e removeu `hht` 100% de DESCRIPTION/NAMESPACE.
+O item Deep foi concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder` e
+`HcpWaypoint`). Próximo trabalho: **Motif/discord por matrix profile (`HmoMp`/`HdisMp`)**, seguido
+de **GARCH (`HanrGarch`/`HcpGarch`)** e **DTW (`HanctDtw`)**, conforme `planejamento.md`.
 
 PRINCÍPIOS (confirme em poucas linhas e siga)
 - Python = releitura canônica / R = backport; **incrementar métodos ++ + reduzir dependência**

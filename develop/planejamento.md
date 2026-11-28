@@ -61,9 +61,11 @@ sem torch e sem duplicar esses modelos. Demais famílias a refinar.
 6. ✅ **EMD (0.13.0)** — `HanrEmd`/`HanrRtad`/`HanrRemd` reusando `pytspredit.emd.emd` (EMD
    determinístico nativo) + `pydaltoolbox.FitCurvatureMin/Max` + `pytspredit.TsArima`. Paridade
    EXATA 10/10 em `HanrEmd` e `HanrRtad` contra R (`emd_native.R`); `HanrRemd` (com neutralização
-   do warm-up ARIMA) vence o gate SoftED-F1 (**8.1327 > R 7.6020**). Sem dep nova; backport de
-   `hanr_remd.R` para `.har_ceemd` (derrubando `hht` no R) pendente do Eduardo.
-4. ⬜ **Motif/discord por matrix profile** — `HmoMp`/`HdisMp`, extra `[motif]` (`stumpy`).
+   do warm-up ARIMA) vence o gate SoftED-F1 (**8.1327 > R `hht` 7.6020**). Sem dep nova; backport
+   no R concluído (`8c20ef60`, `2.2.727`: `hanr_remd.R` em `.har_ceemd`, SoftED-F1 **8.0303**,
+   `hht` 100% removido de DESCRIPTION/NAMESPACE).
+4. 🚧 **Motif/discord por matrix profile** — `HmoMp`/`HdisMp`, extra `[motif]` (`stumpy` — validar
+   wheel/numba no Python alvo). Próximo marco.
 5. ⬜ **GARCH** — `HanrGarch`/`HcpGarch`, extra `[garch]` (`arch`).
 8. ⬜ **DTW** — `HanctDtw`, extra `[dtw]` (`dtaidistance`/`tslearn`).
 ### Fechamento
