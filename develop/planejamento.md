@@ -58,10 +58,11 @@ dep pesada** (não entram `[emd]`/`[wavelet]`). Deep foi concluído externamente
 sem torch e sem duplicar esses modelos. Demais famílias a refinar.
 7. ✅ **Wavelet (0.12.0)** — `HanrWavelet` reusa `pytspredit.wavelet.modwt` (MODWT nativo). Paridade
    EXATA nas 10 séries (pytspredit modwt == R `wavelets::modwt`). Sem dep nova, sem backport R.
-6. 🚧 **EMD** — `HanrEmd`/`HanrRemd`/`HanrRtad` reusando `pytspredit.emd` (`eemd`=CEEMD nativo) +
-   `pydaltoolbox.FitCurvatureMin/Max` + `pytspredit.ts_arima`. ⚠️ R usa `hht::CEEMD` (backend
-   diferente) → decidir faithful-via-backport-R (trocar hht por emd nativo no R, dropar `hht`) vs ++
-   (gate SoftED-F1). Próximo marco.
+6. ✅ **EMD (0.13.0)** — `HanrEmd`/`HanrRtad`/`HanrRemd` reusando `pytspredit.emd.emd` (EMD
+   determinístico nativo) + `pydaltoolbox.FitCurvatureMin/Max` + `pytspredit.TsArima`. Paridade
+   EXATA 10/10 em `HanrEmd` e `HanrRtad` contra R (`emd_native.R`); `HanrRemd` (com neutralização
+   do warm-up ARIMA) vence o gate SoftED-F1 (**8.1327 > R 7.6020**). Sem dep nova; backport de
+   `hanr_remd.R` para `.har_ceemd` (derrubando `hht` no R) pendente do Eduardo.
 4. ⬜ **Motif/discord por matrix profile** — `HmoMp`/`HdisMp`, extra `[motif]` (`stumpy`).
 5. ⬜ **GARCH** — `HanrGarch`/`HcpGarch`, extra `[garch]` (`arch`).
 8. ⬜ **DTW** — `HanctDtw`, extra `[dtw]` (`dtaidistance`/`tslearn`).

@@ -39,7 +39,7 @@ from .changepoint import (
 )
 from .classification import HancMl
 from .clustering import HanctKmeans
-from .decomposition import HanrWavelet
+from .decomposition import HanrEmd, HanrRemd, HanrRtad, HanrWavelet
 from .ensemble import HarEnsemble, HarEnsembleFuzzy
 from .evaluation import HarEval, HarEvalSoft
 from .harbinger import Harbinger
@@ -79,12 +79,13 @@ from .utils import (
     mas,
 )
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 
 __all__ = [
     "HancMl",
     "HanctKmeans",
     "HanrArima",
+    "HanrEmd",
     "HanrFbiad",
     "HanrFft",
     "HanrFftAmoc",
@@ -94,6 +95,8 @@ __all__ = [
     "HanrFftSma",
     "HanrHistogram",
     "HanrMl",
+    "HanrRemd",
+    "HanrRtad",
     "HanrWavelet",
     "HarEnsemble",
     "HarEnsembleFuzzy",

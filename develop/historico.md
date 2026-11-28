@@ -274,6 +274,21 @@ O gate contra o R harbinger foi exato a `1e-7` para resíduos, eventos e `tau`; 
 concretos Deep ++ foram transferidos do harbinger para daltoolboxdp e ganharam pares Python.
 Não houve alteração de código ou dependência no pyharbinger.
 
+## M22 — Ciclo 2: família EMD (`HanrEmd`, `HanrRtad`, `HanrRemd`) via pytspredit (0.13.0, 2026-11-28, branch `milestone-emd`)
+`src/pyharbinger/decomposition.py`: implementa os três detectores EMD reusando o EMD determinístico
+nativo `pytspredit.emd.emd` (sem dep externa `hht`/`EMD-signal`): **`HanrEmd`** (IMF de mais alta
+frequência + `har_candidate_selection_highgroup`), **`HanrRtad`** (seleção de IMFs por curvatura
+máxima de rugosidade via `FitCurvatureMax`, 1ª diferença + normalização por dispersão local móvel
+centrada) e **`HanrRemd`** (curvatura mínima da rugosidade acumulada via `FitCurvatureMin` +
+`TsArima(auto="aicc")` + `har_deviation_l1`/`har_filter_ratio` + neutralização do warm-up
+`max(p, d+1, q)` antes das estatísticas, eliminando o transiente difuso do statsmodels).
+**Paridade R↔Python:** `HanrEmd` e `HanrRtad` **EXATOS 10/10** em `examples_anomalies` contra o R
+(`emd_native.R`, SoftED-F1 RTAD = 7.7359 em ambos); **`HanrRemd` PASSA o gate Ação 1++** com
+SoftED-F1 soma/10 = **8.1327** > R `hanr_remd` (`hht::CEEMD`) **7.6020**. `test_decomposition.py`
+expandido (+33 testes), notebook `anomaly/03-emd` compilado, ruff + pytest + build + twine verdes.
+Versões 0.12.0→0.13.0. **Próximo:** Motif/discord por matrix profile (`stumpy`), GARCH (`arch`) ou
+DTW (`dtaidistance`/`tslearn`).
+
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** PyPI latest **0.11.0** (benchmark datasets, publicada); **0.12.0** (HanrWavelet, Ciclo 2)
   em branch `milestone-wavelet`, aguardando revisão. Depende de pydaltoolbox + pytspredit + matplotlib (PyPI).

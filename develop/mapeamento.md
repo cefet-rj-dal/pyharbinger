@@ -40,7 +40,7 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 | `hanr_fft_sma.R` | `HanrFftSma` | periodograma (`spec.pgram`) → janela da média móvel + resíduo da SMA | ✅ (port fiel; paridade exata nas 10 séries) |
 | `hanr_arima.R` | `HanrArima` | **ARIMA++** reusa `pytspredit.fit_arima` (substituto DAL do auto.arima) + resíduos in-sample → derruba `forecast` do R | ✅ ➕ |
 | `hanr_garch.R` | `HanrGarch` | `arch` (sGARCH+ARMA) | 🧩 `[garch]` |
-| `hanr_emd.R` / `hanr_remd.R` / `hanr_rtad.R` | `HanrEmd` / `HanrRemd` / `HanrRtad` | EMD (`hht` no R) | 🧩 `[emd]` |
+| `hanr_emd.R` / `hanr_remd.R` / `hanr_rtad.R` | `HanrEmd` / `HanrRemd` / `HanrRtad` | EMD determinístico nativo via `pytspredit.emd.emd` (+ `TsArima` no REMD; sem dep externa) | ✅ (Emd/Rtad exatos 10/10; Remd adapted ++ 8.13 > 7.60) |
 | `hanr_wavelet.R` | `HanrWavelet` | MODWT nativo via `pytspredit.wavelet` (sem dep externa) | ✅ (paridade exata nas 10 séries) |
 | `han_autoencoder.R` | `pydaltoolboxdp.HanAutoencoder` | autoencoder real (torch), especializa `pyharbinger.Harbinger` | ✅ externo (pydaltoolboxdp 0.6.0 local) |
 
