@@ -18,9 +18,9 @@ from __future__ import annotations
 from math import log
 
 import numpy as np
-import ruptures as rpt
 from pytspredit import ts_data, ts_projection
 
+from ._cpt_native import cpt_amoc, cpt_binseg
 from .harbinger import Harbinger
 from .utils import har_candidate_selection_highgroup, mas
 
@@ -131,18 +131,16 @@ class HanrFft(Harbinger):
 def _spectrum_cut_index(freqs: np.ndarray, binseg: bool) -> int:
     """Cutoff index from a change point in the power spectrum (R ``compute_cut_index``).
 
-    R uses ``changepoint::cpt.mean`` (change in mean) with method AMOC or BinSeg
-    and returns the *last* detected change point. Here ``ruptures`` reproduces it
-    with the L2 (mean-shift) cost: AMOC = a single breakpoint; BinSeg = a
-    ``3*log(n)`` penalty (matching :class:`HcpPelt`'s calibration and R's cpts).
+    Uses the native mean-shift (SSE) segmentation engine (:func:`cpt_amoc` /
+    :func:`cpt_binseg`) and returns the last detected change point.
     """
     k = len(freqs)
     signal = np.asarray(freqs, dtype=float)
     if binseg:
-        bkps = rpt.Binseg(model="l2", min_size=1, jump=1).fit(signal).predict(pen=3.0 * log(k))
+        cpts = cpt_binseg(signal, Q=5, cost="mean", min_size=1, penalty=3.0 * log(max(k, 2)))
     else:
-        bkps = rpt.Dynp(model="l2", min_size=1, jump=1).fit(signal).predict(n_bkps=1)
-    cpts = [b for b in bkps if b < k]
+        cpts = cpt_amoc(signal, cost="mean", min_size=1)
+    cpts = [b for b in cpts if b < k]
     return cpts[-1] if cpts else 1
 
 

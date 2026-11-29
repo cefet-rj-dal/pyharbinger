@@ -54,19 +54,14 @@ _EXACT = {
     "histogram": HanrHistogram,
     "fbiad": HanrFbiad,
     "fft_sma": HanrFftSma,
-    "wavelet": HanrWavelet,
-    "emd": HanrEmd,
-    "rtad": HanrRtad,
-    "ml_knn": lambda: HanrMl(TsKnn(TsNormGminmax(), input_size=4, k=3)),
-}
-
-# Backend-dependent (ruptures vs changepoint::cpt.mean) FFT-cut hybrids: exact on
-# simple, SoftED-F1 sum close across all 10 series.
-_APPROX_FFT = {
     "fft_amoc": HanrFftAmoc,
     "fft_binseg": HanrFftBinseg,
     "fft_amoc_cusum": HanrFftAmocCusum,
     "fft_binseg_cusum": HanrFftBinsegCusum,
+    "wavelet": HanrWavelet,
+    "emd": HanrEmd,
+    "rtad": HanrRtad,
+    "ml_knn": lambda: HanrMl(TsKnn(TsNormGminmax(), input_size=4, k=3)),
 }
 
 # Optimizer/backend-sensitive detectors (statsmodels vs stats::arima; scipy vs
@@ -87,23 +82,6 @@ def test_exact_anomaly_detectors_match_r(dname):
         s = ANOMALIES[sname]["serie"].to_numpy()
         got = _events(builder().fit(s).detect(s))
         assert got == expected["idx"], f"{dname} on {sname}: got {got} != R {expected['idx']}"
-
-
-@pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/anomalies.R")
-@pytest.mark.parametrize("dname", list(_APPROX_FFT))
-def test_fft_hybrid_detectors_match_r_simple_and_f1(dname):
-    ref = _load()["detectors"][dname]
-    builder = _APPROX_FFT[dname]
-    s_simple = ANOMALIES["simple"]["serie"].to_numpy()
-    assert _events(builder().fit(s_simple).detect(s_simple)) == ref["series"]["simple"]["idx"]
-
-    ev = HarEvalSoft()
-    f1_sum = 0.0
-    for df in ANOMALIES.values():
-        det = builder().fit(df["serie"].to_numpy()).detect(df["serie"].to_numpy())
-        f1 = ev.evaluate(det["event"].to_numpy(), df["event"].to_numpy())["F1"]
-        f1_sum += 0.0 if np.isnan(f1) else f1
-    assert abs(f1_sum - ref["f1_sum"]) < 1.25
 
 
 @pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/anomalies.R")

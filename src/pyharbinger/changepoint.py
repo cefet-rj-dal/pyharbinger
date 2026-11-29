@@ -3,15 +3,13 @@
 Two groups are provided:
 
 * **Offline, cost-based** detectors that segment the whole series by changes in
-  mean/variance. The R package wraps ``changepoint::cpt.meanvar`` (Gaussian cost,
-  MBIC penalty); here they wrap the ``ruptures`` library with its Gaussian
-  (``"normal"``) cost. Because ``ruptures`` does not implement the MBIC penalty,
-  parity with R is **approximate** -- compare breakpoint positions, not exact
-  equality.
+  mean and variance using a native pure-NumPy segmentation engine
+  (:mod:`pyharbinger._cpt_native`):
 
-  * :class:`HcpAmoc` -- at most one change (``ruptures.Dynp``, ``n_bkps=1``).
-  * :class:`HcpBinseg` -- binary segmentation (``ruptures.Binseg``, ``n_bkps=Q``).
-  * :class:`HcpPelt` -- PELT (``ruptures.Pelt`` with a penalty).
+  * :class:`HcpAmoc` -- At Most One Change (exact O(n) single-split scan).
+  * :class:`HcpBinseg` -- Binary Segmentation (greedy recursive splitting).
+  * :class:`HcpPelt` -- Pruned Exact Linear Time (exact DP with pruning and
+    Liu-Wu-Zidek penalty).
 
 * **Online, streaming** detectors that scan the series once:
 
@@ -24,11 +22,11 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-import ruptures as rpt
 from pytspredit import ts_data
 from scipy import stats
 from scipy.special import gammaln, logsumexp
 
+from ._cpt_native import cpt_amoc, cpt_binseg, cpt_pelt
 from .harbinger import Harbinger, as_series_array
 from .utils import har_candidate_selection_highgroup, har_filter_boxplot, mas
 
@@ -63,11 +61,9 @@ def _detrend_residuals(y: np.ndarray) -> np.ndarray:
     return y - (intercept + slope * t)
 
 
-class _RupturesChangePoint(Harbinger):
-    """Shared machinery for the ruptures-backed offline detectors."""
+class _NativeChangePoint(Harbinger):
+    """Shared machinery for the native offline Gaussian mean/variance detectors."""
 
-    #: ruptures cost model (Gaussian mean/variance, like R's test.stat="Normal").
-    model = "normal"
     min_size = 2
 
     def _predict_bkps(self, signal: np.ndarray) -> list[int]:  # pragma: no cover
@@ -83,30 +79,60 @@ class _RupturesChangePoint(Harbinger):
         bkps = self._predict_bkps(signal)
         cp = np.zeros(n, dtype=bool)
         for b in bkps:
-            # ruptures breakpoints are segment end indices (exclusive); the last
-            # one equals n and is dropped. A breakpoint b marks a change after
-            # position b-1 (0-based), matching R's cpts[i] (1-based) -> b-1.
             if 0 < b < n:
                 cp[b - 1] = True
 
         return self._restore_refs(change_points=cp)
 
 
-class HcpAmoc(_RupturesChangePoint):
-    """At Most One Change (AMOC): the single most significant change in mean/variance."""
+class HcpAmoc(_NativeChangePoint):
+    """At Most One Change (AMOC): single most significant change in mean/variance.
+
+    Theory
+    ------
+    Minimizes the two-segment Gaussian profile negative log-likelihood
+    ``C(0, tau) + C(tau, n)`` over all split points ``tau`` with minimum segment
+    length 2.
+
+    References
+    ----------
+    - Hinkley DV (1970). Inference about the change-point in a sequence of random
+      variables. Biometrika, 57(1):1-17. doi:10.1093/biomet/57.1.1
+    - Killick R, Fearnhead P, Eckley IA (2012). Optimal detection of changepoints
+      with a linear computational cost. JASA, 107(500):1590-1598.
+
+    Porting
+    -------
+    Mirrors ``hcp_amoc.R`` / ``cpt_native.R``. Fidelity: exact vs native R backport.
+    """
 
     def _predict_bkps(self, signal):
-        algo = rpt.Dynp(model=self.model, min_size=self.min_size, jump=1).fit(signal)
-        return algo.predict(n_bkps=1)
+        return cpt_amoc(signal, cost="meanvar", min_size=self.min_size)
 
 
-class HcpBinseg(_RupturesChangePoint):
-    """Binary Segmentation (BinSeg).
+class HcpBinseg(_NativeChangePoint):
+    """Binary Segmentation (BinSeg) for mean/variance change points.
+
+    Theory
+    ------
+    Recursively splits the segment yielding the largest reduction in Gaussian
+    profile negative log-likelihood, up to ``Q`` change points.
 
     Parameters
     ----------
     Q:
         Maximum number of change points to search for.
+
+    References
+    ----------
+    - Scott AJ, Knott M (1974). A cluster analysis method for grouping means in
+      the analysis of variance. Biometrics, 30(3):507-512.
+    - Vostrikova L (1981). Detecting "disorder" in multidimensional random
+      processes. Soviet Mathematics Doklady, 24:55-59.
+
+    Porting
+    -------
+    Mirrors ``hcp_binseg.R`` / ``cpt_native.R``. Fidelity: exact vs native R backport.
     """
 
     def __init__(self, Q: int = 2):
@@ -114,32 +140,53 @@ class HcpBinseg(_RupturesChangePoint):
         self.Q = Q
 
     def _predict_bkps(self, signal):
-        algo = rpt.Binseg(model=self.model, min_size=self.min_size, jump=1).fit(signal)
-        return algo.predict(n_bkps=self.Q)
+        return cpt_binseg(signal, Q=self.Q, cost="meanvar", min_size=self.min_size)
 
 
-class HcpPelt(_RupturesChangePoint):
-    """Pruned Exact Linear Time (PELT).
+class HcpPelt(_NativeChangePoint):
+    """Pruned Exact Linear Time (PELT) for multiple mean/variance change points.
+
+    Theory
+    ------
+    Solves the penalized optimal-partitioning dynamic program with exact
+    inequality pruning (Killick, Fearnhead & Eckley, 2012). When ``penalty`` is
+    ``None``, uses the conservative Liu-Wu-Zidek (LWZ) penalty
+    ``2 * 0.299 * 3 * (log n)^2.1`` with ``min_size = 5`` to avoid
+    over-segmentation on smooth trends.
 
     Parameters
     ----------
     penalty:
-        Penalty value passed to ``ruptures.Pelt.predict``. When ``None`` a default
-        of ``3 * log(n)`` is used -- a BIC-style penalty for the Gaussian
-        mean/variance cost (two parameters per segment), chosen to give a
-        practically useful segmentation. R uses the MBIC penalty, which is not
-        reproduced exactly; tune ``penalty`` to control granularity.
+        Optional custom penalty per change point. When ``None`` the LWZ penalty
+        is used.
+    min_size:
+        Minimum segment length (default 5).
+
+    References
+    ----------
+    - Killick R, Fearnhead P, Eckley IA (2012). Optimal detection of changepoints
+      with a linear computational cost. JASA, 107(500):1590-1598.
+    - Liu J, Wu S, Zidek JV (1997). On segmented multivariate regression.
+      Statistica Sinica, 7(2):497-525.
+
+    Porting
+    -------
+    Mirrors ``hcp_pelt.R`` / ``cpt_native.R``. Fidelity: exact vs native R backport
+    (adapted ++ relative to legacy ``changepoint`` MBIC).
     """
 
-    def __init__(self, penalty: float | None = None):
+    def __init__(self, penalty: float | None = None, min_size: int = 5):
         super().__init__()
         self.penalty = penalty
+        self.min_size = min_size
 
     def _predict_bkps(self, signal):
-        n = len(signal)
-        pen = self.penalty if self.penalty is not None else 3.0 * float(np.log(n))
-        algo = rpt.Pelt(model=self.model, min_size=self.min_size, jump=1).fit(signal)
-        return algo.predict(pen=pen)
+        return cpt_pelt(
+            signal,
+            cost="meanvar",
+            min_size=self.min_size,
+            penalty=self.penalty,
+        )
 
 
 class HcpKswin(Harbinger):

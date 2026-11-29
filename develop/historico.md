@@ -377,6 +377,19 @@ Expandidos os 19 notebooks ad-hoc para um espelho **1:1 completo de `harbinger/e
 gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot_models`) com
 **0 falhas e 0 links quebrados**.
 
+## Back-impl final: AMOC/BinSeg/PELT nativos (remove `ruptures`/`changepoint`) + MODWT nativo no R (remove `wavelets`) (2026-11-28, branch `native-cpt-wavelet`)
+- **Python (`src/pyharbinger/_cpt_native.py`):** motor puro NumPy com somas prefixadas O(1) para
+  AMOC, BinSeg e PELT (custo Gaussiano mean+variance e mean-only SSE; PELT com penalidade LWZ e
+  `min_size=5` → SoftED-F1 **1.7545** vs R `changepoint` 1.0878 e `ruptures` 0.8508). Removida a
+  dependência `ruptures` de `pyproject.toml` (fim do atrito de wheel no Python 3.14).
+- **R (`c:\Git\dal\harbinger`, `2.2.767` — pendente commit/push com OK do Eduardo):** criado
+  `R/cpt_native.R` (espelho 1:1 de `_cpt_native.py`) para `hcp_{amoc,binseg,pelt}` e os 4 híbridos
+  `hanr_fft_{amoc,binseg}*`, e MODWT nativo alinhado ao `tspredit`/`pytspredit` em `R/hanr_wavelet.R`.
+  Removidos `changepoint` e `wavelets` de `DESCRIPTION`/`NAMESPACE` (**9/9** pacotes externos de
+  algoritmo removidos do R `harbinger`).
+- **Paridade:** promovidos `HcpAmoc`/`HcpBinseg`/`HcpPelt` (7/7 exato) e os 4 híbridos FFT (10/10
+  exato) + `HanrWavelet` (10/10 exato) para guards exatos em `tests/test_quality_{changepoints,anomalies}.py`.
+
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** **`0.16.0` PUBLICADA no PyPI** e mesclada em `main` (fecha **100% do Ciclo 2**
   com `HanrWavelet` 0.12.0 + EMD 0.13.0 + Matrix Profile Keogh++ 0.14.0 + GARCH++ 0.15.0 +

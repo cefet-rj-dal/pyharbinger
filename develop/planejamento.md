@@ -38,12 +38,14 @@ FECHADOS** sem nenhuma dependência pesada nova no Python (Deep concluído exter
   CRAN (master **2.2.757**; restam apenas `changepoint` e `wavelets` de pacotes externos de
   algoritmo).
 
-## Candidatos opcionais de back-implementation ainda abertos (caso a caso)
-- `ruptures` (Python) / `changepoint` (R) → PELT / BinSeg / AMOC nativos (remove a última dep com
-  atrito de wheel no py3.14 no Python e `changepoint` no R; revalida `HcpAmoc`/`HcpBinseg`/
-  `HcpPelt` + cutoffs dos híbridos FFT).
-- `wavelets` (R) → reusar MODWT nativo do `tspredit` no R `hanr_wavelet.R` (alinhando com o Python,
-  que já usa `pytspredit.wavelet.modwt`, e removendo `wavelets` do R).
+## Candidatos opcionais de back-implementation — CONCLUÍDOS ✅
+- ✅ `ruptures` (Python) / `changepoint` (R) → PELT / BinSeg / AMOC nativos (`_cpt_native.py` /
+  `R/cpt_native.R`), removendo `ruptures` do Python (zero atrito de wheel no py3.14) e `changepoint`
+  do R; paridade exata 7/7 em `HcpAmoc`/`HcpBinseg`/`HcpPelt` (PELT LWZ = 1.7545 vs 1.0878 R
+  `changepoint` / 0.8508 `ruptures`) e 10/10 nos 4 híbridos FFT.
+- ✅ `wavelets` (R) → MODWT nativo alinhado com `tspredit`/`pytspredit.wavelet` em `R/hanr_wavelet.R`,
+  removendo `wavelets` do R (paridade exata 10/10). R `harbinger 2.2.767` largou **9/9** pacotes
+  externos de algoritmo.
 
 ---
 

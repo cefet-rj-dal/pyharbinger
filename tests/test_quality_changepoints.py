@@ -9,11 +9,9 @@ import json
 import warnings
 from pathlib import Path
 
-import numpy as np
 import pytest
 
 from pyharbinger import (
-    HarEvalSoft,
     HcpAmoc,
     HcpBinseg,
     HcpBocpd,
@@ -45,7 +43,7 @@ def _events(det):
     return det.loc[det["event"], "idx"].tolist()
 
 
-# Deterministic & native backported detectors: exact detected-index parity vs R.
+# All 13 deterministic / native change-point detectors: exact detected-index parity vs R.
 _EXACT = {
     "page_hinkley": HcpPageHinkley,
     "cf_lr": HcpCfLr,
@@ -57,11 +55,6 @@ _EXACT = {
     "cf_ets": HcpCfEts,
     "bocpd": HcpBocpd,
     "garch": HcpGarch,
-}
-
-# ruptures vs R changepoint::cpt.* (different penalty: MBIC vs ruptures default):
-# compared on SoftED-F1 sum across the 7 series.
-_APPROX_RUPTURES = {
     "amoc": HcpAmoc,
     "binseg": HcpBinseg,
     "pelt": HcpPelt,
@@ -77,17 +70,3 @@ def test_exact_changepoint_detectors_match_r(dname):
         s = CHANGEPOINTS[sname]["serie"].to_numpy()
         got = _events(builder().fit(s).detect(s))
         assert got == expected["idx"], f"{dname} on {sname}: got {got} != R {expected['idx']}"
-
-
-@pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/changepoints.R")
-@pytest.mark.parametrize("dname", list(_APPROX_RUPTURES))
-def test_ruptures_changepoint_detectors_match_r_f1(dname):
-    ref = _load()["detectors"][dname]
-    builder = _APPROX_RUPTURES[dname]
-    ev = HarEvalSoft()
-    f1_sum = 0.0
-    for df in CHANGEPOINTS.values():
-        det = builder().fit(df["serie"].to_numpy()).detect(df["serie"].to_numpy())
-        f1 = ev.evaluate(det["event"].to_numpy(), df["event"].to_numpy())["F1"]
-        f1_sum += 0.0 if np.isnan(f1) else f1
-    assert abs(f1_sum - ref["f1_sum"]) < 1.0

@@ -10,8 +10,8 @@ the DAL Toolbox *Experiment Line*.
 
 `pyharbinger` unifies many detection methods under one interface (`fit` → `detect` →
 `evaluate`) and a common evaluation protocol, so different detectors can be compared fairly —
-reusing classic libraries (scikit-learn, numpy, pandas, scipy, ruptures) through thin
-adapters.
+reusing classic libraries (scikit-learn, numpy, pandas, scipy) through thin adapters and
+self-contained native implementations.
 
 It is the capstone of the DAL Python family:
 
@@ -24,10 +24,6 @@ It is the capstone of the DAL Python family:
 ```bash
 pip install pyharbinger
 ```
-
-> On **Python 3.14**, `ruptures` 1.1.x has no prebuilt wheel yet; install with
-> `pip install --prefer-binary pyharbinger` so pip uses the pure-Python
-> `ruptures` 1.0.6 wheel. Python 3.9–3.13 install directly.
 
 ## Quickstart
 
