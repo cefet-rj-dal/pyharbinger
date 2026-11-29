@@ -49,7 +49,23 @@ def as_series_array(serie) -> np.ndarray:
 
 
 class Harbinger(DalBase):
-    """Base detector: shared state handling and the default ``detect`` contract."""
+    """Base detector: shared state handling and the default ``detect`` contract.
+
+    Theory
+    ------
+    Defines the unified Experiment Line interface (``fit`` -> ``detect`` ->
+    ``evaluate``) and default residual scoring hooks (L2 deviation, 3-sigma
+    Gaussian outlier filter, first-of-group candidate selection).
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``harbinger.R``. Fidelity: exact.
+    """
 
     def __init__(self):
         # Shared detection hooks (mirror R harbinger()).

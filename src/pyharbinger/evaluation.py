@@ -95,7 +95,23 @@ def _metrics(tp, fp, fn, tn) -> dict:
 
 
 class HarEval(DalBase):
-    """Hard evaluation of event detection (confusion matrix + metrics)."""
+    """Hard evaluation of event detection (confusion matrix + metrics).
+
+    Theory
+    ------
+    Computes exact point-by-point true/false positives and negatives and derives
+    accuracy, precision, recall, F1, sensitivity, specificity, and balanced
+    accuracy.
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``har_eval.R``. Fidelity: exact.
+    """
 
     def evaluate(self, detection, event) -> dict:
         detection = _as_bool(detection)
@@ -111,10 +127,29 @@ class HarEval(DalBase):
 class HarEvalSoft(HarEval):
     """SoftED soft evaluation: partial credit within a tolerance window.
 
+    Theory
+    ------
+    Assigns triangular membership weights within a half-window ``sw_size``
+    around each ground-truth event and solves the optimal bipartite matching
+    with the Hungarian algorithm (``scipy.optimize.linear_sum_assignment``).
+
     Parameters
     ----------
     sw_size:
         Tolerance window (``k``) for soft matching.
+
+    References
+    ----------
+    - Salles R, Escobar L, Baroni L, Zorrilla R, Ziviani A, Kreischer V,
+      Delicato F, Pires PF, Maia L, Coutinho R, Assis L, Ogasawara E (2020).
+      Evaluating temporal bias in time series event detection methods.
+      Information Sciences.
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``har_eval_soft.R``. Fidelity: exact.
     """
 
     def __init__(self, sw_size: int = 15):

@@ -207,6 +207,15 @@ class HcpKswin(Harbinger):
         Significance level for the KS test.
     random_state:
         Seed for the random subsample.
+
+    References
+    ----------
+    - Raab C, Heusinger M, Schleif FM (2020). Reactive soft prototype computing
+      for concept drift streams. Neurocomputing, 416:340-351.
+
+    Porting
+    -------
+    Mirrors ``hcp_kswin.R``. Fidelity: stochastic (random subsample RNG).
     """
 
     def __init__(
@@ -286,6 +295,14 @@ class HcpPageHinkley(Harbinger):
         Detection threshold for the cumulative statistic.
     alpha:
         Forgetting factor applied to the cumulative score.
+
+    References
+    ----------
+    - Page ES (1954). Continuous inspection schemes. Biometrika, 41(1/2):100-115.
+
+    Porting
+    -------
+    Mirrors ``hcp_page_hinkley.R``. Fidelity: exact.
     """
 
     def __init__(
@@ -351,6 +368,15 @@ class HcpCfLr(Harbinger):
     ----------
     sw_size:
         Sliding-window size for the moving-average smoothing / warm-up.
+
+    References
+    ----------
+    - Takeuchi J, Yamanishi K (2006). A unifying framework for detecting
+      outliers and change points from time series. IEEE TKDE, 18(4):482-492.
+
+    Porting
+    -------
+    Mirrors ``hcp_cf_lr.R``. Fidelity: exact.
     """
 
     def __init__(self, sw_size: int = 30):
@@ -398,6 +424,15 @@ class HcpScp(Harbinger):
     ----------
     sw_size:
         Sliding-window size.
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``hcp_scp.R``. Fidelity: exact.
     """
 
     def __init__(self, sw_size: int = 30):
@@ -529,6 +564,16 @@ class HcpJoinpoint(Harbinger):
         Maximum number of joinpoints considered during model selection.
     log_transform:
         Whether to log-transform the (strictly positive) series before fitting.
+
+    References
+    ----------
+    - Kim HJ, Fay MP, Feuer EJ, Midthune DN (2000). Permutation tests for
+      joinpoint regression with applications to cancer rates. Statistics in
+      Medicine, 19(3):335-351.
+
+    Porting
+    -------
+    Mirrors ``hcp_joinpoint.R``. Fidelity: exact.
     """
 
     def __init__(

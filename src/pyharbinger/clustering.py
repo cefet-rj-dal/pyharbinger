@@ -23,6 +23,12 @@ __all__ = ["HanctDtw", "HanctKmeans"]
 class HanctKmeans(Harbinger):
     """k-means distance-based anomaly (``seq == 1``) / discord (``seq > 1``) detector.
 
+    Theory
+    ------
+    Embeds the series into sliding windows of length ``seq``, clusters them
+    with k-means, and scores each window by Euclidean distance to its nearest
+    centroid before applying the shared outlier filter.
+
     Parameters
     ----------
     seq:
@@ -31,6 +37,19 @@ class HanctKmeans(Harbinger):
         Number of centroids. When ``None`` it defaults to ``ceil(log10(n))``.
     random_state:
         Seed for the k-means initialization.
+
+    References
+    ----------
+    - MacQueen J (1967). Some methods for classification and analysis of
+      multivariate observations. Proc. 5th Berkeley Symp. Math. Statist. Prob.,
+      1:281-297.
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``hanct_kmeans.R``. Fidelity: stochastic (k-means initialization
+    RNG differs between scikit-learn and R ``stats::kmeans``).
     """
 
     def __init__(self, seq: int = 1, centers: int | None = None, random_state: int | None = None):

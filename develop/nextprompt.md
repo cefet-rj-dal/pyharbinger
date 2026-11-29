@@ -18,11 +18,11 @@ dependência pesada nova:
 - Deep concluído externamente no `pydaltoolboxdp` 0.6.0 local (`HanAutoencoder`/`HcpWaypoint`).
 R `harbinger` master em **2.2.757** (pushed) largou 7 pacotes (`strucchange`, `ocp`, `forecast`,
 `hht`, `tsmp`, `rugarch`, `dtwclust`).
-Próximo trabalho: concluir a trilha de **Maturidade / Beta (`0.17.0`)** — **M3 (paridade formal:
-7 geradores `develop/parity/*.R` + 7 guards R-free `tests/test_quality_*.py`, 63 testes) ✅ FEITO**
-e **M2 (exemplos 1:1 com plots: 97 notebooks + 10 READMEs, 165 PNGs, 0 links quebrados) ✅ FEITO**
-(branch `m2-examples`); restam **M6 (auditoria de crédito Py+R)** e **M4 (metadados Beta)** →
-**1.0.0**, conforme `planejamento.md`.
+Próximo trabalho: trilha de **Maturidade / Beta (`0.17.0`) 100% CONCLUÍDA** (M3 paridade formal +
+M2 exemplos 1:1 com 97 notebooks/10 READMEs/165 PNGs + back-impl final removendo `ruptures` do
+Python e `changepoint`/`wavelets` do R `2.2.767` + M6 auditoria de crédito Py+R + M4 metadados
+Beta `0.17.0` na branch `m6-m4-beta`). `pyharbinger 0.16.1` publicada no PyPI; pronta para merge e
+publicação da **Beta `0.17.0`** → período de estabilização (~1 mês) → **`1.0.0`**.
 
 PRINCÍPIOS (confirme em poucas linhas e siga)
 - Python = releitura canônica / R = backport; **incrementar métodos ++ + reduzir dependência**

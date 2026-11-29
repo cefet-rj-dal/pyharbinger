@@ -5,9 +5,6 @@
 on labeled observations. At detection time the positive-class probability is
 thresholded and consecutive candidates are collapsed by the candidate-selection
 hook (first-of-group by default), exactly as in R's ``hanc_ml``.
-
-Because the whole classifier family wraps scikit-learn, this detector adds **no
-new dependency** beyond the ones already required by ``pyharbinger``.
 """
 from __future__ import annotations
 
@@ -23,6 +20,12 @@ __all__ = ["HancMl"]
 class HancMl(Harbinger):
     """Supervised anomaly detector wrapping a pydaltoolbox classifier.
 
+    Theory
+    ------
+    Fits a binary classifier on labeled time-series observations and flags
+    points whose predicted positive-class probability reaches ``threshold``,
+    followed by candidate selection.
+
     Parameters
     ----------
     model:
@@ -33,6 +36,16 @@ class HancMl(Harbinger):
     threshold:
         Positive-class probability at/above which an observation is a candidate
         event.
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``hanc_ml.R``. Fidelity: exact on deterministic classifiers (e.g.
+    k-NN); probabilities may vary across tie-breaking implementations.
     """
 
     def __init__(self, model, threshold: float = 0.5):

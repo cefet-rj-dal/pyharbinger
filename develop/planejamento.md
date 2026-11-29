@@ -19,16 +19,18 @@ FECHADOS** sem nenhuma dependência pesada nova no Python (Deep concluído exter
 
 ## O que falta — fechamento até a 1.0.0
 
-1. 🚧 **Maturidade / release Beta (`0.17.0`, roda ~1 mês):**
+1. ✅ **Maturidade / release Beta (`0.17.0`, roda ~1 mês):**
    - ✅ **M3 — Paridade formal R↔Python:** 7 geradores `develop/parity/<fam>.R` → `*_ref.json` +
-     7 guards R-free `tests/test_quality_<fam>.py` (63 testes verdes contra R `2.2.757`).
+     7 guards R-free `tests/test_quality_<fam>.py` (63 testes verdes contra R `2.2.767`).
    - ✅ **M2 — Exemplos 1:1 com plots:** 97 notebooks executáveis + 10 READMEs espelhando 1:1
      `harbinger/examples/` (`tutorial`, `general`, `datasets`, `transformations`, `anomalies`,
      `change_point`, `motifs`, `online`, `custom`), com 165 plots (`har_plot`/`har_ensemble_plot`),
      compilados via `notebooks/conversor.py` (0 falhas, 0 links quebrados).
-   - ⬜ **M6 — Auditoria de crédito Py + R:** conferir Teoria + `References:` + `Porting:` em todas
-     as classes (e zero frases proibidas).
-   - ⬜ **M4 — Metadados Beta:** `Development Status :: 4 - Beta` e autores do port em `pyproject.toml`.
+   - ✅ **M6 — Auditoria de crédito Py + R:** Teoria + `References:` + `Porting:` conferidos em
+     todas as classes de algoritmo Python e `@references` em todos os detectores R (zero frases
+     proibidas).
+   - ✅ **M4 — Metadados Beta:** `version = "0.17.0"`, `Development Status :: 4 - Beta` e autores
+     do port em `pyproject.toml`.
 2. ⬜ **1.0.0 — estável:**
    - API congelada e matriz de paridade completa.
    - **Pós-1.0.0** adota numeração Boeing (como `tspredit` / `harbinger` R).

@@ -390,6 +390,16 @@ gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot
 - **Paridade:** promovidos `HcpAmoc`/`HcpBinseg`/`HcpPelt` (7/7 exato) e os 4 híbridos FFT (10/10
   exato) + `HanrWavelet` (10/10 exato) para guards exatos em `tests/test_quality_{changepoints,anomalies}.py`.
 
+## M6 + M4 — Auditoria de crédito Py+R e Metadados Beta (`0.17.0`) (2026-11-28, branch `m6-m4-beta`)
+- **M6 (Auditoria de crédito):** adicionados `Theory` + `References:` + `Porting:` em todas as
+  classes de algoritmo/núcleo restantes em `pyharbinger` (`HanrMl`, `HanrFft*`, `HanrHistogram`,
+  `HanrFbiad`, `HcpKswin`, `HcpPageHinkley`, `HcpCfLr`, `HcpScp`, `HcpJoinpoint`, `HancMl`,
+  `HanctKmeans`, `HmuPca`, `HarEnsembleFuzzy`, `HarEval`, `HarEvalSoft`, `Harbinger`), removidas
+  menções residuais a dependências em docstrings, e adicionados `@references` faltantes no R
+  (`hanr_fft_amoc_cusum.R`, `hcp_cf_lr.R`) + limpeza de `@description` em `hcp_{amoc,binseg,pelt}.R`.
+- **M4 (Metadados Beta):** promovido `pyharbinger` para `0.17.0` (`Development Status :: 4 - Beta`,
+  `maintainers` + `authors` completos alinhados a `DESCRIPTION` do R).
+
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** **`0.16.0` PUBLICADA no PyPI** e mesclada em `main` (fecha **100% do Ciclo 2**
   com `HanrWavelet` 0.12.0 + EMD 0.13.0 + Matrix Profile Keogh++ 0.14.0 + GARCH++ 0.15.0 +

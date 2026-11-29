@@ -44,12 +44,28 @@ __all__ = [
 class HanrMl(Harbinger):
     """Anomaly detector based on ML regression (wraps a pytspredit regressor).
 
+    Theory
+    ------
+    Converts the univariate series into sliding windows of length ``sw_size``,
+    trains a one-step-ahead regression model, and scores prediction residuals
+    with the shared Harbinger outlier pipeline.
+
     Parameters
     ----------
     model:
         A ``pytspredit`` regression model (e.g. ``TsElm``, ``TsKnn``, ``TsRf``).
     sw_size:
         Sliding-window size used to build the supervised one-step problem.
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``hanr_ml.R``. Fidelity: exact for deterministic regressors
+    (e.g. k-NN), stochastic for RNG-dependent learners (e.g. MLP, RF).
     """
 
     def __init__(self, model, sw_size: int = 15):
@@ -98,7 +114,23 @@ def _compute_cut_index(freqs: np.ndarray) -> int:
 
 
 class HanrFft(Harbinger):
-    """Anomaly detector using high-pass FFT filtering."""
+    """Anomaly detector using high-pass FFT filtering.
+
+    Theory
+    ------
+    Computes the power spectrum via the Fast Fourier Transform, zeros out
+    dominant low-frequency harmonics below an adaptive spectral cutoff, and
+    flags large deviations in the reconstructed high-frequency residual.
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``hanr_fft.R``. Fidelity: exact.
+    """
 
     def detect(self, serie, **kwargs):
         if serie is None:
@@ -181,21 +213,73 @@ class _HanrFftCut(Harbinger):
 
 
 class HanrFftAmoc(_HanrFftCut):
-    """FFT high-pass detector; cutoff = AMOC change point of the power spectrum."""
+    """FFT high-pass detector; cutoff = AMOC change point of the power spectrum.
+
+    Theory
+    ------
+    Locates the spectral cutoff with an AMOC mean-shift split on the half
+    power spectrum, removes lower frequencies, and scores the inverse-FFT
+    residual for anomalies.
+
+    References
+    ----------
+    - Sobrinho EP, Souza J, Lima J, Giusti L, Bezerra E, Coutinho R, Baroni L,
+      Pacitti E, Porto F, Belloze K, Ogasawara E (2025). Fine-Tuning Detection
+      Criteria for Enhancing Anomaly Detection in Time Series. SBBD.
+      doi:10.5753/sbbd.2025.247063
+
+    Porting
+    -------
+    Mirrors ``hanr_fft_amoc.R``. Fidelity: exact.
+    """
 
     _binseg = False
     _cusum = False
 
 
 class HanrFftBinseg(_HanrFftCut):
-    """FFT high-pass detector; cutoff = last BinSeg change point of the power spectrum."""
+    """FFT high-pass detector; cutoff = last BinSeg change point of the power spectrum.
+
+    Theory
+    ------
+    Locates the spectral cutoff via Binary Segmentation on the half power
+    spectrum, removes lower frequencies, and scores the inverse-FFT residual.
+
+    References
+    ----------
+    - Sobrinho EP, Souza J, Lima J, Giusti L, Bezerra E, Coutinho R, Baroni L,
+      Pacitti E, Porto F, Belloze K, Ogasawara E (2025). Fine-Tuning Detection
+      Criteria for Enhancing Anomaly Detection in Time Series. SBBD.
+      doi:10.5753/sbbd.2025.247063
+
+    Porting
+    -------
+    Mirrors ``hanr_fft_binseg.R``. Fidelity: exact.
+    """
 
     _binseg = True
     _cusum = False
 
 
 class HanrFftAmocCusum(_HanrFftCut):
-    """FFT high-pass detector; cutoff = AMOC change point of the cumulative spectrum."""
+    """FFT high-pass detector; cutoff = AMOC change point of the cumulative spectrum.
+
+    Theory
+    ------
+    Applies AMOC mean-shift segmentation to the cumulative power spectrum to
+    choose the high-pass cutoff, then scores the reconstructed residual.
+
+    References
+    ----------
+    - Sobrinho EP, Souza J, Lima J, Giusti L, Bezerra E, Coutinho R, Baroni L,
+      Pacitti E, Porto F, Belloze K, Ogasawara E (2025). Fine-Tuning Detection
+      Criteria for Enhancing Anomaly Detection in Time Series. SBBD.
+      doi:10.5753/sbbd.2025.247063
+
+    Porting
+    -------
+    Mirrors ``hanr_fft_amoc_cusum.R``. Fidelity: exact.
+    """
 
     _binseg = False
     _cusum = True
@@ -204,7 +288,21 @@ class HanrFftAmocCusum(_HanrFftCut):
 class HanrFftBinsegCusum(_HanrFftCut):
     """FFT high-pass detector; cutoff = last BinSeg change point of the cumulative spectrum.
 
-    Uses the high-group candidate selection (as in R ``hanr_fft_binseg_cusum``).
+    Theory
+    ------
+    Applies Binary Segmentation to the cumulative power spectrum to determine
+    the high-pass cutoff and selects anomalies with the high-group criterion.
+
+    References
+    ----------
+    - Sobrinho EP, Souza J, Lima J, Giusti L, Bezerra E, Coutinho R, Baroni L,
+      Pacitti E, Porto F, Belloze K, Ogasawara E (2025). Fine-Tuning Detection
+      Criteria for Enhancing Anomaly Detection in Time Series. SBBD.
+      doi:10.5753/sbbd.2025.247063
+
+    Porting
+    -------
+    Mirrors ``hanr_fft_binseg_cusum.R``. Fidelity: exact.
     """
 
     _binseg = True
@@ -372,10 +470,25 @@ def r_pretty(lo: float, hi: float, n: int) -> np.ndarray:
 class HanrHistogram(Harbinger):
     """Anomaly detector using histogram bin density.
 
+    Theory
+    ------
+    Constructs an empirical Sturges histogram of the series and flags points
+    whose bin density falls below ``density_threshold`` or outside the fitted
+    bin range.
+
     Parameters
     ----------
     density_threshold:
         Minimum bin density for an observation not to be flagged (default 0.05).
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``hanr_hist.R``. Fidelity: exact.
     """
 
     def __init__(self, density_threshold: float = 0.05):
@@ -420,10 +533,25 @@ class HanrHistogram(Harbinger):
 class HanrFbiad(Harbinger):
     """Forward and Backward Inertial Anomaly Detector.
 
+    Theory
+    ------
+    Computes deviations from a sliding moving average in both forward and
+    reverse time directions and flags observations identified as outliers in
+    either direction.
+
     Parameters
     ----------
     sw_size:
         Window size for the forward/backward inertial context.
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``hanr_fbiad.R``. Fidelity: exact.
     """
 
     def __init__(self, sw_size: int = 30):

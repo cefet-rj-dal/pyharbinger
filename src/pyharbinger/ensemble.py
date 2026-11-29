@@ -116,9 +116,23 @@ def _highest_in_each_run(candidates: np.ndarray, score: np.ndarray) -> np.ndarra
 class HarEnsembleFuzzy(Harbinger):
     """Combine detector events into a normalized fuzzy consensus score.
 
+    Theory
+    ------
+    Expands each member detector's binary events with a triangular membership
+    function of width ``time_tolerance``, averages the memberships across
+    members into a consensus score in ``[0, 1]``, and thresholds the consensus.
     With ``threshold_type="percentile"``, the effective threshold is the
-    maximum of the positive-score percentile and ``min_consensus``. This
-    absolute floor permits an empty detection when consensus is weak.
+    maximum of the positive-score percentile and ``min_consensus``.
+
+    References
+    ----------
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``har_ensemble_fuzzy.R``. Fidelity: adapted (includes the
+    ``min_consensus`` absolute floor for empty consensus protection).
     """
 
     def __init__(

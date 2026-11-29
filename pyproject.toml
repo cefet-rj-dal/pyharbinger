@@ -4,13 +4,37 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyharbinger"
-version = "0.16.1"
+version = "0.17.0"
 description = "A unified time series event detection framework (Python port of the R harbinger framework)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [
+# Contributors to harbinger / pyharbinger. Roles follow the R Authors@R convention:
+# cre (maintainer) -> maintainers; aut (author) + ths (advisor) + ctb (contributor)
+# -> authors; cph (copyright holder) -> CEFET/RJ. Maintainer ORCID: 0000-0002-0466-0626.
+maintainers = [
   { name = "Eduardo Ogasawara", email = "eogasawara@ieee.org" },
+]
+authors = [
+  { name = "Eduardo Ogasawara", email = "eogasawara@ieee.org" },          # aut, ths, cre
+  { name = "Anthony Heimlich", email = "anthony.heimlich@eic.cefet-rj.br" },  # aut
+  { name = "Antonio Castro", email = "antonio.castro@eic.cefet-rj.br" },      # aut
+  { name = "Antonio Mello", email = "antonio.mello@eic.cefet-rj.br" },        # aut
+  { name = "Diego Carvalho", email = "d.carvalho@ieee.org" },                 # ctb
+  { name = "Eduardo Bezerra", email = "ebezerra@cefet-rj.br" },               # ctb
+  { name = "Ellen Paixão", email = "ellen.paixao@eic.cefet-rj.br" },          # aut
+  { name = "Fernando Fraga", email = "fernando.fraga@eic.cefet-rj.br" },      # aut
+  { name = "Gabriel Giuliano", email = "gabriel.giuliano@eic.cefet-rj.br" },  # aut
+  { name = "Heraldo Borges", email = "heraldo.borges@cefet-rj.br" },          # aut
+  { name = "Igor Andrade", email = "igor.andrade@eic.cefet-rj.br" },          # aut
+  { name = "Isabele Rocha", email = "isabele.rocha@eic.cefet-rj.br" },        # aut
+  { name = "Janio Lima", email = "janio.lima@eic.cefet-rj.br" },              # aut
+  { name = "Jessica Souza", email = "jessica.souza@eic.cefet-rj.br" },        # aut
+  { name = "Lais Baroni", email = "lais.baronis@eic.cefet-rj.br" },           # aut
+  { name = "Lucas Tavares", email = "lucas.tavares@eic.cefet-rj.br" },        # aut
+  { name = "Michel Reis", email = "michel.reis@eic.cefet-rj.br" },            # aut
+  { name = "Rebecca Salles", email = "rebecca.salles@eic.cefet-rj.br" },      # aut
+  { name = "CEFET/RJ" },                                                      # cph
 ]
 keywords = [
   "time series",
@@ -21,7 +45,7 @@ keywords = [
   "scikit-learn",
 ]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",

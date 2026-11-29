@@ -1,15 +1,15 @@
 """Multivariate anomaly detector (Python port of the R ``hmu_pca``).
 
 :class:`HmuPca` standardizes a multivariate series, projects it onto the leading
-principal components, reconstructs it from a **reduced** set of components, and
-flags rows with a large reconstruction error. It wraps
-:class:`sklearn.decomposition.PCA`, so it adds **no new dependency**.
+principal components, reconstructs it from a reduced set of components, and
+flags rows with a large reconstruction error using
+:class:`sklearn.decomposition.PCA`.
 
 Keeping *all* components would reconstruct the data exactly, leaving only
-floating-point round-off as the residual (a degenerate detector). By default the
-detector therefore keeps the leading components that explain ``variance`` of the
-total variance, capped at ``n_features - 1`` so at least one component is always
-dropped and the residual is meaningful. This mirrors the fixed R ``hmu_pca``.
+floating-point round-off as the residual. By default the detector keeps the
+leading components that explain ``variance`` of the total variance, capped at
+``n_features - 1`` so at least one component is omitted and the residual is
+meaningful.
 """
 from __future__ import annotations
 
@@ -25,6 +25,12 @@ __all__ = ["HmuPca"]
 class HmuPca(Harbinger):
     """PCA reconstruction-error anomaly detector for multivariate series.
 
+    Theory
+    ------
+    Standardizes the multivariate input, projects onto the leading principal
+    components explaining the target cumulative variance (capped at
+    ``n_features - 1``), and scores each observation by its reconstruction error.
+
     Parameters
     ----------
     num_components:
@@ -33,6 +39,16 @@ class HmuPca(Harbinger):
     variance:
         Target cumulative proportion of variance used to pick ``num_components``
         automatically when it is ``None``.
+
+    References
+    ----------
+    - Jolliffe IT (2002). Principal Component Analysis (2nd ed.). Springer.
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
+    Porting
+    -------
+    Mirrors ``hmu_pca.R``. Fidelity: exact.
     """
 
     def __init__(self, num_components: int | None = None, variance: float = 0.9):
