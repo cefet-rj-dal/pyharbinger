@@ -1,0 +1,36 @@
+---
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .md
+      format_name: markdown
+  kernelspec:
+    display_name: Python 3
+    language: python
+    name: python3
+---
+
+# General Orientation — `examples_changepoints`
+
+## Objective
+
+Inspect the 7 labeled series in `examples_changepoints` covering abrupt shifts, incremental ramps, sinusoidal regimes, volatility changes, and complex multi-regime signals.
+
+```python
+from pyharbinger import Harbinger, datasets, har_plot
+
+col = datasets.examples_changepoints()
+print("Available series:", list(col.keys()))
+```
+
+```python
+model = Harbinger()
+for name in ("simple", "abrupt", "volatility", "complex"):
+    df = col[name]
+    det = model.fit(df["serie"]).detect(df["serie"])
+    _ = har_plot(model, df["serie"], det, df["event"])
+```
+
+## References
+
+- Ogasawara, E., Salles, R., Porto, F., Pacitti, E. (2025). *Event Detection in Time Series*. Springer. doi:10.1007/978-3-031-75941-3

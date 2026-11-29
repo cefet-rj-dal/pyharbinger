@@ -31,6 +31,7 @@ KERNEL = "python3"
 TIMEOUT = 300
 
 SETUP_CODE = (
+    f"import sys; sys.path.insert(0, {str(ROOT / 'src')!r})\n"
     "import pandas as pd\n"
     "pd.set_option('display.max_columns', None)\n"
     "pd.set_option('display.width', 1000)"

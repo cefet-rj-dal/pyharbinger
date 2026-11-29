@@ -368,6 +368,15 @@ total, `ruff` limpo):
 - `datasets`: checksums elemento-a-elemento de `examples_anomalies`, `examples_changepoints`, `examples_motifs` e `examples_harbinger`.
 `parity.md` §4 e §7 atualizados.
 
+## M2 — Exemplos 1:1 com plots (`notebooks/` + `examples/`) (2026-11-28, branch `m2-examples`)
+Expandidos os 19 notebooks ad-hoc para um espelho **1:1 completo de `harbinger/examples/`**:
+**97 notebooks executáveis + 10 `README.md`** distribuídos nas 9 categorias (`tutorial` 10,
+`general` 8, `datasets` 6, `transformations` 3, `anomalies` 32, `change_point` 16, `motifs` 9,
+`online` 7, `custom` 6) + `README.md` raiz. Todos os 107 documentos foram renderizados via
+`notebooks/conversor.py` (atualizado para injetar `src/` no `sys.path` durante a execução)
+gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot_models`) com
+**0 falhas e 0 links quebrados**.
+
 ## Estado atual (o resto está em `planejamento.md`)
 - **pyharbinger:** **`0.16.0` PUBLICADA no PyPI** e mesclada em `main` (fecha **100% do Ciclo 2**
   com `HanrWavelet` 0.12.0 + EMD 0.13.0 + Matrix Profile Keogh++ 0.14.0 + GARCH++ 0.15.0 +
