@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/pyharbinger.svg)](https://pypi.org/project/pyharbinger/)
 [![Python versions](https://img.shields.io/pypi/pyversions/pyharbinger.svg)](https://pypi.org/project/pyharbinger/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/cefet-rj-dal/pyharbinger/blob/main/LICENSE)
 
 Python port of the R [harbinger](https://github.com/cefet-rj-dal/harbinger) — a **framework
 for time series event detection** (anomalies, change points, and motifs/discords), built on
@@ -53,12 +53,12 @@ Every detector extends `Harbinger` and returns a detection table with columns
 |---|---|
 | **Core** | `Harbinger` (base contract), deviation / filter / candidate-selection utilities |
 | **Evaluation** | `HarEval` (hard), `HarEvalSoft` (SoftED, soft matching via the Hungarian algorithm) |
-| **Anomaly** | `HanrMl` (forecasting residuals, wraps a pytspredit regressor), `HanrArima` (ARIMA residuals, reuses the DAL ARIMA), `HanrFft`, `HanrFftAmoc`, `HanrFftBinseg`, `HanrFftAmocCusum`, `HanrFftBinsegCusum`, `HanrFftSma` (adaptive FFT-selected moving average), `HanrHistogram`, `HanrFbiad`, `HanrWavelet` (native MODWT, reuses pytspredit) |
-| **Change point** | `HcpAmoc`, `HcpBinseg`, `HcpPelt` (via `ruptures`), `HcpKswin`, `HcpPageHinkley`, `HcpCfLr`, `HcpScp`, `HcpJoinpoint`, `HcpChow`, `HcpGft` (native structural change), `HcpCfArima`, `HcpCfEts` (ChangeFinder, native forecast replacement), `HcpBocpd` (Bayesian online, "++" ocp re-engineering) |
-| **Clustering** | `HanctKmeans` (anomalies / discords) |
+| **Anomaly** | `HanrMl` (forecasting residuals, wraps a pytspredit regressor), `HanrArima` (ARIMA residuals, reuses the DAL ARIMA), `HanrFft`, `HanrFftAmoc`, `HanrFftBinseg`, `HanrFftAmocCusum`, `HanrFftBinsegCusum`, `HanrFftSma` (adaptive FFT-selected moving average), `HanrHistogram`, `HanrFbiad`, `HanrEmd`, `HanrRemd`, `HanrRtad`, `HanrWavelet` (native MODWT, reuses pytspredit), `HanrGarch` |
+| **Change point** | `HcpAmoc`, `HcpBinseg`, `HcpPelt`, `HcpKswin`, `HcpPageHinkley`, `HcpCfLr`, `HcpScp`, `HcpJoinpoint`, `HcpChow`, `HcpGft`, `HcpCfArima`, `HcpCfEts`, `HcpGarch`, `HcpBocpd` |
+| **Clustering** | `HanctKmeans`, `HanctDtw` (anomalies / discords) |
 | **Classification** | `HancMl` (supervised; wraps a pydaltoolbox classifier) |
 | **Multivariate** | `HmuPca` (PCA reconstruction error) |
-| **Symbolic** | `TransSax` / `TransXsax` (SAX / XSAX encoding), `HmoSax` / `HmoXsax` (motifs), `HdisSax` (discords) |
+| **Motifs & Discords** | `HmoMp`, `HdisMp` (Matrix Profile), `TransSax` / `TransXsax` (SAX / XSAX encoding), `HmoSax` / `HmoXsax` (motifs), `HdisSax` (discords) |
 | **Ensemble** | `HarEnsemble` (majority vote), `HarEnsembleFuzzy` (fuzzy consensus) |
 | **Plotting** | `har_plot`, `har_ensemble_plot`, `har_ensemble_plot_models` (matplotlib) |
 | **Online / streaming** | `HarOnlineSession` + sources (`HarSourceSimulated`/`HarSourceDataframe`/`HarSourceCallback`/`HarSourceKafka` + collector seam), memory policies, execution strategies; `HarStreamEval` + `har_stream_experiment` |
@@ -67,74 +67,38 @@ Every detector extends `Harbinger` and returns a detection table with columns
 Detectors accept a univariate series or, for the multivariate ones, a
 `DataFrame` with one column per variable.
 
-### Roadmap
+## Guided Tutorial Track
 
-Later releases expand coverage toward feature parity with R in two cycles. The
-**low-dependency** cycle adds the FFT-hybrid anomaly detectors, the extended
-change-point family (ChangeFinder, Chow, GFT, join-point, BOCPD, ...), native
-SAX motif/discord, ensembles, plotting, and the streaming runners. The
-**heavy-dependency** cycle then adds — each behind an optional extra — matrix
-profile (`stumpy`), GARCH (`arch`), EMD (`EMD-signal`), wavelets (`PyWavelets`),
-DTW clustering, and the autoencoder detectors (deep-learning backend). See
-`develop/planejamento.md` for the full plan.
+If you are new to `pyharbinger`, start with the guided tutorials in the
+[GitHub examples collection](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/README.md):
 
-## Faithfulness to R
+- [Tutorials](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/tutorial/README.md) — a
+  10-part sequential learning path covering first contact with the package, data inspection,
+  plotting, baseline anomaly detection, model-based detection, evaluation, change points,
+  smoothing, symbolic encodings, and motif discovery.
 
-The port is validated against the R package on the same data at every step.
-Deterministic components match R to numerical precision (deviation measures,
-filters, candidate selection, hard/soft evaluation, FFT/histogram/FBIAD
-detectors, `HanrMl` with a deterministic regressor, `HanctKmeans` centroids
-count, and `HcpPageHinkley`). Where the backend or RNG differs, the tolerance is
-documented:
+## Thematic Example Collections
 
-- `HanrMl` with a rank-reduced ELM (`nhid < input_size`, `purelin`) depends on
-  the hidden-weight RNG.
-- `HanctKmeans` and `HcpKswin` depend on initialization / random-subsample RNG.
-- `HcpAmoc`/`HcpBinseg`/`HcpPelt` use `ruptures` (Gaussian cost); R uses
-  `changepoint::cpt.meanvar` with the MBIC penalty, so agreement is approximate.
-- `HancMl` detections match R (e.g. the `hanc_ml` k-NN example flags the same
-  positions), but class *probabilities* can differ because scikit-learn and R's
-  `class::knn` break ties differently.
-- `HmuPca` matches R exactly (same events and residuals) after fixing a latent
-  degeneracy in R's `hmu_pca`, which kept *all* principal components; both now
-  reconstruct from a reduced set (90% variance by default, capped at
-  `n_features - 1`).
-- `HcpCfLr`, `HcpScp` and the FFT-hybrid anomaly detectors match R exactly on the
-  example series. `HcpJoinpoint` matches R on well-conditioned series; on a
-  perfectly piecewise-linear series its segment residuals collapse to round-off,
-  so the exact break positions are numerically ill-conditioned (the dominant
-  change point is still recovered).
-- `HcpChow` and `HcpGft` are **re-engineered "++" versions** of R's `strucchange`
-  backend: the least-squares (mean-only) Chow sup-F / Bai & Perron breakpoints are
-  generalised to a Gaussian **mean + variance** segmentation cost (with the
-  conservative LWZ penalty for the break count in `HcpGft`), so they also catch
-  scale/variance-regime changes the mean-shift model misses. They deliberately
-  diverge from `strucchange`, so the gate is detection quality vs ground truth,
-  not R parity: on the example series the summed SoftED-F1 rises from the faithful
-  ports' 3.40 / 2.44 (R 3.31 / 2.20) to **3.73 / 3.17** (`develop/benchmark_backimpl.py`).
-- `HcpCfArima` and `HcpCfEts` are **re-engineered "++" versions** of R's `forecast`
-  backend. They are a native, pure-numpy **robust ChangeFinder**: the canonical
-  two-stage online **SDAR** surprise score (Takeuchi & Yamanishi, 2006 — strong on
-  abrupt/variance/multi-change regimes) fused (union) with a Gaussian mean+variance
-  structural break (which recovers smooth trend/slope changes). `HcpCfArima` uses an
-  autoregressive SDAR predictor, `HcpCfEts` a discounted Holt predictor — no
-  `forecast`, no `statsmodels`. The gate is detection quality vs ground truth, not R
-  parity: on the example series the summed SoftED-F1 rises from the faithful ports'
-  2.78 / 2.66 (R `forecast` 2.92 / 2.66) to **3.84 / 3.64**
-  (`develop/benchmark_backimpl.py`).
-- `HcpBocpd` is a **re-engineered "++" version** of Bayesian Online Change Point
-  Detection (Adams & MacKay, 2007), not a port of R's `ocp` backend. Three
-  advances over `ocp`: (1) a conjugate **Bayesian autoregressive UPM** (a linear
-  regression of `x_t` on its lags per run length) in place of `ocp`'s i.i.d.
-  Gaussian UPM, so it detects changes in *dynamics* (slope, trend,
-  autocorrelation), not only level/variance; (2) a **log-space, eps-pruned
-  streaming** run-length recursion (bounded state, `O(n·R̄)` instead of `O(n²)`);
-  and (3) change points read from the **Bayesian predictive surprise** via a
-  robust local z-score, replacing `ocp`'s noisy three-list voting. It deliberately
-  diverges from `ocp`, so the gate is detection quality vs ground truth, not R
-  parity: on the example series the summed SoftED-F1 rises from the faithful port's
-  **1.12** (= R `ocp`) to **3.59** (`develop/benchmark_backimpl.py`) — the AR UPM
-  recovers the trend/slope change points the mean/variance model misses.
+If you already know the basic `fit` → `detect` → `evaluate` workflow, jump directly to any
+thematic example collection on GitHub:
+
+- [General examples](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/general/README.md) — orientation datasets, deviation measures, filter criteria, candidate selection, and hard/soft evaluation.
+- [Dataset examples](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/datasets/README.md) — benchmark archives (Yahoo, NAB, UCR) and domain collections (MIT-BIH, Oil 3W, GECCO).
+- [Transformation examples](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/transformations/README.md) — moving-average smoothing (`mas`) and symbolic encodings (`TransSax`, `TransXsax`).
+- [Anomaly examples](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/anomalies/README.md) — baseline, spectral, decomposition, statistical, ML regression, supervised classification, clustering, discord, ensemble, and multivariate anomaly detectors. Deep-learning detectors (`HanAutoencoder`) live in `pydaltoolboxdp`.
+- [Change-point examples](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/change_point/README.md) — single-break, multiple-break, structural-break, ChangeFinder, volatility, window, BOCPD, ensemble, and streaming drift detectors. Deep-learning `HcpWaypoint` lives in `pydaltoolboxdp`.
+- [Motif examples](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/motifs/README.md) — Matrix Profile (`HmoMp`, `HdisMp`) and symbolic (`HmoSax`, `HmoXsax`, `HdisSax`) motif and discord discovery.
+- [Online examples](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/online/README.md) — streaming sources, online sessions, memory policies, execution strategies, stream evaluation, experiment grids, and the dependency-free Kafka collector seam.
+- [Custom examples](https://github.com/cefet-rj-dal/pyharbinger/blob/main/examples/custom/README.md) — extending `pyharbinger` with custom transformations, anomaly/sequence/change-point/motif detectors, and custom evaluators.
+
+## Main Capabilities
+
+- **Unified abstractions** for event detectors, transformations, ensembles, evaluators, online sessions, and data sources.
+- **Anomaly detection** through statistical, spectral, decomposition, residual, machine-learning, supervised classification, clustering, discord, ensemble, and multivariate approaches.
+- **Change-point detection** through single-break, multiple-break, structural-break, probabilistic (BOCPD), volatility (GARCH), ChangeFinder, window, ensemble, and streaming/online approaches.
+- **Motif and discord discovery** using Matrix Profile and symbolic (SAX / XSAX) representations.
+- **Time series transformations** including moving-average smoothing (`mas`), SAX, and extended SAX (`TransSax`, `TransXsax`).
+- **Evaluation and visualization** with hard (`HarEval`) and soft (`HarEvalSoft` / SoftED) evaluation protocols, plotting utilities (`har_plot`, `har_ensemble_plot`), and reproducible streaming experiments (`HarOnlineSession`, `HarStreamEval`).
 
 ## Related DAL projects
 

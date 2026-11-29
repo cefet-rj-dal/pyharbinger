@@ -81,7 +81,7 @@ from .utils import (
     mas,
 )
 
-__version__ = "0.17.0"
+__version__ = "1.0.707"
 
 __all__ = [
     "HancMl",
