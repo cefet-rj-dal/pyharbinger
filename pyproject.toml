@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyharbinger"
-version = "1.0.717"
+version = "1.0.727"
 description = "A unified time series event detection framework (Python port of the R harbinger framework)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -16,29 +16,13 @@ maintainers = [
   { name = "Eduardo Ogasawara", email = "eogasawara@ieee.org" },
 ]
 authors = [
-  { name = "Eduardo Ogasawara", email = "eogasawara@ieee.org" },          # aut, ths, cre
-  { name = "Anthony Heimlich", email = "anthony.heimlich@eic.cefet-rj.br" },  # aut
-  { name = "Antonio Castro", email = "antonio.castro@eic.cefet-rj.br" },      # aut
-  { name = "Antonio Mello", email = "antonio.mello@eic.cefet-rj.br" },        # aut
-  { name = "Benjamin Sperl" },                                                # aut
-  { name = "Diego Carvalho", email = "d.carvalho@ieee.org" },                 # ctb
-  { name = "Eduardo Bezerra", email = "ebezerra@cefet-rj.br" },               # ctb
-  { name = "Ellen Paixão", email = "ellen.paixao@eic.cefet-rj.br" },          # aut
-  { name = "Esther Pacitti", email = "esther.pacitti@lirmm.fr" },             # ctb
-  { name = "Fabio Porto", email = "fporto@lncc.br" },                         # ctb
-  { name = "Fernando Fraga", email = "fernando.fraga@eic.cefet-rj.br" },      # aut
-  { name = "Gabriel Giuliano", email = "gabriel.giuliano@eic.cefet-rj.br" },  # aut
-  { name = "Heraldo Borges", email = "heraldo.borges@cefet-rj.br" },          # aut
-  { name = "Igor Andrade", email = "igor.andrade@eic.cefet-rj.br" },          # aut
-  { name = "Isabele Rocha", email = "isabele.rocha@eic.cefet-rj.br" },        # aut
-  { name = "Janio Lima", email = "janio.lima@eic.cefet-rj.br" },              # aut
-  { name = "Jessica Souza", email = "jessica.souza@eic.cefet-rj.br" },        # aut
-  { name = "Lais Baroni", email = "lais.baronis@eic.cefet-rj.br" },           # aut
-  { name = "Lucas Tavares", email = "lucas.tavares@eic.cefet-rj.br" },        # aut
-  { name = "Michel Reis", email = "michel.reis@eic.cefet-rj.br" },            # aut
-  { name = "Rebecca Salles", email = "rebecca.salles@eic.cefet-rj.br" },      # aut
-  { name = "Rebecca Salles", email = "rebecca.pontes-salles@inria.fr" },      # aut
-  { name = "CEFET/RJ" },                                                      # cph
+  { name = "Eduardo Ogasawara" },       # aut, ths, cre
+  { name = "Benjamin Sperl" },          # aut
+  { name = "Diego Carvalho" },          # aut
+  { name = "Eduardo Bezerra" },         # aut
+  { name = "Esther Pacitti" },          # aut
+  { name = "Fabio Porto" },             # aut
+  { name = "Rebecca Salles" }          # aut
 ]
 keywords = [
   "time series",
