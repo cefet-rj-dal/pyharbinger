@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyharbinger"
-version = "1.0.707"
+version = "1.0.717"
 description = "A unified time series event detection framework (Python port of the R harbinger framework)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -20,9 +20,12 @@ authors = [
   { name = "Anthony Heimlich", email = "anthony.heimlich@eic.cefet-rj.br" },  # aut
   { name = "Antonio Castro", email = "antonio.castro@eic.cefet-rj.br" },      # aut
   { name = "Antonio Mello", email = "antonio.mello@eic.cefet-rj.br" },        # aut
+  { name = "Benjamin Sperl" },                                                # aut
   { name = "Diego Carvalho", email = "d.carvalho@ieee.org" },                 # ctb
   { name = "Eduardo Bezerra", email = "ebezerra@cefet-rj.br" },               # ctb
   { name = "Ellen Paixão", email = "ellen.paixao@eic.cefet-rj.br" },          # aut
+  { name = "Esther Pacitti", email = "esther.pacitti@lirmm.fr" },             # ctb
+  { name = "Fabio Porto", email = "fporto@lncc.br" },                         # ctb
   { name = "Fernando Fraga", email = "fernando.fraga@eic.cefet-rj.br" },      # aut
   { name = "Gabriel Giuliano", email = "gabriel.giuliano@eic.cefet-rj.br" },  # aut
   { name = "Heraldo Borges", email = "heraldo.borges@cefet-rj.br" },          # aut
@@ -34,6 +37,7 @@ authors = [
   { name = "Lucas Tavares", email = "lucas.tavares@eic.cefet-rj.br" },        # aut
   { name = "Michel Reis", email = "michel.reis@eic.cefet-rj.br" },            # aut
   { name = "Rebecca Salles", email = "rebecca.salles@eic.cefet-rj.br" },      # aut
+  { name = "Rebecca Salles", email = "rebecca.pontes-salles@inria.fr" },      # aut
   { name = "CEFET/RJ" },                                                      # cph
 ]
 keywords = [
