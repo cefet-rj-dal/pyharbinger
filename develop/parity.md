@@ -1,5 +1,10 @@
 # Parity Verification for the `harbinger` → `pyharbinger` Port
 
+*Profile R (reimplementation). Derives from the backbone
+`../../pydaltoolbox/develop/parity.md`; uniformization standard across the five Python ports:
+`../../pydaltoolbox/develop/parity-uniformizacao.md`. Artifacts in `develop/parity/` — see its
+`README.md`.*
+
 > **Purpose.** How we verify that `pyharbinger` (the Python port) reproduces
 > `harbinger` (the original R package), specialized to **time-series event detection**
 > (anomalies, change points, motifs/discords). It **shares the general methodology** of
