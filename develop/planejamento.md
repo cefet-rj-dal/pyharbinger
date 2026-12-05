@@ -2,52 +2,37 @@
 
 > Documento vivo. **Contém só o que resta fazer.** A história do que já foi concluído está
 > em `historico.md`; a correspondência de classes R↔Python em `mapeamento.md`; a metodologia
-> e a matriz de paridade em `parity.md`; o kickoff em `nextprompt.md`.
+> e a matriz de paridade em `parity.md`.
 
-Última atualização: 2026-11-28
+Última atualização: 2026-12-05
 
 ---
 
 ## Onde estamos (resumo)
 
-**`pyharbinger 0.16.0` PUBLICADA no PyPI** e mesclada em `main`. **Ciclo 1 + Ciclo 2 100%
-FECHADOS** sem nenhuma dependência pesada nova no Python (Deep concluído externamente em
-`pydaltoolboxdp 0.6.0`). R `harbinger` master em **2.2.757** (7 pacotes removidos: `strucchange`,
-`ocp`, `forecast`, `hht`, `tsmp`, `rugarch`, `dtwclust`). História completa: `historico.md`.
+Ciclo 1 + Ciclo 2 fechados e **1.0.0 alcançado** — hoje em **pyharbinger 1.0.737**
+(Production/Stable, numeração Boeing), com atualização institucional `CEFET/RJ → UFCIRJ`
+aplicada. O Deep foi concluído externamente em `pydaltoolboxdp`. R `harbinger` em **2.2.777**,
+tendo largado **9/9 pacotes externos de algoritmo** (PELT/BinSeg/AMOC e MODWT nativos).
+História completa: `historico.md`.
 
 ---
 
-## O que falta — fechamento até a 1.0.0
+## O que falta
 
-1. ✅ **Maturidade / release Beta (`0.17.0`, roda ~1 mês):**
-   - ✅ **M3 — Paridade formal R↔Python:** 7 geradores `develop/parity/<fam>.R` → `*_ref.json` +
-     7 guards R-free `tests/test_quality_<fam>.py` (63 testes verdes contra R `2.2.767`).
-   - ✅ **M2 — Exemplos 1:1 com plots:** 97 notebooks executáveis + 10 READMEs espelhando 1:1
-     `harbinger/examples/` (`tutorial`, `general`, `datasets`, `transformations`, `anomalies`,
-     `change_point`, `motifs`, `online`, `custom`), com 165 plots (`har_plot`/`har_ensemble_plot`),
-     compilados via `notebooks/conversor.py` (0 falhas, 0 links quebrados).
-   - ✅ **M6 — Auditoria de crédito Py + R:** Teoria + `References:` + `Porting:` conferidos em
-     todas as classes de algoritmo Python e `@references` em todos os detectores R (zero frases
-     proibidas).
-   - ✅ **M4 — Metadados Beta:** `version = "0.17.0"`, `Development Status :: 4 - Beta` e autores
-     do port em `pyproject.toml`.
-2. ⬜ **1.0.0 — estável:**
-   - API congelada e matriz de paridade completa.
-   - **Pós-1.0.0** adota numeração Boeing (como `tspredit` / `harbinger` R).
+### 1. ⬜ Uniformização da paridade entre repositórios
+Alinhamento fino (**Fase D**) ao padrão canônico transversal descrito em
+`../../pydaltoolbox/develop/parity-uniformizacao.md` — o pyharbinger já committa os `*_ref.json`
+no próprio repo e está próximo do alvo; fechar o ajuste fino junto do núcleo.
 
 ## Pendências externas (Eduardo faz)
-- Renderização do pipeline de docs do **R `harbinger`** (`examples/*.md` + `docs/`) e submissão ao
-  CRAN (master **2.2.757**; restam apenas `changepoint` e `wavelets` de pacotes externos de
-  algoritmo).
+- **Submissão ao CRAN** do R `harbinger 2.2.777` (sem pacotes externos de algoritmo), incluindo a
+  renderização do pipeline de docs (`examples/*.md` + `docs/`).
 
-## Candidatos opcionais de back-implementation — CONCLUÍDOS ✅
-- ✅ `ruptures` (Python) / `changepoint` (R) → PELT / BinSeg / AMOC nativos (`_cpt_native.py` /
-  `R/cpt_native.R`), removendo `ruptures` do Python (zero atrito de wheel no py3.14) e `changepoint`
-  do R; paridade exata 7/7 em `HcpAmoc`/`HcpBinseg`/`HcpPelt` (PELT LWZ = 1.7545 vs 1.0878 R
-  `changepoint` / 0.8508 `ruptures`) e 10/10 nos 4 híbridos FFT.
-- ✅ `wavelets` (R) → MODWT nativo alinhado com `tspredit`/`pytspredit.wavelet` em `R/hanr_wavelet.R`,
-  removendo `wavelets` do R (paridade exata 10/10). R `harbinger 2.2.767` largou **9/9** pacotes
-  externos de algoritmo.
+## Candidatos de back-implementation — CONCLUÍDOS ✅
+- ✅ `ruptures` (Python) / `changepoint` (R) → PELT / BinSeg / AMOC nativos; paridade exata.
+- ✅ `wavelets` (R) → MODWT nativo alinhado com `tspredit`/`pytspredit.wavelet`; paridade exata.
+  O R `harbinger` largou **9/9** pacotes externos de algoritmo.
 
 ---
 
