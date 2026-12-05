@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyharbinger"
-version = "1.0.727"
+version = "1.0.737"
 description = "A unified time series event detection framework (Python port of the R harbinger framework)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 # Contributors to harbinger / pyharbinger. Roles follow the R Authors@R convention:
 # cre (maintainer) -> maintainers; aut (author) + ths (advisor) + ctb (contributor)
-# -> authors; cph (copyright holder) -> CEFET/RJ. Maintainer ORCID: 0000-0002-0466-0626.
+# -> authors; cph (copyright holder) -> UFCIRJ. Maintainer ORCID: 0000-0002-0466-0626.
 maintainers = [
   { name = "Eduardo Ogasawara", email = "eogasawara@ieee.org" },
 ]

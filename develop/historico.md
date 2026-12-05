@@ -4,7 +4,7 @@ Relato cronológico do trabalho concluído. O que falta está em `planejamento.m
 correspondência de classes em `mapeamento.md`; a metodologia e a matriz de paridade em
 `parity.md`. Ao concluir uma atividade, registramos aqui.
 
-Projeto: port Python do pacote R **harbinger** (CEFET/RJ, lab DAL) — framework unificado de
+Projeto: port Python do pacote R **harbinger** (UFCIRJ, lab DAL) — framework unificado de
 **detecção de eventos em séries temporais** (anomalias, change points, motifs/discords),
 preservando a **Experiment Line** (`fit`/`detect`/`evaluate`). É o **último da família DAL** e
 depende de **`pydaltoolbox` + `pytspredit`** (ambos no PyPI). Princípios: embrulhar libs
