@@ -141,10 +141,14 @@ relaxed to `ruptures>=1.0`; install with `pip install --prefer-binary`. Lesson: 
 
 ## 6. Parity matrix (status)
 
-Verdict legend: **exact** (≤~1e-4, deterministic set+scores) · **approximate** (positions
-overlap; backend/penalty differs) · **stochastic** (RNG: seed/regime faithful) ·
-**adapted ++** (improves on purpose; gate = beats the reference F1, §1b) · **🐞** (bug
-fixed on both sides).
+**Shared verdict legend** (uniform across the DAL ports; see
+`../../pydaltoolbox/develop/parity-uniformizacao.md`):
+**exact** (≤~1e-4 / ≤1e-9, deterministic set+scores) · **near-exact** (≤~1e-3, same method/float
+path) · **backend** (formerly *approximate*: positions overlap; backend/penalty differs) ·
+**stochastic** (RNG: seed/regime faithful) · **quality** (adaptive/stochastic outcome check) ·
+**value-wise** (element-for-element) · **selected-set** (decision set) · **structural** (differing
+output definitions) · **++** (`adapted ++`: improves on purpose; gate = beats the reference F1,
+§1b) · **✨** (new interface; no R counterpart) · **🐞** (bug fixed on both sides).
 
 | Family (R → Py) | Invariant | Verdict | Evidence |
 |---|---|---|---|
