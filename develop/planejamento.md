@@ -20,10 +20,8 @@ História completa: `historico.md`.
 
 ## O que falta
 
-### 1. ⬜ Uniformização da paridade entre repositórios
-Alinhamento fino (**Fase D**) ao padrão canônico transversal descrito em
-`../../pydaltoolbox/develop/parity-uniformizacao.md` — o pyharbinger já committa os `*_ref.json`
-no próprio repo e está próximo do alvo; fechar o ajuste fino junto do núcleo.
+Nenhum item de desenvolvimento pendente no `pyharbinger`: a **Fase D** da uniformização da
+paridade (`../../pydaltoolbox/develop/parity-uniformizacao.md`) foi concluída (ver `historico.md`).
 
 ## Pendências externas (Eduardo faz)
 - **Submissão ao CRAN** do R `harbinger 2.2.777` (sem pacotes externos de algoritmo), incluindo a
@@ -46,6 +44,9 @@ no próprio repo e está próximo do alvo; fechar o ajuste fino junto do núcleo
   artigos originais). Caso a caso com o Eduardo.
 - **Gates:** port fiel = paridade exata do conjunto `idx` (0-based) com o R; método `++` =
   SoftED-F1 vs `event` (ground truth) acima da referência (`develop/benchmark_backimpl.py`).
+- **Ritual de paridade committada (Fase F2):** toda nova família nasce já com gerador
+  `develop/parity/<fam>.R`, referência `<fam>_ref.json` e guarda R-free `tests/test_quality_<fam>.py`
+  com `skipif`.
 - **Workflow:** incremental, verde sempre (`ruff` + `pytest` + `python notebooks/conversor.py`);
   branch por milestone → push → revisão → ff-merge; `twine upload` e commits/push no R sempre com
   **"pode fazer"** explícito do Eduardo.

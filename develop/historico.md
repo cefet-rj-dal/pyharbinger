@@ -400,13 +400,19 @@ gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot
 - **M4 (Metadados Beta):** promovido `pyharbinger` para `0.17.0` (`Development Status :: 4 - Beta`,
   `maintainers` + `authors` completos alinhados a `DESCRIPTION` do R).
 
+## Uniformização da paridade R↔Python — Fase D (2026-12-05)
+- **Alinhamento ao padrão canônico (Perfil R):** alinhada a legenda de veredictos em
+  `develop/parity.md §6` à legenda compartilhada dos ports DAL (`exact` / `near-exact` /
+  `backend` / `stochastic` / `quality` / `value-wise` / `selected-set` / `structural` / `++` /
+  `✨` / `🐞`), fechando a **Fase D** da uniformização (`../../pydaltoolbox/develop/parity-uniformizacao.md`).
+  Commit `526d5a6`.
+- **Ritual de paridade committada (Fase F2):** incorporado aos princípios permanentes de
+  `develop/planejamento.md`. Sem mudança de código nem publicação.
+
 ## Estado atual (o resto está em `planejamento.md`)
-- **pyharbinger:** **`0.16.0` PUBLICADA no PyPI** e mesclada em `main` (fecha **100% do Ciclo 2**
-  com `HanrWavelet` 0.12.0 + EMD 0.13.0 + Matrix Profile Keogh++ 0.14.0 + GARCH++ 0.15.0 +
-  DTW+DBA 0.16.0, **ZERO dependência pesada nova**). Deep concluído externamente em
-  `pydaltoolboxdp 0.6.0`.
-- **Cobertura:** **Ciclo 1 + Ciclo 2 100% FECHADOS.** Próximo: item 10 (Maturidade / Beta) → 1.0.0.
-- **R harbinger:** master em **2.2.757** (`7dbe4254`, pushed); largou `strucchange`, `ocp`,
-  `forecast`, `hht`, `tsmp`, `rugarch` **e `dtwclust`** (7 pacotes removidos; restam apenas
-  `changepoint` e `wavelets` de pacotes externos de algoritmo). CRAN = Eduardo.
-- `main` é a única branch de código (os `milestone-*` já mesclados foram apagados).
+- **pyharbinger:** **1.0.737** (Production/Stable, numeração Boeing), atualização institucional
+  `CEFET/RJ → UFCIRJ` aplicada, exemplos 1:1 com plots, paridade R↔Python formalizada e
+  uniformizada (**Fase D** concluída). Deep concluído externamente em `pydaltoolboxdp`.
+- **R harbinger:** **2.2.777**, tendo largado **9/9 pacotes externos de algoritmo** (PELT/BinSeg/
+  AMOC e MODWT nativos). Submissão ao CRAN = Eduardo.
+- `main` é a única branch de código.
