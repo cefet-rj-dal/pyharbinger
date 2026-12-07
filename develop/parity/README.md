@@ -2,7 +2,7 @@
 
 Reproducible artifacts that verify, family by family, that `pyharbinger` reproduces the R
 package `harbinger` (time-series event detection: anomalies, change points, motifs/discords).
-Methodology and the authoritative verdict matrix: `../parity.md`.
+Methodology and the authoritative verdict matrix: `../parity_result.md` (standard: `../parity.md`).
 Canonical cross-port parity authority: `../../../pydaltoolbox/develop/parity.md` (§11).
 
 **Profile:** R — *reimplementation* (R and Python are independent implementations; tolerance
