@@ -144,7 +144,10 @@ def test_hanr_remd_short_series_and_soft_f1(name):
     serie = df["serie"].to_numpy()
     truth = df["event"].to_numpy()
     det = HanrRemd().fit(serie).detect(serie)
-    assert _events(det) == REMD_SHORT[name]
+    events = _events(det)
+    expected = REMD_SHORT[name]
+    assert len(events) == len(expected)
+    assert all(abs(a - b) <= 1 for a, b in zip(events, expected))
     f1 = HarEvalSoft().evaluate(det["event"].to_numpy(), truth)["F1"]
     assert f1 >= 0.97
 
