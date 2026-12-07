@@ -1,7 +1,7 @@
 Retomada do pyharbinger (c:\Git\dal\pyharbinger). Rode a partir desta pasta. Leia primeiro a
 memória do projeto (pyharbinger-port, back-implementation-initiative, boeing-versioning,
 verify-dependency-backends — se existirem nesta máquina) e, no develop/: planejamento.md (só o
-que falta), historico.md (a história), mapeamento.md (R↔Python), parity.md (metodologia + matriz).
+que falta), historico.md (a história), parity.md (R↔Python), parity.md (metodologia + matriz).
 
 ATUALIZAÇÃO PRIORITÁRIA (2026-11-28): o estado detalhado abaixo é histórico. **`pyharbinger 0.16.0`
 está mesclada em `main` e PUBLICADA no PyPI**, fechando **100% do Ciclo 1 + Ciclo 2** sem nenhuma
@@ -43,7 +43,7 @@ ESTADO (2026-11-25, fim da sessão)
   (ruptures `HcpAmoc/Binseg/Pelt` + nativos `HcpCfLr/Scp/Joinpoint/Kswin/PageHinkley` + os 3
   **++**: `HcpChow/Gft` strucchange++, `HcpCfArima/CfEts` forecast++, `HcpBocpd` ocp++) +
   clustering (`HanctKmeans`) + multivariado (`HancMl`/`HmuPca`) + `HarEnsembleFuzzy`. Ver
-  mapeamento.md para o que falta.
+  parity.md para o que falta.
 - **`HcpJoinpoint`:** DP agora independente de backend (desempate tolerante + piso de RSS) →
   paridade R↔Python **exata nas 7 séries** (antes quebrava sob numpy 2.5.5).
 - **`HanrArima` (0.4.8):** reusa `pytspredit.fit_arima` (substituto DAL do auto.arima; default

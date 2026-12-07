@@ -1,7 +1,9 @@
-# pyharbinger
+# <img src='https://raw.githubusercontent.com/cefet-rj-dal/harbinger/master/inst/logo.png' alt='Harbinger logo' align='centre' height='150' width='129'/> pyharbinger
 
-[![PyPI](https://img.shields.io/pypi/v/pyharbinger.svg)](https://pypi.org/project/pyharbinger/)
+[![PyPI version](https://img.shields.io/pypi/v/pyharbinger.svg)](https://pypi.org/project/pyharbinger/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/pyharbinger)](https://pypi.org/project/pyharbinger/)
 [![Python versions](https://img.shields.io/pypi/pyversions/pyharbinger.svg)](https://pypi.org/project/pyharbinger/)
+[![GitHub Stars](https://img.shields.io/github/stars/cefet-rj-dal/pyharbinger?logo=Github)](https://github.com/cefet-rj-dal/pyharbinger)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/cefet-rj-dal/pyharbinger/blob/main/LICENSE)
 
 Python port of the R [harbinger](https://github.com/cefet-rj-dal/harbinger) — a **framework

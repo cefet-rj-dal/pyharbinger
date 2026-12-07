@@ -416,3 +416,11 @@ gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot
 - **R harbinger:** **2.2.777**, tendo largado **9/9 pacotes externos de algoritmo** (PELT/BinSeg/
   AMOC e MODWT nativos). Submissão ao CRAN = Eduardo.
 - `main` é a única branch de código.
+
+
+## Governança unificada de documentação/paridade e alinhamento Boeing — 2.2.787 (2026-12-06)
+
+- Adotada a autoridade única `develop/documentation_authority.md` e consolidada a paridade em duas camadas (Design/API + Behavioral) no único `develop/parity.md` (removido `mapeamento.md`).
+- Padronizados logo, badges dinâmicos (incluindo `img.shields.io/pypi/dm/pyharbinger`) e `[project.urls]` (`Examples`) sem versões fixas no `README.md`.
+- Formalizada a política de versionamento Boeing conduzida pelo Python e alinhada a versão para **2.2.787** (+1 sequência Boeing sobre o R 2.2.777).
+
