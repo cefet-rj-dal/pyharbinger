@@ -31,9 +31,8 @@ References
 
 Porting
 -------
-Mirrors ``mp_native.R`` / ``hmo_mp.R`` / ``hdis_mp.R``. Fidelity: exact vs
-native R backport (adapted ++ relative to legacy R ``tsmp``). Uses a native
-NumPy STOMP/MASS engine with Dau & Keogh (2017) Annotation Vectors and adaptive
+Mirrors ``mp_native.R`` / ``hmo_mp.R`` / ``hdis_mp.R``. Fidelity: exact.
+Uses a NumPy STOMP/MASS engine with Dau & Keogh (2017) Annotation Vectors and adaptive
 discord thresholding.
 """
 from __future__ import annotations

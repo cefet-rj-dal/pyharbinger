@@ -103,7 +103,7 @@ class HcpAmoc(_NativeChangePoint):
 
     Porting
     -------
-    Mirrors ``hcp_amoc.R`` / ``cpt_native.R``. Fidelity: exact vs native R backport.
+    Mirrors ``hcp_amoc.R`` / ``cpt_native.R``. Fidelity: exact.
     """
 
     def _predict_bkps(self, signal):
@@ -132,7 +132,7 @@ class HcpBinseg(_NativeChangePoint):
 
     Porting
     -------
-    Mirrors ``hcp_binseg.R`` / ``cpt_native.R``. Fidelity: exact vs native R backport.
+    Mirrors ``hcp_binseg.R`` / ``cpt_native.R``. Fidelity: exact.
     """
 
     def __init__(self, Q: int = 2):
@@ -171,8 +171,7 @@ class HcpPelt(_NativeChangePoint):
 
     Porting
     -------
-    Mirrors ``hcp_pelt.R`` / ``cpt_native.R``. Fidelity: exact vs native R backport
-    (adapted ++ relative to legacy ``changepoint`` MBIC).
+    Mirrors ``hcp_pelt.R`` / ``cpt_native.R``. Fidelity: exact.
     """
 
     def __init__(self, penalty: float | None = None, min_size: int = 5):
@@ -487,8 +486,8 @@ class HcpScp(Harbinger):
 # -- so ``numpy.linalg.lstsq`` and R's ``stats::lm`` could pick different (but
 # co-optimal) breaks. Comparing with this tolerance makes the tie-break keep the
 # *earliest* co-optimal break set, which is deterministic and identical across
-# backends (Python releitura and the R backport now agree bit-for-bit on the
-# detected indices). Kept in sync with ``.har_joinpoint_tol`` in R.
+# backends (Python and R agree bit-for-bit on the detected indices). Kept in
+# sync with ``.har_joinpoint_tol`` in R.
 _JOINPOINT_TOL = 1e-9
 
 # Relative floor on a model's residual sum of squares, as a fraction of the total

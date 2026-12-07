@@ -609,8 +609,7 @@ class HanrArima(Harbinger):
         mode, which draws the ``(p, q)`` candidates from the significant ACF/PACF
         lags (Box-Jenkins identification, not a fixed cap of 5) and ranks them by
         rolling-origin cross-validated forecast error rather than the in-sample AICc
-        proxy. Reusing the DAL ARIMA removes the dependency on R's ``forecast``
-        package (its last ``harbinger`` user), so the R backport can drop it.
+        proxy. Reuses ``pytspredit.fit_arima`` (matching ``tspredit::fit_arima`` in R).
 
     References:
         - Box GEP, Jenkins GM, Reinsel GC, Ljung GM (2015). Time Series Analysis:
