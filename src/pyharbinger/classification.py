@@ -39,6 +39,9 @@ class HancMl(Harbinger):
 
     References
     ----------
+    - Bishop CM (2006). Pattern Recognition and Machine Learning. Springer.
+    - Hyndman RJ, Athanasopoulos G (2021). Forecasting: Principles and Practice.
+      OTexts.
     - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
       Series. Springer. doi:10.1007/978-3-031-75941-3
 

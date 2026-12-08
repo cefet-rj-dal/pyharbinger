@@ -21,6 +21,12 @@ class HarEnsemble(Harbinger):
     For ``m`` detectors the vote count ``res`` is the row-wise sum of the member
     event masks, and an event fires where ``res > m / 2``.
 
+    Parameters
+    ----------
+    *models:
+        One or more :class:`Harbinger` detector instances whose votes are
+        aggregated by majority rule.
+
     References
     ----------
     - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
@@ -123,6 +129,23 @@ class HarEnsembleFuzzy(Harbinger):
     members into a consensus score in ``[0, 1]``, and thresholds the consensus.
     With ``threshold_type="percentile"``, the effective threshold is the
     maximum of the positive-score percentile and ``min_consensus``.
+
+    Parameters
+    ----------
+    *models:
+        One or more :class:`Harbinger` detector instances.
+    names:
+        Optional sequence of display names matching ``models``.
+    threshold:
+        Consensus threshold (or percentile in ``[0, 1]``).
+    threshold_type:
+        ``"fixed"`` or ``"percentile"``.
+    min_consensus:
+        Minimum consensus floor in ``[0, 1]``.
+    time_tolerance:
+        Triangular membership radius (non-negative integer).
+    use_nms:
+        If ``True``, retain only the peak of each consecutive candidate run.
 
     References
     ----------

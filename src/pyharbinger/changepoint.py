@@ -129,6 +129,8 @@ class HcpBinseg(_NativeChangePoint):
       the analysis of variance. Biometrics, 30(3):507-512.
     - Vostrikova L (1981). Detecting "disorder" in multidimensional random
       processes. Soviet Mathematics Doklady, 24:55-59.
+    - Killick R, Fearnhead P, Eckley IA (2012). Optimal detection of
+      changepoints with a linear computational cost. JASA, 107(500):1590-1598.
 
     Porting
     -------
@@ -211,6 +213,8 @@ class HcpKswin(Harbinger):
     ----------
     - Raab C, Heusinger M, Schleif FM (2020). Reactive soft prototype computing
       for concept drift streams. Neurocomputing, 416:340-351.
+    - Bifet A, Gavaldà R (2007). Learning from time-changing data with adaptive
+      windowing. SIAM International Conference on Data Mining.
 
     Porting
     -------
@@ -298,6 +302,8 @@ class HcpPageHinkley(Harbinger):
     References
     ----------
     - Page ES (1954). Continuous inspection schemes. Biometrika, 41(1/2):100-115.
+    - Raab C, Heusinger M, Schleif FM (2020). Reactive soft prototype computing
+      for concept drift streams. Neurocomputing, 416:340-351.
 
     Porting
     -------
@@ -372,6 +378,7 @@ class HcpCfLr(Harbinger):
     ----------
     - Takeuchi J, Yamanishi K (2006). A unifying framework for detecting
       outliers and change points from time series. IEEE TKDE, 18(4):482-492.
+      doi:10.1109/TKDE.2006.1599387
 
     Porting
     -------
@@ -569,6 +576,11 @@ class HcpJoinpoint(Harbinger):
     - Kim HJ, Fay MP, Feuer EJ, Midthune DN (2000). Permutation tests for
       joinpoint regression with applications to cancer rates. Statistics in
       Medicine, 19(3):335-351.
+      doi:10.1002/(SICI)1097-0258(20000215)19:3<335::AID-SIM336>3.0.CO;2-Z
+    - Kim HJ, Chen HS, Midthune D, Wheeler B, Buckman DW, Green D, Byrne J,
+      Luo J, Feuer EJ (2023). Data-driven choice of a model selection method in
+      joinpoint regression. Journal of Applied Statistics, 50(9):1992-2013.
+      doi:10.1080/02664763.2022.2063265
 
     Porting
     -------
@@ -910,6 +922,7 @@ class HcpChow(Harbinger):
       with unknown change point. Econometrica 61(4):821-856.
     - Chen J, Gupta AK (2000). Parametric Statistical Change Point Analysis.
     - Zeileis A et al. (2002). strucchange. J. Statistical Software 7(2).
+      doi:10.18637/jss.v007.i02
 
     Porting
     -------
@@ -981,6 +994,7 @@ class HcpGft(Harbinger):
     - Killick R, Fearnhead P, Eckley IA (2012). Optimal detection of changepoints
       with a linear computational cost. JASA 107(500):1590-1598.
     - Zeileis A et al. (2002). strucchange. J. Statistical Software 7(2).
+      doi:10.18637/jss.v007.i02
 
     Porting
     -------

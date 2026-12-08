@@ -237,7 +237,7 @@ class HanctDtw(Harbinger):
           Time Series. Springer. doi:10.1007/978-3-031-75941-3
 
     Porting:
-        Mirrors ``dtw_native.R`` / ``hanct_dtw.R``. Fidelity: exact.
+        Mirrors ``hanct_dtw.R`` / ``dtw_native.R``. Fidelity: exact.
 
     Parameters
     ----------

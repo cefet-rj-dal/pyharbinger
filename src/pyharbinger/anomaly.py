@@ -59,6 +59,9 @@ class HanrMl(Harbinger):
 
     References
     ----------
+    - Hyndman RJ, Athanasopoulos G (2021). Forecasting: Principles and Practice.
+      OTexts.
+    - Goodfellow I, Bengio Y, Courville A (2016). Deep Learning. MIT Press.
     - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
       Series. Springer. doi:10.1007/978-3-031-75941-3
 
@@ -124,6 +127,10 @@ class HanrFft(Harbinger):
 
     References
     ----------
+    - Sobrinho EP, Souza J, Lima J, Giusti L, Bezerra E, Coutinho R, Baroni L,
+      Pacitti E, Porto F, Belloze K, Ogasawara E (2025). Fine-Tuning Detection
+      Criteria for Enhancing Anomaly Detection in Time Series. Simpósio
+      Brasileiro de Banco de Dados (SBBD). SBC. doi:10.5753/sbbd.2025.247063
     - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
       Series. Springer. doi:10.1007/978-3-031-75941-3
 
@@ -546,6 +553,10 @@ class HanrFbiad(Harbinger):
 
     References
     ----------
+    - Lima J, Salles R, Porto F, Coutinho R, Alpis P, Escobar L, Pacitti E,
+      Ogasawara E (2022). Forward and Backward Inertial Anomaly Detector: A
+      Novel Time Series Event Detection Method. Proc. IJCNN 2022.
+      doi:10.1109/IJCNN55064.2022.9892088
     - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
       Series. Springer. doi:10.1007/978-3-031-75941-3
 
@@ -616,6 +627,7 @@ class HanrArima(Harbinger):
           Forecasting and Control. Wiley.
         - Hyndman RJ, Khandakar Y (2008). Automatic time series forecasting: the
           forecast package for R. Journal of Statistical Software, 27(3).
+          doi:10.18637/jss.v027.i03
         - Tashman LJ (2000). Out-of-sample tests of forecasting accuracy: an
           analysis and review. International Journal of Forecasting, 16(4)
           (rolling-origin evaluation).

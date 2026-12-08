@@ -103,6 +103,19 @@ def _sax_encode(data: np.ndarray, alpha: int, base: int, chars: str) -> np.ndarr
 class TransSax(DalTransform):
     """SAX discretization of a numeric series into an alphabet of size ``alpha`` (2-26).
 
+    Parameters
+    ----------
+    alpha:
+        Alphabet size (integer ``>= 2``, typically up to 26).
+
+    References
+    ----------
+    - Lin J, Keogh E, Lonardi S, Chiu B (2007). A symbolic representation of
+      time series, with implications for streaming algorithms. Data Mining and
+      Knowledge Discovery 15, 107-144. doi:10.1007/s10618-007-0064-z
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
     Porting
     -------
     Mirrors ``trans_sax.R``. Fidelity: exact.
@@ -120,6 +133,19 @@ class TransSax(DalTransform):
 
 class TransXsax(DalTransform):
     """Extended SAX (XSAX) discretization using an alphanumeric base-36 alphabet (2-36).
+
+    Parameters
+    ----------
+    alpha:
+        Alphabet size (integer ``>= 2``, alphanumeric base-36 coding).
+
+    References
+    ----------
+    - Lin J, Keogh E, Lonardi S, Chiu B (2007). A symbolic representation of
+      time series, with implications for streaming algorithms. Data Mining and
+      Knowledge Discovery 15, 107-144. doi:10.1007/s10618-007-0064-z
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
 
     Porting
     -------
@@ -280,6 +306,14 @@ class HmoSax(_HmoSaxBase):
     qtd:
         Minimum number of occurrences to classify a word as a motif.
 
+    References
+    ----------
+    - Lin J, Keogh E, Lonardi S, Chiu B (2007). A symbolic representation of
+      time series, with implications for streaming algorithms. Data Mining and
+      Knowledge Discovery 15, 107-144. doi:10.1007/s10618-007-0064-z
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
     Porting
     -------
     Mirrors ``hmo_sax.R``. Fidelity: exact (identical detected-index sets on
@@ -302,6 +336,14 @@ class HmoXsax(_HmoSaxBase):
     qtd:
         Minimum number of occurrences to classify a word as a motif.
 
+    References
+    ----------
+    - Lin J, Keogh E, Lonardi S, Chiu B (2007). A symbolic representation of
+      time series, with implications for streaming algorithms. Data Mining and
+      Knowledge Discovery 15, 107-144. doi:10.1007/s10618-007-0064-z
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
+
     Porting
     -------
     Mirrors ``hmo_xsax.R``. Fidelity: exact.
@@ -322,6 +364,14 @@ class HdisSax(Harbinger):
         Word/window size.
     qtd:
         Reserved for API parity with :class:`HmoSax` (unused by discord logic).
+
+    References
+    ----------
+    - Lin J, Keogh E, Lonardi S, Chiu B (2007). A symbolic representation of
+      time series, with implications for streaming algorithms. Data Mining and
+      Knowledge Discovery 15, 107-144. doi:10.1007/s10618-007-0064-z
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. Springer. doi:10.1007/978-3-031-75941-3
 
     Porting
     -------

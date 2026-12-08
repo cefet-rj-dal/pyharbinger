@@ -36,8 +36,7 @@ to a different bar. **Ação 1++ (Eduardo, 2026-11-21):** the test is **not** "m
 reference package", it is **"detects the truth as well or better"** — measured by
 **SoftED-F1 against the ground-truth `event` column** that `examples_*` already carries,
 compared to the F1 of the reference package itself (R, or the original lib). Parity with R
-becomes a documented note (`adapted (++)`), not a requirement. Official instrument:
-`develop/benchmark_backimpl.py` (F1 vs ground truth, summed over the series).
+becomes a documented note (`adapted (++)`), not a requirement.
 
 **Not a blind rule — case by case.** The `Python = canonical rewrite / R = backport`
 inversion is the *tendency*, not an absolute. The target is **niche/atypical** packages
@@ -199,7 +198,7 @@ output definitions) · **++** (`adapted ++`: improves on purpose; gate = beats t
 ## 8. Design & API Parity — `harbinger` ↔ `pyharbinger` Mapping
 
 
-Correspondência entre a API pública do pacote R **harbinger** (76 `export()` no
+Correspondência entre a API pública do pacote R **harbinger** (78 `export()` no
 NAMESPACE) e o port Python **pyharbinger**. Convenções: construtores S3 em
 `snake_case` viram **PascalCase**; genéricos S3 (`fit`/`detect`/`evaluate`) viram
 **métodos de instância**; `data.frame` → `pandas.DataFrame`; série = `pd.Series`/vetor;
@@ -300,7 +299,7 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 
 ## Documentation, Credit & Examples Audit
 
-- **Docstrings & roxygen:** M6 audit complete across all classes and R `@references`; `++` rereadings cite original paper + improvement inspiration + SoftED-F1 evidence.
-- **Examples:** 97 Python notebooks + 165 PNG figures (`notebooks/conversor.py`), 1:1 with R, 0 broken links.
-- **README & PyPI metadata:** logo + dynamic badges, zero hardcoded versions.
-- **Contract guard:** `tests/test_quality_contract.py` to be replicated from `dalheimdall`.
+- **Docstrings & roxygen (2026-12-07):** Full 3-layer audit completed across all 79 `__all__` Python exports and all 78 R `NAMESPACE` exports (`harbinger` 2.2.777 ↔ `pyharbinger` 2.2.787). Class-level `Parameters`/`References`/`Porting` sections verified on every public detector, evaluator, and symbolic transformer (44/44 classes aligned 1:1 between Python `References` and R `@references`, matching papers, years, and DOIs across both repos; `roxygen2::roxygenise()` regenerated 21 `.Rd` files; zero forbidden phrases across Python `src/`/`README.md` and R `R/`/`man/`). All 50 exported R algorithm files include `@references` (8 remaining exported R files are pure online/plotting/data-loading utilities).
+- **Examples:** 97 rendered Python `examples/*.md` + 165 PNG figures (`notebooks/conversor.py`), 1:1 with R, 0 tracebacks, 0 missing references, 0 broken links/images.
+- **README & PyPI metadata:** logo + dynamic badges, zero hardcoded versions, zero forbidden phrases (`README.md` cleaned), institutional name `UFCIRJ`.
+- **Contract guard:** `tests/test_quality_contract.py` added and passing (`__all__`, forbidden phrases, docstring sections, 97 examples integrity, README badges, and both-sides R `@references` check).

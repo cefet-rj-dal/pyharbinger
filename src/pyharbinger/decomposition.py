@@ -85,7 +85,7 @@ class HanrWavelet(Harbinger):
 
     The series is decomposed with the MODWT and the detail bands are summed into
     a magnitude signal; large deviations of that signal are flagged. Reuses the
-    native ``pytspredit`` MODWT (no external wavelet dependency).
+    ``pytspredit`` MODWT decomposition.
 
     Parameters
     ----------
@@ -95,6 +95,16 @@ class HanrWavelet(Harbinger):
     n_levels:
         Number of decomposition levels. ``None`` uses ``floor(log2(n))``,
         matching R ``wavelets::modwt``.
+
+    References
+    ----------
+    - Mallat S (1989). A theory for multiresolution signal decomposition: the
+      wavelet representation. IEEE TPAMI 11(7):674-693.
+    - Percival DB, Walden AT (2000). Wavelet Methods for Time Series Analysis.
+      Cambridge University Press.
+    - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
+      Series. 1st ed. Cham: Springer Nature Switzerland.
+      doi:10.1007/978-3-031-75941-3
 
     Porting
     -------

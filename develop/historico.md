@@ -424,3 +424,12 @@ gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot
 - Padronizados logo, badges dinâmicos (incluindo `img.shields.io/pypi/dm/pyharbinger`) e `[project.urls]` (`Examples`) sem versões fixas no `README.md`.
 - Formalizada a política de versionamento Boeing conduzida pelo Python e alinhada a versão para **2.2.787** (+1 sequência Boeing sobre o R 2.2.777).
 
+## Auditoria completa de paridade 3 camadas e contract guard (2026-12-07)
+
+- Separada a norma canônica de 3 camadas (`develop/parity.md`, com kickoff gate §0 e verificação bilateral de `@references` no R) do registro de execução (`develop/parity_result.md`).
+- Adicionado o guard automatizado da Camada 3 em `tests/test_quality_contract.py` (`__all__`, frases proibidas, seções `Parameters`/`References`/`Porting`, integridade dos 97 exemplos renderizados e 165 PNGs, badges dinâmicos do `README.md` e checagem bilateral de `@references` no R).
+- Corrigidas seções `References` e/ou `Parameters` a nível de classe em 8 classes (`HanrWavelet`, `TransSax`, `TransXsax`, `HmoSax`, `HmoXsax`, `HdisSax`, `HarEnsemble`, `HarEnsembleFuzzy`), removida frase proibida no `README.md`, atualizado o total de exports R no `parity_result.md` (`76 → 78`) e adicionado `pythonpath = ["src"]` em `pyproject.toml`.
+- Verificação completa verde: **381 testes** (`pytest`) + `test_quality_contract.py` + `ruff check src tests`.
+- **Alinhamento bilateral 1:1 de referências R↔Python (44/44 classes):** removida frase proibida (`"native implementation"`) em `harbinger/R/hmo_mp.R`, pareadas todas as 28 divergências de citações/DOIs entre Python (`src/pyharbinger/*.py`) e R (`harbinger/R/*.R` — 21 arquivos atualizados), regenerados os 21 `.Rd` via `roxygen2::roxygenise()`, com **0** divergências de anos/DOIs e **0** frases proibidas em ambos os repositórios.
+
+

@@ -140,6 +140,10 @@ class HarEvalSoft(HarEval):
 
     References
     ----------
+    - Salles R, Lima J, Reis M, Coutinho R, Pacitti E, Masseglia F, Akbarinia R,
+      Chen C, Garibaldi J, Porto F, Ogasawara E (2024). SoftED: Metrics for soft
+      evaluation of time series event detection. Computers and Industrial
+      Engineering. doi:10.1016/j.cie.2024.110728
     - Salles R, Escobar L, Baroni L, Zorrilla R, Ziviani A, Kreischer V,
       Delicato F, Pires PF, Maia L, Coutinho R, Assis L, Ogasawara E (2020).
       Evaluating temporal bias in time series event detection methods.
