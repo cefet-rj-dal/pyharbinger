@@ -14,5 +14,5 @@ Nenhum item de desenvolvimento pendente.
 
 ## O que falta no R (`harbinger`) / Pendências externas
 
-- **Submissão ao CRAN (Eduardo faz):** submeter o R `harbinger 2.2.777` (sem pacotes externos
+- **Submissão ao CRAN (Eduardo faz):** submeter o R `harbinger 2.2.787` (sem pacotes externos
   de algoritmo), incluindo a renderização do pipeline de docs (`examples/*.md` + `docs/`).
