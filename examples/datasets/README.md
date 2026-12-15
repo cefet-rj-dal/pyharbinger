@@ -8,6 +8,6 @@ Benchmark archives and domain collections shipped as embedded Eidolon miniatures
 - [UCR Anomaly Archive](03-benchmarks-ucr.md) — ECG, internal bleeding, NASA, and power demand.
 
 ## Domain collections
-- [MIT-BIH Arrhythmia](04-domain-mit_bih.md) — ECG leads `MLII`, `V1`, `V2`, `V5`.
+- [MIT-BIH Arrhythmia](04-domain-mit_bih.md) — frozen 50k benchmark plus ECG lead collections `MLII`, `V1`, `V2`, `V5`.
 - [Oil 3W](05-domain-oil_3w.md) — multivariate oil-well sensor events (`Type_1` .. `Type_8`).
 - [GECCO](06-domain-gecco.md) — water-quality monitoring benchmark.

@@ -19,7 +19,7 @@ MANIFEST = datasets._united_manifest()
 
 def test_list_benchmarks_covers_all_families():
     names = datasets.list_benchmarks()
-    assert len(names) == 26
+    assert len(names) == 27
     assert "gecco" in names
     assert any(n.startswith("A1") for n in names)
     assert any(n.startswith("mit_bih") for n in names)
@@ -43,6 +43,23 @@ def test_benchmark_multivariate_schema():
     df = next(iter(mini.values()))
     assert "event" in df.columns
     assert "p_pdg" in df.columns  # a process variable column
+
+
+def test_mit_bih_50k_miniature_exposes_frozen_protocol():
+    mini = datasets.benchmark("mit_bih_50k")
+    assert list(mini) == ["r102_V2"]
+    frame = mini["r102_V2"]
+    assert len(frame) == 30
+    assert list(frame.columns) == [
+        "idx", "value", "event", "seq", "seqlen", "sample", "raw_event",
+        "raw_seq", "annotation_type", "subject",
+    ]
+    entry = MANIFEST["mit_bih_50k"]
+    assert entry["n_series_full"] == 78
+    assert entry["full_rows"] == 3_900_000
+    assert entry["metadata"]["n_subjects"] == 39
+    assert entry["metadata"]["block_start"] == 50_001
+    assert entry["metadata"]["block_end"] == 100_000
 
 
 def test_all_miniatures_load():
