@@ -39,22 +39,6 @@
     "full_rows": 168000,
     "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/A4Benchmark.csv.gz"
   },
-  "mit_bih_MLII": {
-    "kind": "frame_list",
-    "columns": ["idx", "value", "event", "seq", "seqlen"],
-    "series_mini": "r100_MLII",
-    "n_series_full": 5,
-    "full_rows": 3250000,
-    "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/mit_bih_MLII.csv.gz"
-  },
-  "mit_bih_V1": {
-    "kind": "frame_list",
-    "columns": ["idx", "value", "event", "seq", "seqlen"],
-    "series_mini": "r101_V1",
-    "n_series_full": 5,
-    "full_rows": 3250000,
-    "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/mit_bih_V1.csv.gz"
-  },
   "mit_bih_V2": {
     "kind": "frame_list",
     "columns": ["idx", "value", "event", "seq", "seqlen"],
@@ -62,14 +46,6 @@
     "n_series_full": 4,
     "full_rows": 2600000,
     "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/mit_bih_V2.csv.gz"
-  },
-  "mit_bih_V5": {
-    "kind": "frame_list",
-    "columns": ["idx", "value", "event", "seq", "seqlen"],
-    "series_mini": "r100_V5",
-    "n_series_full": 5,
-    "full_rows": 3250000,
-    "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/mit_bih_V5.csv.gz"
   },
   "nab_artificialWithAnomaly": {
     "kind": "frame_list",
@@ -223,7 +199,51 @@
       "block_start": 50001,
       "block_end": 100000,
       "n_subjects": 39,
-      "reference": "one-sample-corrected beat annotations"
+      "n_events": 13322,
+      "reference": "one-sample-corrected beat annotations",
+      "scientific_role": "frozen scientific comparison and sensitivity benchmark"
+    }
+  },
+  "mit_bih_350k": {
+    "kind": "frame_list",
+    "columns": ["idx", "value", "event", "seq", "seqlen", "sample", "raw_event", "raw_seq", "annotation_type", "subject"],
+    "series_mini": "r102_V2",
+    "n_series_full": 78,
+    "full_rows": 27300000,
+    "full_url": "https://github.com/cefet-rj-dal/united/releases/download/mit-bih-motif-benchmarks-v1/mit_bih_350k.csv.gz",
+    "metadata": {
+      "dataset_version": "1.0.0",
+      "source_url": "https://canopus.eic.cefet-rj.br/data/MIT-BIH/MIT-BIH-Dataset.RData",
+      "source_md5": "60bce9014ae279d064e1e376157ef9a3",
+      "source_sha256": "c703569fdb1a9edc81f334820a67778e82ea4e6a65ec6d976ad1872ab0758a04",
+      "sampling_frequency_hz": 360,
+      "block_start": 1,
+      "block_end": 350000,
+      "n_subjects": 39,
+      "n_events": 92950,
+      "reference": "one-sample-corrected beat annotations",
+      "scientific_role": "medium-scale runtime and scalability benchmark"
+    }
+  },
+  "mit_bih_650k": {
+    "kind": "frame_list",
+    "columns": ["idx", "value", "event", "seq", "seqlen", "sample", "raw_event", "raw_seq", "annotation_type", "subject"],
+    "series_mini": "r102_V2",
+    "n_series_full": 78,
+    "full_rows": 50700000,
+    "full_url": "https://github.com/cefet-rj-dal/united/releases/download/mit-bih-motif-benchmarks-v1/mit_bih_650k.csv.gz",
+    "metadata": {
+      "dataset_version": "1.0.0",
+      "source_url": "https://canopus.eic.cefet-rj.br/data/MIT-BIH/MIT-BIH-Dataset.RData",
+      "source_md5": "60bce9014ae279d064e1e376157ef9a3",
+      "source_sha256": "c703569fdb1a9edc81f334820a67778e82ea4e6a65ec6d976ad1872ab0758a04",
+      "sampling_frequency_hz": 360,
+      "block_start": 1,
+      "block_end": 650000,
+      "n_subjects": 39,
+      "n_events": 172732,
+      "reference": "one-sample-corrected beat annotations",
+      "scientific_role": "large-scale runtime and scalability benchmark"
     }
   }
 }

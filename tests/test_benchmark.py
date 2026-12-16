@@ -19,7 +19,7 @@ MANIFEST = datasets._united_manifest()
 
 def test_list_benchmarks_covers_all_families():
     names = datasets.list_benchmarks()
-    assert len(names) == 27
+    assert len(names) == 26
     assert "gecco" in names
     assert any(n.startswith("A1") for n in names)
     assert any(n.startswith("mit_bih") for n in names)
@@ -60,6 +60,29 @@ def test_mit_bih_50k_miniature_exposes_frozen_protocol():
     assert entry["metadata"]["n_subjects"] == 39
     assert entry["metadata"]["block_start"] == 50_001
     assert entry["metadata"]["block_end"] == 100_000
+
+
+@pytest.mark.parametrize(
+    ("name", "rows", "block_end", "events"),
+    [
+        ("mit_bih_350k", 27_300_000, 350_000, 92_950),
+        ("mit_bih_650k", 50_700_000, 650_000, 172_732),
+    ],
+)
+def test_mit_bih_scale_miniatures_expose_standardized_protocol(
+    name, rows, block_end, events
+):
+    mini = datasets.benchmark(name)
+    assert list(mini) == ["r102_V2"]
+    assert len(mini["r102_V2"]) == 30
+    entry = MANIFEST[name]
+    assert entry["n_series_full"] == 78
+    assert entry["full_rows"] == rows
+    assert entry["metadata"]["n_subjects"] == 39
+    assert entry["metadata"]["n_events"] == events
+    assert entry["metadata"]["block_start"] == 1
+    assert entry["metadata"]["block_end"] == block_end
+    assert "/releases/download/mit-bih-motif-benchmarks-v1/" in entry["full_url"]
 
 
 def test_all_miniatures_load():

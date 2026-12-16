@@ -2,7 +2,7 @@
 
 ## Objective
 
-Inspect the frozen 50,000-observation MIT-BIH benchmark (`mit_bih_50k`) and the historical ECG collections separated by lead (`mit_bih_MLII`, `mit_bih_V1`, `mit_bih_V2`, `mit_bih_V5`).
+Inspect the standardized, motif-labeled MIT-BIH benchmark at 50k, 350k, and 650k scales, together with the retained historical V2 example.
 
 
 ```python
@@ -15,11 +15,10 @@ for name in mit_names:
     print(f"{name} | first={key} | shape={col[key].shape}")
 ```
 
+    mit_bih_350k | first=r102_V2 | shape=(30, 10)
     mit_bih_50k | first=r102_V2 | shape=(30, 10)
-    mit_bih_MLII | first=r100_MLII | shape=(30, 5)
-    mit_bih_V1 | first=r101_V1 | shape=(30, 5)
+    mit_bih_650k | first=r102_V2 | shape=(30, 10)
     mit_bih_V2 | first=r102_V2 | shape=(30, 5)
-    mit_bih_V5 | first=r100_V5 | shape=(30, 5)
 
 
 
@@ -46,6 +45,11 @@ assert len(full) == 78
 assert len({frame["subject"].iloc[0] for frame in full.values()}) == 39
 assert all(len(frame) == 50_000 for frame in full.values())
 ```
+
+The `mit_bih_350k` and `mit_bih_650k` objects use the same 78 series and 39
+subjects for medium- and large-scale experiments. Their full artifacts contain
+27.3 million and 50.7 million rows, while the package retains only 30-row
+miniatures.
 
 ## References
 
