@@ -39,14 +39,6 @@
     "full_rows": 168000,
     "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/A4Benchmark.csv.gz"
   },
-  "mit_bih_V2": {
-    "kind": "frame_list",
-    "columns": ["idx", "value", "event", "seq", "seqlen"],
-    "series_mini": "r102_V2",
-    "n_series_full": 4,
-    "full_rows": 2600000,
-    "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/mit_bih_V2.csv.gz"
-  },
   "nab_artificialWithAnomaly": {
     "kind": "frame_list",
     "columns": ["idx", "value", "event", "type"],

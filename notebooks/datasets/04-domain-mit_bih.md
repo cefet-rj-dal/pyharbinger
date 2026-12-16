@@ -14,7 +14,7 @@ jupyter:
 
 ## Objective
 
-Inspect the standardized, motif-labeled MIT-BIH benchmark at 50k, 350k, and 650k scales, together with the retained historical V2 example.
+Inspect the standardized, motif-labeled MIT-BIH benchmark at 50k, 350k, and 650k scales.
 
 ```python
 from pyharbinger import Harbinger, datasets, har_plot

@@ -2,7 +2,7 @@
 
 ## Objective
 
-Inspect the standardized, motif-labeled MIT-BIH benchmark at 50k, 350k, and 650k scales, together with the retained historical V2 example.
+Inspect the standardized, motif-labeled MIT-BIH benchmark at 50k, 350k, and 650k scales.
 
 
 ```python
@@ -18,7 +18,6 @@ for name in mit_names:
     mit_bih_350k | first=r102_V2 | shape=(30, 10)
     mit_bih_50k | first=r102_V2 | shape=(30, 10)
     mit_bih_650k | first=r102_V2 | shape=(30, 10)
-    mit_bih_V2 | first=r102_V2 | shape=(30, 5)
 
 
 

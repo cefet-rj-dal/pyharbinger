@@ -19,7 +19,7 @@ MANIFEST = datasets._united_manifest()
 
 def test_list_benchmarks_covers_all_families():
     names = datasets.list_benchmarks()
-    assert len(names) == 26
+    assert len(names) == 25
     assert "gecco" in names
     assert any(n.startswith("A1") for n in names)
     assert any(n.startswith("mit_bih") for n in names)
