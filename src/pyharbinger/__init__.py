@@ -44,6 +44,7 @@ from .ensemble import HarEnsemble, HarEnsembleFuzzy
 from .evaluation import HarEval, HarEvalSoft
 from .garch import HanrGarch, HcpGarch
 from .harbinger import Harbinger
+from .lemod import HmoLemod
 from .matrix_profile import HdisMp, HmoMp
 from .multivariate import HmuPca
 from .online import (
@@ -81,7 +82,7 @@ from .utils import (
     mas,
 )
 
-__version__ = "2.2.787"
+__version__ = "2.3.717"
 
 __all__ = [
     "HancMl",
@@ -137,6 +138,7 @@ __all__ = [
     "HcpScp",
     "HdisMp",
     "HdisSax",
+    "HmoLemod",
     "HmoMp",
     "HmoSax",
     "HmoXsax",

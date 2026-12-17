@@ -60,7 +60,7 @@ Every detector extends `Harbinger` and returns a detection table with columns
 | **Clustering** | `HanctKmeans`, `HanctDtw` (anomalies / discords) |
 | **Classification** | `HancMl` (supervised; wraps a pydaltoolbox classifier) |
 | **Multivariate** | `HmuPca` (PCA reconstruction error) |
-| **Motifs & Discords** | `HmoMp`, `HdisMp` (Matrix Profile), `TransSax` / `TransXsax` (SAX / XSAX encoding), `HmoSax` / `HmoXsax` (motifs), `HdisSax` (discords) |
+| **Motifs & Discords** | `HmoMp`, `HdisMp` (Matrix Profile), `TransSax` / `TransXsax` (symbolic encoding), adaptive `HmoXsax`, latent `HmoLemod` (PCA autoencoder by default), `HmoSax`, and `HdisSax` |
 | **Ensemble** | `HarEnsemble` (majority vote), `HarEnsembleFuzzy` (fuzzy consensus) |
 | **Plotting** | `har_plot`, `har_ensemble_plot`, `har_ensemble_plot_models` (matplotlib) |
 | **Online / streaming** | `HarOnlineSession` + sources (`HarSourceSimulated`/`HarSourceDataframe`/`HarSourceCallback`/`HarSourceKafka` + collector seam), memory policies, execution strategies; `HarStreamEval` + `har_stream_experiment` |
@@ -98,7 +98,7 @@ thematic example collection on GitHub:
 - **Unified abstractions** for event detectors, transformations, ensembles, evaluators, online sessions, and data sources.
 - **Anomaly detection** through statistical, spectral, decomposition, residual, machine-learning, supervised classification, clustering, discord, ensemble, and multivariate approaches.
 - **Change-point detection** through single-break, multiple-break, structural-break, probabilistic (BOCPD), volatility (GARCH), ChangeFinder, window, ensemble, and streaming/online approaches.
-- **Motif and discord discovery** using Matrix Profile and symbolic (SAX / XSAX) representations.
+- **Motif and discord discovery** using Matrix Profile, adaptive XSAX, and LEMOD with a configurable autoencoder representation (PCA by default).
 - **Time series transformations** including moving-average smoothing (`mas`), SAX, and extended SAX (`TransSax`, `TransXsax`).
 - **Evaluation and visualization** with hard (`HarEval`) and soft (`HarEvalSoft` / SoftED) evaluation protocols, plotting utilities (`har_plot`, `har_ensemble_plot`), and reproducible streaming experiments (`HarOnlineSession`, `HarStreamEval`).
 

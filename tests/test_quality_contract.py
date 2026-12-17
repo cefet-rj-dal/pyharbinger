@@ -110,7 +110,7 @@ def test_rendered_examples_integrity():
     md_files = sorted(
         p for p in EXAMPLES_ROOT.rglob("*.md") if p.name.casefold() != "readme.md"
     )
-    assert len(md_files) == 97
+    assert len(md_files) == 98
     for md in md_files:
         text = md.read_text(encoding="utf-8")
         assert "Traceback (most recent call last)" not in text, f"Traceback in {md}"

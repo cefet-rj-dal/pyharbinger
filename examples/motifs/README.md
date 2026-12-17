@@ -13,4 +13,5 @@ Repeated-pattern (motif) and unusual-subsequence (discord) discovery via Matrix 
 ## Symbolic (`HmoSax` / `HmoXsax` / `HdisSax`)
 - [SAX Motifs (`HmoSax`)](06-symbolic-hmo_sax.md)
 - [XSAX Motifs (`HmoXsax`)](07-symbolic-hmo_xsax.md)
+- [Latent Motifs (`HmoLemod`)](10-latent-hmo_lemod.md)
 - [SAX Discords (`HdisSax`)](09-discord-hdis_sax.md)

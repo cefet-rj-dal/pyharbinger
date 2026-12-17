@@ -36,6 +36,17 @@ import numpy as np
 import pandas as pd
 from pydaltoolbox import DalTransform
 
+from .adaptive_symbolic import (
+    calibrate_support,
+    code_width,
+    discretize,
+    rank_motifs,
+    sliding_windows,
+    validate_alphabet,
+)
+from .adaptive_symbolic import (
+    words as adaptive_words,
+)
 from .harbinger import Harbinger, as_series_array
 
 __all__ = ["HdisSax", "HmoSax", "HmoXsax", "TransSax", "TransXsax"]
@@ -325,16 +336,31 @@ class HmoSax(_HmoSaxBase):
 
 
 class HmoXsax(_HmoSaxBase):
-    """Motif discovery via XSAX (larger alphanumeric alphabet).
+    """Adaptive motif discovery via the extended XSAX alphabet.
+
+    By default, XSAX fits preprocessing on an initial temporal prefix, selects
+    the finest alphabet meeting an exact-word collision floor, and calibrates
+    recurrence support with a vocabulary-occupancy model. Supplying both ``a``
+    and ``qtd`` preserves the fixed legacy operating point.
 
     Parameters
     ----------
     a:
-        Alphabet size (1-36).
+        Optional fixed alphabet size. ``None`` enables adaptive selection.
     w:
-        Word/window size.
+        Symbolic word/window size (default 12).
     qtd:
-        Minimum number of occurrences to classify a word as a motif.
+        Optional fixed support. ``None`` enables occupancy calibration.
+    t:
+        Initial temporal fraction used to fit preprocessing.
+    alphabet_candidates:
+        Candidate alphabet sizes evaluated from largest to smallest.
+    collision_floor:
+        Minimum exact-word collision rate.
+    false_motif_budget:
+        Maximum expected number of false recurrent words.
+    exclusion_radius, nms_radius:
+        Temporal exclusion and non-maximum-suppression radii.
 
     References
     ----------
@@ -343,14 +369,157 @@ class HmoXsax(_HmoSaxBase):
       Knowledge Discovery 15, 107-144. doi:10.1007/s10618-007-0064-z
     - Ogasawara E, Salles R, Porto F, Pacitti E (2025). Event Detection in Time
       Series. Springer. doi:10.1007/978-3-031-75941-3
+    - Chao A (1984). Nonparametric estimation of the number of classes in a
+      population. Scandinavian Journal of Statistics 11(4), 265-270.
 
     Porting
     -------
-    Mirrors ``hmo_xsax.R``. Fidelity: exact.
+    Mirrors ``hmo_xsax.R``. The fixed configuration has exact behavioral
+    parity; the adaptive configuration follows the same selection equations.
     """
 
     _transform_cls = TransXsax
     _max_alpha = None
+
+    def __init__(
+        self,
+        a: int | None = None,
+        w: int = 12,
+        qtd: int | None = None,
+        t: float = 0.3,
+        alphabet_candidates=range(40, 4, -1),
+        collision_floor: float = 0.10,
+        false_motif_budget: float = 10,
+        exclusion_radius: int | None = None,
+        nms_radius: int | None = None,
+    ):
+        if a is not None and qtd is not None:
+            super().__init__(a=a, w=w, qtd=qtd)
+            self._legacy = True
+        else:
+            Harbinger.__init__(self)
+            self.a = None if a is None else validate_alphabet(a)
+            self.w = int(w)
+            self.qtd = None if qtd is None else int(qtd)
+            self._legacy = False
+        if self.w < 2 or not 0 < t <= 1:
+            raise ValueError("w must be at least two and t must be in (0, 1]")
+        self.t = float(t)
+        self.alphabet_candidates = sorted(
+            {validate_alphabet(value) for value in ([a] if a is not None else alphabet_candidates)},
+            reverse=True,
+        )
+        if not 0 <= collision_floor < 1:
+            raise ValueError("collision_floor must be in [0, 1)")
+        self.collision_floor = float(collision_floor)
+        self.false_motif_budget = float(false_motif_budget)
+        self.exclusion_radius = self.w if exclusion_radius is None else int(exclusion_radius)
+        self.nms_radius = self.w if nms_radius is None else int(nms_radius)
+
+    def fit(self, serie, **kwargs):
+        del kwargs
+        if self._legacy:
+            return self
+        self._store_refs(serie)
+        if len(self.serie) < self.w:
+            raise ValueError("series length must be at least w")
+        self.n_train_samples = min(
+            len(self.serie), max(self.w, int(np.floor(len(self.serie) * self.t)))
+        )
+        training = self.serie[: self.n_train_samples]
+        self.normalizer_mean_ = float(np.mean(training))
+        self.normalizer_scale_ = float(np.std(training, ddof=1))
+        if not np.isfinite(self.normalizer_scale_) or self.normalizer_scale_ < 1e-12:
+            self.normalizer_scale_ = 1.0
+        self.symbol_reference_ = (
+            (training - self.normalizer_mean_) / self.normalizer_scale_
+        )[:, None]
+        return self
+
+    def detect(self, serie, **kwargs) -> pd.DataFrame:
+        del kwargs
+        if self._legacy:
+            return super().detect(serie)
+        if not hasattr(self, "symbol_reference_"):
+            self.fit(serie)
+        self._store_refs(serie)
+        normalized = ((self.serie - self.normalizer_mean_) / self.normalizer_scale_)[:, None]
+        trials, selected = [], None
+        for alphabet_size in self.alphabet_candidates:
+            point_symbols = discretize(normalized, alphabet_size, self.symbol_reference_).ravel()
+            symbol_windows = sliding_windows(point_symbols, self.w)
+            encoded = adaptive_words(symbol_windows)
+            unique_words = len(set(encoded))
+            collision_rate = 1 - unique_words / len(encoded)
+            selected = {
+                "alphabet_size": alphabet_size,
+                "symbols": symbol_windows,
+                "words": encoded,
+                "n_windows": len(encoded),
+                "n_unique_words": unique_words,
+                "collision_rate": collision_rate,
+            }
+            trials.append({
+                "alphabet_size": alphabet_size,
+                "n_windows": len(encoded),
+                "n_unique_words": unique_words,
+                "collision_rate": collision_rate,
+            })
+            if collision_rate >= self.collision_floor:
+                break
+        occupancy = None
+        support = self.qtd
+        if support is None:
+            occupancy = calibrate_support(
+                selected["words"], 2, self.false_motif_budget
+            )
+            support = occupancy["selected_qtd"]
+        ranked = rank_motifs(
+            selected["words"], selected["symbols"], support,
+            self.exclusion_radius, self.nms_radius,
+        )
+        events = np.zeros(len(self.serie), dtype=bool)
+        sequences = np.full(len(self.serie), None, dtype=object)
+        entropies = np.full(len(self.serie), np.nan)
+        if len(ranked["motifs"]):
+            events[ranked["motifs"]["i"].astype(int)] = True
+        sequences[: len(selected["words"])] = selected["words"]
+        entropies[: len(ranked["entropy"])] = ranked["entropy"]
+        detection = self._restore_refs(anomalies=events)
+        detection.loc[detection["type"] == "anomaly", "type"] = "motif"
+        seq_full = np.full(self._n, None, dtype=object)
+        seqlen_full = np.full(self._n, np.nan)
+        entropy_full = np.full(self._n, np.nan)
+        seq_full[self.non_na] = sequences
+        seqlen_full[detection["event"].to_numpy()] = self.w
+        entropy_full[self.non_na] = entropies
+        detection["seq"] = seq_full
+        detection["seqlen"] = seqlen_full
+        detection["entropy"] = entropy_full
+        detection.attrs["xsax_diagnostics"] = {
+            "method": "XSAX",
+            "alphabet_mode": "adaptive_collision" if self.a is None else "fixed",
+            "support_mode": "occupancy_budget" if self.qtd is None else "fixed",
+            "training_fraction": self.t,
+            "n_train_samples": self.n_train_samples,
+            "alphabet_candidates": self.alphabet_candidates,
+            "selected_alphabet": selected["alphabet_size"],
+            "symbolic_code_width": code_width(selected["alphabet_size"]),
+            "collision_floor": self.collision_floor,
+            "collision_floor_reached": selected["collision_rate"] >= self.collision_floor,
+            "collision_rate": selected["collision_rate"],
+            "alphabet_trials": pd.DataFrame(trials),
+            "minimum_qtd": 2 if self.qtd is None else self.qtd,
+            "selected_qtd": support,
+            "occupancy_model": occupancy,
+            "n_windows": len(selected["words"]),
+            "n_unique_words": selected["n_unique_words"],
+            "eligible_words": len(ranked["ranking"]),
+            "accepted_words": ranked["accepted_words"],
+            "occurrences_before_nms": ranked["occurrences_before_nms"],
+            "occurrences_after_nms": int(detection["event"].sum()),
+        }
+        return detection
 
 
 class HdisSax(Harbinger):

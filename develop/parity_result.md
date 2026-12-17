@@ -180,7 +180,8 @@ output definitions) · **++** (`adapted ++`: improves on purpose; gate = beats t
 | `hanr_emd`/`hanr_rtad` → `HanrEmd`/`HanrRtad` | detected set | **exact** | 0.13.0 (Cycle 2); reuse `pytspredit.emd.emd` (native deterministic EMD, mirrored in R `emd_native.R`) — identical detected index sets on all 10 `examples_anomalies` (RTAD SoftED-F1 sum = 7.7359 on both) |
 | `hanr_remd` → `HanrRemd` | SoftED-F1 vs truth | **adapted ++** | 0.13.0 (Cycle 2); native deterministic EMD (`pytspredit.emd.emd`) + `pytspredit.TsArima(auto="aicc")` with warm-up zeroing — SoftED-F1 sum/10 = **8.1327** > R `hanr_remd` (`hht::CEEMD`) **7.6020** |
 | `trans_sax`/`trans_xsax` → `TransSax`/`TransXsax` | symbolic codes | **exact** | identical SAX/XSAX words on `simple` (z-norm + type-7 quantile + `cut` include.lowest + base-26/36 padded codes) |
-| `hmo_sax`/`hmo_xsax`/`hdis_sax` → `HmoSax`/`HmoXsax`/`HdisSax` | detected set | **exact** | identical detected-idx sets on all 3 `examples_motifs` series (simple + mitdb100/102). 🐞 R `hdis_sax` tags `type=="motif"` (copy-paste slip); port uses `type=="discord"` (parity is on the idx set) |
+| `hmo_sax`/`hmo_xsax`/`hdis_sax` → `HmoSax`/`HmoXsax`/`HdisSax` | detected set | **exact** | identical detected-idx sets on `examples_motifs` + adaptive XSAX (`alpha=18`, 11/11 identical indices on 240-pt periodic series) |
+| `hmo_lemod` → `HmoLemod` | detected set + diagnostics | **exact** | configurable latent-encoding motif discovery (default `AutoencPcaE` ↔ `daltoolboxdp::autoenc_pca_e`); lazy import eliminates circular import with `pydaltoolboxdp`; identical `selected_alphabet` and detections across R and Python |
 | `hmo_mp`/`hdis_mp` → `HmoMp`/`HdisMp` | SoftED-F1 vs truth + R native parity | **adapted ++** | 0.14.0 (Cycle 2); native pure-NumPy STOMP/MASS engine (zero external dep, mirrored in R `mp_native.R` 2.2.737 dropping `tsmp`) + Dau & Keogh (2017) Flatness/Complexity Annotation Vectors + adaptive discord selection. `HdisMp` SoftED-F1 sum/10 on `examples_anomalies` = **5.0905** (Top-1 AV) / **4.9302** (Adaptive AV) > legacy R `tsmp` **3.2610**, matching native R to 4 decimals |
 | `hanr_garch`/`hcp_garch` → `HanrGarch`/`HcpGarch` | SoftED-F1 vs truth | **adapted ++** | 0.15.0 (Cycle 2); native NumPy/SciPy ARMA(1,1)-GARCH(1,1) MLE (zero external `arch` dep). `HanrGarch` SoftED-F1 sum/10 on `examples_anomalies` = **8.6722** > R `rugarch` **8.0372**; `HcpGarch++` (log-variance BIC segmentation ∪ ChangeFinder on $z_t$) sum/7 on `examples_changepoints` = **2.6444** > R `rugarch` **2.3733** |
 | `hanct_dtw` → `HanctDtw` | detected set | **exact** | 0.16.0 (Cycle 2 closeout); native DTW + Sakoe-Chiba + DBA centroids in pure NumPy (zero external dep, mirrored in R `dtw_native.R` 2.2.757 dropping `dtwclust`). Exact 10/10 parity with native R in both `seq=1` (SoftED-F1 4.7341) and `seq=4` (2.4143); uses true DTW distance in `detect` |
@@ -267,7 +268,8 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 | R | Python | Backend | Status |
 |---|---|---|---|
 | `trans_sax.R` / `trans_xsax.R` | `TransSax` / `TransXsax` | SAX/xSAX nativo | ✅ (paridade exata) |
-| `hmo_sax.R` / `hmo_xsax.R` / `hdis_sax.R` | `HmoSax` / `HmoXsax` / `HdisSax` | motif/discord via SAX nativo | ✅ (paridade exata nas 3 séries) |
+| `hmo_sax.R` / `hmo_xsax.R` / `hdis_sax.R` | `HmoSax` / `HmoXsax` / `HdisSax` | motif/discord via SAX/adaptive XSAX nativo | ✅ (paridade exata) |
+| `hmo_lemod.R` | `HmoLemod` | descoberta de motivos em espaço latente (default `AutoencPcaE`) | ✅ 2.3.717 (paridade exata) |
 | `hmo_mp.R` / `hdis_mp.R` | `HmoMp` / `HdisMp` | **Keogh++** Matrix Profile nativo em NumPy puro (STOMP/MASS + Annotation Vectors + discord adaptativo; zero dep externa) | ✅ ➕ (paridade exata com R nativo `mp_native.R`; HdisMp 5.09/4.93 vs legado `tsmp` 3.26) |
 
 ### Ensembles / visualização
@@ -299,6 +301,10 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 
 ## Documentation, Credit & Examples Audit
 
+- **3-layer audit (2026-12-17, `pyharbinger` `2.3.717` ↔ `harbinger` `2.3.707`):**
+  - **Layer 1:** `80` unique exports in `pyharbinger.__all__` (`0` missing) ↔ `79` exports in `harbinger/NAMESPACE` (`79/79` mapped, including new `HmoLemod` ↔ `hmo_lemod` and adaptive `HmoXsax` ↔ `hmo_xsax`).
+  - **Layer 2:** `pytest` **394/394 passed**, `ruff check src tests` clean, `harbinger` `testthat` **41/41 passed**; differential R↔Python parity exact for fixed/adaptive `HmoXsax` and `HmoLemod`. Fixed two real defects discovered during verification: (1) lazy import of `AutoencPcaE` in `lemod.py` eliminating a circular import with `pydaltoolboxdp`; (2) infinite loop in R `har_plot.R` (`motifs_seqs`) when `seqlen` is `NA`.
+  - **Layer 3:** `tests/test_quality_contract.py` **6/6 passed**; executable examples `07-symbolic-hmo_xsax` and `10-latent-hmo_lemod` converted cleanly in both Python (`notebooks/conversor.py`) and R (`2.45s` / `0.46s`, with pure `.R` scripts and updated `notebooks/motifs/README.Rmd`); `hmo_xsax` `@examples` verified at `0.05s` for CRAN.
 - **Docstrings & roxygen (2026-12-07):** Full 3-layer audit completed across all 79 `__all__` Python exports and all 78 R `NAMESPACE` exports (`harbinger` 2.2.777 ↔ `pyharbinger` 2.2.787). Class-level `Parameters`/`References`/`Porting` sections verified on every public detector, evaluator, and symbolic transformer (44/44 classes aligned 1:1 between Python `References` and R `@references`, matching papers, years, and DOIs across both repos; `roxygen2::roxygenise()` regenerated 21 `.Rd` files; zero forbidden phrases across Python `src/`/`README.md` and R `R/`/`man/`). All 50 exported R algorithm files include `@references` (8 remaining exported R files are pure online/plotting/data-loading utilities).
 - **Examples:** 97 rendered Python `examples/*.md` + 165 PNG figures (`notebooks/conversor.py`), 1:1 with R, 0 tracebacks, 0 missing references, 0 broken links/images.
 - **README & PyPI metadata:** logo + dynamic badges, zero hardcoded versions, zero forbidden phrases (`README.md` cleaned), institutional name `UFCIRJ`.

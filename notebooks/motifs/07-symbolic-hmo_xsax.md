@@ -14,7 +14,7 @@ jupyter:
 
 ## Objective
 
-Discover recurring motifs using the extended alphanumeric SAX alphabet (`HmoXsax`).
+Discover recurring motifs while XSAX adapts alphabet resolution and recurrence support from the observed symbolic vocabulary.
 
 ```python
 from pyharbinger import Harbinger, HmoXsax, datasets, har_plot
@@ -25,9 +25,10 @@ _ = har_plot(Harbinger(), serie, event=event)
 ```
 
 ```python
-model = HmoXsax(a=16, w=15, qtd=3).fit(serie)
+model = HmoXsax(w=15).fit(serie)
 detection = model.detect(serie)
 print(detection[detection["event"]])
+print(detection.attrs["xsax_diagnostics"])
 ```
 
 ```python
