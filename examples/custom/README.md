@@ -8,3 +8,4 @@ How to extend `pyharbinger` with custom transformations, anomaly detectors, sequ
 - [Custom change-point detector](04-change-point-custom_change_point.md)
 - [Custom motif detector](05-motif-custom_motif.md)
 - [Custom evaluator](06-evaluation-custom_evaluation.md)
+- [Custom SCAMP motif detector](07-motif-custom_scamp.md)
