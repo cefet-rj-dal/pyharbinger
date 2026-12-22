@@ -4,7 +4,7 @@
 > `historico.md`; a norma de paridade 3 camadas está em `parity.md`; e os resultados/mapeamento
 > R↔Python em `parity_result.md`.
 
-Última atualização: 2026-12-07
+Última atualização: 2026-12-22
 
 ---
 

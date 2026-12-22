@@ -269,7 +269,7 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 |---|---|---|---|
 | `trans_sax.R` / `trans_xsax.R` | `TransSax` / `TransXsax` | SAX/xSAX nativo | ✅ (paridade exata) |
 | `hmo_sax.R` / `hmo_xsax.R` / `hdis_sax.R` | `HmoSax` / `HmoXsax` / `HdisSax` | motif/discord via SAX/adaptive XSAX nativo | ✅ (paridade exata) |
-| `hmo_lemod.R` | `HmoLemod` | descoberta de motivos em espaço latente (default `AutoencPcaE`) | ✅ 2.3.717 (paridade exata) |
+| `hmo_lemod.R` | `HmoLemod` | descoberta de motivos em espaço latente (default `AutoencPcaE`) | ✅ 2.3.727 (paridade exata; backend simbólico otimizado sem mudança semântica) |
 | `hmo_mp.R` / `hdis_mp.R` | `HmoMp` / `HdisMp` | **Keogh++** Matrix Profile nativo em NumPy puro (STOMP/MASS + Annotation Vectors + discord adaptativo; zero dep externa) | ✅ ➕ (paridade exata com R nativo `mp_native.R`; HdisMp 5.09/4.93 vs legado `tsmp` 3.26) |
 
 ### Ensembles / visualização

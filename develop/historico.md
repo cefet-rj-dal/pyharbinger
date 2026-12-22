@@ -432,4 +432,17 @@ gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot
 - Verificação completa verde: **381 testes** (`pytest`) + `test_quality_contract.py` + `ruff check src tests`.
 - **Alinhamento bilateral 1:1 de referências R↔Python (44/44 classes):** removida frase proibida (`"native implementation"`) em `harbinger/R/hmo_mp.R`, pareadas todas as 28 divergências de citações/DOIs entre Python (`src/pyharbinger/*.py`) e R (`harbinger/R/*.R` — 21 arquivos atualizados), regenerados os 21 `.Rd` via `roxygen2::roxygenise()`, com **0** divergências de anos/DOIs e **0** frases proibidas em ambos os repositórios.
 
+## 2.3.727 — backend simbólico adaptativo otimizado (2026-12-22)
+
+- Mantida a sequência Boeing (`2.3.717 → 2.3.727`).
+- XSAX e LEMOD passaram a selecionar alfabetos com códigos inteiros compactos, contagem de
+  linhas numéricas e uma grade mestra compartilhada de cortes quantílicos; palavras textuais
+  são materializadas somente para o alfabeto escolhido. A paridade comportamental foi
+  preservada por testes diferenciais das primitivas e dos detectores.
+- O controle PCA-XSAX permanece deliberadamente fora da biblioteca: sua implementação Python
+  vive apenas no repositório experimental `2026-msc-luiz`, assim como a referência R.
+- Corrigido o contrato de integridade dos exemplos (`98 → 99`) após a inclusão do exemplo
+  customizado SCAMP. Essa era a única falha nos workflows `pytest` e `test-coverage` do commit
+  `28f9325`; o workflow de empacotamento já estava verde.
+
 

@@ -37,11 +37,15 @@ import pandas as pd
 from pydaltoolbox import DalTransform
 
 from .adaptive_symbolic import (
+    bins_from_mapper,
     calibrate_support,
     code_width,
-    discretize,
+    prepare_bin_mapper,
+    prepare_breaks,
     rank_motifs,
     sliding_windows,
+    symbols_from_bins,
+    unique_row_count,
     validate_alphabet,
 )
 from .adaptive_symbolic import (
@@ -445,28 +449,34 @@ class HmoXsax(_HmoSaxBase):
         self._store_refs(serie)
         normalized = ((self.serie - self.normalizer_mean_) / self.normalizer_scale_)[:, None]
         trials, selected = [], None
-        for alphabet_size in self.alphabet_candidates:
-            point_symbols = discretize(normalized, alphabet_size, self.symbol_reference_).ravel()
-            symbol_windows = sliding_windows(point_symbols, self.w)
-            encoded = adaptive_words(symbol_windows)
-            unique_words = len(set(encoded))
-            collision_rate = 1 - unique_words / len(encoded)
+        prepared_breaks = prepare_breaks(
+            self.symbol_reference_, self.alphabet_candidates
+        )
+        mapper = prepare_bin_mapper(normalized, prepared_breaks)
+        for index, alphabet_size in enumerate(self.alphabet_candidates):
+            point_bins = bins_from_mapper(mapper, index, alphabet_size).ravel()
+            bin_windows = sliding_windows(point_bins, self.w)
+            unique_words = unique_row_count(bin_windows)
+            collision_rate = 1 - unique_words / len(bin_windows)
             selected = {
                 "alphabet_size": alphabet_size,
-                "symbols": symbol_windows,
-                "words": encoded,
-                "n_windows": len(encoded),
+                "bins": bin_windows,
+                "n_windows": len(bin_windows),
                 "n_unique_words": unique_words,
                 "collision_rate": collision_rate,
             }
             trials.append({
                 "alphabet_size": alphabet_size,
-                "n_windows": len(encoded),
+                "n_windows": len(bin_windows),
                 "n_unique_words": unique_words,
                 "collision_rate": collision_rate,
             })
             if collision_rate >= self.collision_floor:
                 break
+        selected["symbols"] = symbols_from_bins(
+            selected.pop("bins"), selected["alphabet_size"]
+        )
+        selected["words"] = adaptive_words(selected["symbols"])
         occupancy = None
         support = self.qtd
         if support is None:
