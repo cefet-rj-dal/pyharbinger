@@ -7,6 +7,7 @@ reference on every ``examples_motifs`` series, plus the symbolic encoding itself
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from pyharbinger import (
@@ -17,7 +18,13 @@ from pyharbinger import (
     TransXsax,
     datasets,
 )
-from pyharbinger.symbolic import _word_entropy
+from pyharbinger.symbolic import (
+    _arrange,
+    _consecutive_firsts,
+    _grouped,
+    _word_entropy,
+    _words,
+)
 
 MOTIFS = datasets.examples_motifs()
 
@@ -82,6 +89,40 @@ def test_word_entropy():
 
 def test_hmo_sax_simple(simple):
     assert _events(HmoSax(26, 3, 3).fit(simple).detect(simple)) == R_SIMPLE["hmo_sax"]
+
+
+def test_optimized_hmo_sax_preserves_legacy_positions_and_words():
+    rng = np.random.default_rng(2027)
+    pattern = np.sin(np.linspace(0, 8 * np.pi, 400, endpoint=False))
+    serie = np.tile(pattern, 5) + rng.normal(0, 0.03, 2000)
+    alphabet, width, support = 10, 16, 2
+
+    symbols = TransSax(alphabet).transform(serie)
+    idx, seq, entropy = _words(symbols, width)
+    candidates = pd.DataFrame({"i": idx, "seq": seq, "entropy": entropy})
+    ranking = _grouped(candidates)
+    ranking = _arrange(ranking[ranking["total_count"] >= support])
+    candidates = candidates[candidates["seq"].isin(ranking["seq"])]
+    legacy = []
+    exclusion = int(np.round(width / 2))
+    for word in ranking["seq"].to_numpy():
+        motif = candidates[candidates["seq"] == word]
+        if motif.empty:
+            continue
+        refs = motif["i"].to_numpy()
+        representatives = _consecutive_firsts(refs)
+        motif = motif[motif["i"].isin(representatives)]
+        if len(representatives) >= support:
+            legacy.append(motif)
+            excluded = {r + offset for r in refs for offset in range(-exclusion, exclusion + 1)}
+            candidates = candidates[~candidates["i"].isin(excluded)]
+    legacy = pd.concat(legacy) if legacy else pd.DataFrame(columns=["i", "seq"])
+
+    detection = HmoSax(alphabet, width, support).detect(serie)
+    actual = detection.loc[detection["event"], ["idx", "seq"]]
+    expected = legacy[["i", "seq"]].sort_values("i")
+    assert actual["idx"].tolist() == expected["i"].tolist()
+    assert actual["seq"].tolist() == expected["seq"].tolist()
 
 
 def test_hmo_xsax_simple(simple):

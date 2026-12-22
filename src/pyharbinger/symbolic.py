@@ -32,6 +32,8 @@ Mirrors ``trans_sax.R`` / ``trans_xsax.R`` / ``hmo_sax.R`` / ``hmo_xsax.R`` /
 """
 from __future__ import annotations
 
+from collections import Counter, defaultdict
+
 import numpy as np
 import pandas as pd
 from pydaltoolbox import DalTransform
@@ -236,6 +238,59 @@ def _consecutive_firsts(refs: np.ndarray) -> np.ndarray:
     return np.array([run[0] for run in runs])
 
 
+def _rank_fixed_sax_motifs(encoded, support: int, exclusion_radius: int) -> pd.DataFrame:
+    """Rank fixed SAX words with historical entropy ties and vectorized exclusion.
+
+    The legacy detector evaluated entropy for every window and repeatedly
+    filtered pandas frames.  Entropy is constant within an exact word, so only
+    eligible unique words need that calculation.  Calling ``_word_entropy`` on
+    those words preserves the legacy floating-point tie order exactly.
+    """
+    encoded = list(encoded)
+    encoded_array = np.asarray(encoded, dtype=str)
+    counts = Counter(encoded)
+    eligible = sorted(word for word, count in counts.items() if count >= support)
+    if not eligible:
+        return pd.DataFrame(columns=["i", "seq", "entropy"])
+    entropy_by_word = {word: _word_entropy(word) for word in eligible}
+    ranking = pd.DataFrame({
+        "seq": eligible,
+        "total_count": [counts[word] for word in eligible],
+        "entropy": [entropy_by_word[word] for word in eligible],
+    }).sort_values(
+        ["total_count", "entropy", "seq"],
+        ascending=[False, False, True],
+        kind="mergesort",
+    )
+    positions = defaultdict(list)
+    eligible_set = set(eligible)
+    for index, word in enumerate(encoded):
+        if word in eligible_set:
+            positions[word].append(index)
+    active = np.isin(encoded_array, eligible)
+    motifs = []
+    for word in ranking["seq"].to_numpy():
+        refs = np.asarray(positions[word], dtype=int)
+        refs = refs[active[refs]]
+        if not len(refs):
+            continue
+        representatives = refs[np.r_[True, np.diff(refs) != 1]]
+        if len(representatives) >= support:
+            motifs.append(pd.DataFrame({
+                "i": representatives,
+                "seq": encoded_array[representatives],
+                "entropy": entropy_by_word[word],
+            }))
+            for offset in range(-exclusion_radius, exclusion_radius + 1):
+                excluded = refs + offset
+                excluded = excluded[(excluded >= 0) & (excluded < len(active))]
+                active[excluded] = False
+    return (
+        pd.concat(motifs, ignore_index=True)
+        if motifs else pd.DataFrame(columns=["i", "seq", "entropy"])
+    )
+
+
 # --- motif / discord detectors ----------------------------------------------
 
 class _HmoSaxBase(Harbinger):
@@ -263,27 +318,12 @@ class _HmoSaxBase(Harbinger):
         self._store_refs(serie)
 
         symbols = self._transform_cls(self.a).transform(self.serie)
-        idx, seq, entropy = _words(symbols, self.w)
-        data = pd.DataFrame({"i": idx, "seq": seq, "entropy": entropy})
-
-        result = _grouped(data)
-        result = result[result["total_count"] >= self.qtd]
-        result = _arrange(result)
-        data = data[data["seq"].isin(result["seq"])]
-
-        motifs = []
-        for word in result["seq"].to_numpy():
-            motif = data[data["seq"] == word]
-            if len(motif) == 0:
-                continue
-            refs = motif["i"].to_numpy()
-            vec = _consecutive_firsts(refs)
-            motif = motif[motif["i"].isin(vec)]
-            if len(vec) >= self.qtd:
-                motifs.append(motif)
-                pos = {r + k for r in refs for k in range(-falsemotifs, falsemotifs + 1)}
-                data = data[~data["i"].isin(pos)]
-
+        symbol_windows = sliding_windows(symbols, self.w)
+        encoded = adaptive_words(symbol_windows)
+        ranked = _rank_fixed_sax_motifs(
+            encoded, self.qtd, exclusion_radius=falsemotifs
+        )
+        motifs = [] if ranked.empty else [ranked]
         return self._build_detection(symbols, motifs, kind="motif")
 
     def _build_detection(self, symbols, parts, kind):

@@ -445,4 +445,16 @@ gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot
   customizado SCAMP. Essa era a única falha nos workflows `pytest` e `test-coverage` do commit
   `28f9325`; o workflow de empacotamento já estava verde.
 
+## 2.3.737 — SAX clássico vetorizado com paridade exata (2026-12-22)
+
+- Mantida a sequência Boeing (`2.3.727 → 2.3.737`).
+- `HmoSax` passou a construir janelas e palavras vetorialmente, calcular a entropia histórica
+  somente para palavras recorrentes elegíveis e aplicar exclusão temporal por máscaras, sem as
+  milhares de filtragens intermediárias em pandas.
+- A ordem histórica de desempate por entropia foi preservada bit a bit. Em uma série MIT-BIH de
+  50k, as 2.542 posições e palavras mantiveram hashes idênticos, enquanto o tempo local caiu de
+  2,26 s para 0,29 s (7,9 vezes).
+- Um teste diferencial reconstrói o algoritmo anterior e exige igualdade exata de posições e
+  palavras. A suíte completa, o lint e a construção dos artefatos permaneceram verdes.
+
 
