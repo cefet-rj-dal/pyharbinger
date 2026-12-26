@@ -158,14 +158,31 @@ def benchmark(name: str) -> dict[str, pd.DataFrame]:
     return _frame_list_from_csv(frame)
 
 
-def loadfulldata(name: str) -> dict[str, pd.DataFrame]:
+def loadfulldata(name: str, source: str | Path | None = None) -> dict[str, pd.DataFrame]:
     """Download and return the *full* benchmark dataset referenced by its miniature.
 
     The full artifact is a gzip-compressed, Python-native CSV published in the
     ``cefet-rj-dal/united`` repository; its URL is recorded as ``full_url`` in the
     manifest. Read with the standard library (``urllib`` + ``gzip``) plus pandas
     -- no extra dependency. The returned structure matches the miniature's.
+
+    Parameters
+    ----------
+    name:
+        Benchmark name listed by :func:`list_benchmarks`.
+    source:
+        Optional local path to a ``.csv.gz`` (or ``.csv``) artifact to read
+        instead of downloading from ``full_url``.
     """
+    if source is not None:
+        src_path = Path(source)
+        if src_path.suffix == ".gz":
+            raw_bytes = src_path.read_bytes()
+            frame = pd.read_csv(io.BytesIO(gzip.decompress(raw_bytes)))
+        else:
+            frame = pd.read_csv(src_path)
+        return _frame_list_from_csv(frame)
+
     entry = _united_manifest()[name]
     with urllib.request.urlopen(entry["full_url"]) as resp:
         data = resp.read()

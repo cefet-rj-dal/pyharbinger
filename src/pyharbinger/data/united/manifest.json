@@ -237,5 +237,21 @@
       "reference": "one-sample-corrected beat annotations",
       "scientific_role": "large-scale runtime and scalability benchmark"
     }
+  },
+  "tcpd": {
+    "kind": "frame_list",
+    "columns": ["idx", "value", "event", "type"],
+    "series_mini": "bank",
+    "n_series_full": 32,
+    "full_rows": 8445,
+    "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/tcpd.csv.gz"
+  },
+  "tssb": {
+    "kind": "frame_list",
+    "columns": ["idx", "value", "event", "type"],
+    "series_mini": "Adiac",
+    "n_series_full": 75,
+    "full_rows": 359497,
+    "full_url": "https://raw.githubusercontent.com/cefet-rj-dal/united/refs/heads/main/python/tssb.csv.gz"
   }
 }
