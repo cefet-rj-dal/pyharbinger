@@ -19,13 +19,20 @@ MANIFEST = datasets._united_manifest()
 
 def test_list_benchmarks_covers_all_families():
     names = datasets.list_benchmarks()
-    assert len(names) == 25
+    assert len(names) == 29
     assert "gecco" in names
+    assert "smd" in names
+    assert "psm" in names
+    assert "tcpd" in names
+    assert "tssb" in names
     assert any(n.startswith("A1") for n in names)
     assert any(n.startswith("mit_bih") for n in names)
     assert any(n.startswith("nab_") for n in names)
     assert any(n.startswith("oil_3w") for n in names)
     assert any(n.startswith("ucr_") for n in names)
+    mv = datasets.list_benchmarks(task="multivariate_anomaly")
+    assert {"gecco", "smd", "psm"}.issubset(set(mv))
+    assert "multivariate_anomaly" in datasets.benchmark_tasks("smd")
 
 
 def test_benchmark_miniature_is_first_series_30_rows():
@@ -104,13 +111,19 @@ def test_benchmark_url_and_unknown():
 
 def test_examples_harbinger_loads_with_per_series_columns():
     h = datasets.examples_harbinger()
+    assert next(iter(h)) == "multiregime"
     assert set(h) == {
+        "multiregime", "multiregime_trend_season",
+        "multiregime_drift_volatility", "multiregime_motif_discord",
+        "multiregime_multivariate",
         "nonstationarity", "global_temperature_yearly", "global_temperature_monthly",
         "multidimensional", "seattle_week", "seattle_daily",
     }
     assert h["nonstationarity"]["event"].dtype == bool
     # Extra columns are kept only where a series defines them.
     assert list(h["nonstationarity"].columns) == ["serie", "event"]
+    assert list(h["multiregime"].columns) == ["serie", "event"]
+    assert list(h["multiregime_multivariate"].columns) == ["serie", "event", "x", "z"]
     assert "min" in h["seattle_daily"].columns
     assert "x" in h["multidimensional"].columns
 

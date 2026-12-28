@@ -155,8 +155,8 @@ output definitions) · **++** (`adapted ++`: improves on purpose; gate = beats t
 | `hanr_arima` → `HanrArima` | SoftED-F1 vs truth | **adapted ++** | reuses `pytspredit.fit_arima` (DAL auto.arima) not `forecast`; 9.03 > R `hanr_arima` 8.58 (sum/10 on `examples_anomalies`, `auto="aicc"`, §5.x) |
 | `hanr_fft_sma` → `HanrFftSma` | detected set | **exact** | all 10 `examples_anomalies`; `spec.pgram` port picks the same MA window (27/64/171); R exposes no `res`, so the set of idx is the invariant |
 | `hanr_fft_amoc/binseg(+cusum)` → `HanrFft*` | detected set + res_sum | **exact** | amoc/binseg/amoc_cusum/binseg_cusum all idx 50; cutindex 5/5/4/39 match `cpt.mean` |
-| `hcp_amoc`/`hcp_binseg` → `HcpAmoc`/`HcpBinseg` | breakpoint positions | **approximate** | match 3/4, ~off-by-1 (ruptures ≠ MBIC) |
-| `hcp_pelt` → `HcpPelt` | breakpoint positions | **approximate** | penalty `3·log n` (MBIC not reproducible in ruptures) |
+| `hcp_amoc`/`hcp_binseg` → `HcpAmoc`/`HcpBinseg` | breakpoint positions | **exact** | native pure-NumPy (`_cpt_native.py` ↔ `cpt_native.R`, drops `ruptures`/`changepoint`); exact 7/7 |
+| `hcp_pelt` → `HcpPelt` | breakpoint positions | **exact ⧺** | native pure-NumPy PELT with LWZ penalty (`_cpt_native.py` ↔ `cpt_native.R`); exact 7/7, SoftED-F1 1.7545 > R `changepoint` 1.0878 |
 | `hcp_kswin` → `HcpKswin` | detected set | **stochastic** | KS subsample RNG (`random_state`) |
 | `hcp_page_hinkley` → `HcpPageHinkley` | detected set | **exact** | 29/36/110/∅ on the 4 series |
 | `hcp_cf_lr` → `HcpCfLr` | detected set | **exact** | all 7 `examples_changepoints` |
@@ -175,7 +175,7 @@ output definitions) · **++** (`adapted ++`: improves on purpose; gate = beats t
 | `har_online_*` → `HarOnlineSession` + sources/memory/executors | detection + trace (events, DP, DL, batch/detect frequency) | **exact** | 0.9.0; matches R across full/sliding/last-obs memory, refit/detect-only executors, pull + push; idx 0-based vs R 1-based |
 | `har_source_kafka` → `HarSourceKafka` + `HarStreamCollector`/`HarSimulatedCollector` | gradual consumption | **adapted** | refined into a dependency-free abstraction: delegates to a collector `get_next()` (R delegates to a reticulate `python_collector`); `HarSimulatedCollector` ⇒ identical session output to `HarSourceSimulated`; real Kafka is a user-provided collector subclass (no broker dep in the package). R backported (2.2.717) |
 | `har_stream_eval`/`har_stream_experiment` → `HarStreamEval`/`har_stream_experiment` | trace summary + hard metrics + grid | **exact** | 0.10.0; DP/DL summaries, threshold detection, HarEval hard metrics, and the experiment table all match R (the trace + HarEval already match) |
-| `united` datasets + `loadfulldata` → `datasets.benchmark`/`loadfulldata` | dataset values + schema | **exact** | 0.11.0; 26 benchmark datasets as Eidolon miniatures (CSV+manifest in pyharbinger) + full `.csv.gz` in the `united` repo; values written by R so identical (e.g. gecco full = 10 series × 279132 rows). Serialization Python-native by design (CSV/manifest vs `.RData`) |
+| `united` datasets + `loadfulldata` → `datasets.benchmark`/`loadfulldata` | dataset values + schema | **exact** | 27 UniTED benchmark datasets (incl. `tcpd`, `tssb` and standardized `mit_bih_{50k,350k,650k}`) as Eidolon miniatures (CSV+manifest in pyharbinger) + full `.csv.gz` in the `united` repo (local `source` supported); `tcpd`/`tssb` locked in `datasets.R` → `test_quality_datasets.py` |
 | `hanr_wavelet` → `HanrWavelet` | detected set | **exact** | 0.12.0 (Cycle 2); reuses `pytspredit.wavelet.modwt` (native MODWT) instead of R `wavelets` — matches R on all 10 `examples_anomalies` (n_levels = floor(log2(n))). No external wavelet dependency |
 | `hanr_emd`/`hanr_rtad` → `HanrEmd`/`HanrRtad` | detected set | **exact** | 0.13.0 (Cycle 2); reuse `pytspredit.emd.emd` (native deterministic EMD, mirrored in R `emd_native.R`) — identical detected index sets on all 10 `examples_anomalies` (RTAD SoftED-F1 sum = 7.7359 on both) |
 | `hanr_remd` → `HanrRemd` | SoftED-F1 vs truth | **adapted ++** | 0.13.0 (Cycle 2); native deterministic EMD (`pytspredit.emd.emd`) + `pytspredit.TsArima(auto="aicc")` with warm-up zeroing — SoftED-F1 sum/10 = **8.1327** > R `hanr_remd` (`hht::CEEMD`) **7.6020** |
@@ -185,7 +185,7 @@ output definitions) · **++** (`adapted ++`: improves on purpose; gate = beats t
 | `hmo_mp`/`hdis_mp` → `HmoMp`/`HdisMp` | SoftED-F1 vs truth + R native parity | **adapted ++** | 0.14.0 (Cycle 2); native pure-NumPy STOMP/MASS engine (zero external dep, mirrored in R `mp_native.R` 2.2.737 dropping `tsmp`) + Dau & Keogh (2017) Flatness/Complexity Annotation Vectors + adaptive discord selection. `HdisMp` SoftED-F1 sum/10 on `examples_anomalies` = **5.0905** (Top-1 AV) / **4.9302** (Adaptive AV) > legacy R `tsmp` **3.2610**, matching native R to 4 decimals |
 | `hanr_garch`/`hcp_garch` → `HanrGarch`/`HcpGarch` | SoftED-F1 vs truth | **adapted ++** | 0.15.0 (Cycle 2); native NumPy/SciPy ARMA(1,1)-GARCH(1,1) MLE (zero external `arch` dep). `HanrGarch` SoftED-F1 sum/10 on `examples_anomalies` = **8.6722** > R `rugarch` **8.0372**; `HcpGarch++` (log-variance BIC segmentation ∪ ChangeFinder on $z_t$) sum/7 on `examples_changepoints` = **2.6444** > R `rugarch` **2.3733** |
 | `hanct_dtw` → `HanctDtw` | detected set | **exact** | 0.16.0 (Cycle 2 closeout); native DTW + Sakoe-Chiba + DBA centroids in pure NumPy (zero external dep, mirrored in R `dtw_native.R` 2.2.757 dropping `dtwclust`). Exact 10/10 parity with native R in both `seq=1` (SoftED-F1 4.7341) and `seq=4` (2.4143); uses true DTW distance in `detect` |
-| `han_autoencoder`/`hcp_waypoint` → `pydaltoolboxdp.HanAutoencoder/HcpWaypoint` | residuals + events + tau | **exact (external Deep ++)** | pydaltoolboxdp 0.6.0 local; same PyTorch backends, max residual differences `2.7e-15`/`1.5e-14`, identical event set and Waypoint tau |
+| `han_autoencoder`/`hcp_waypoint` → `pydaltoolboxdp.HanAutoencoder/HcpWaypoint` | residuals + events + tau | **exact (external Deep ++)** | pydaltoolboxdp; same PyTorch backends, max residual differences `2.7e-15`/`1.5e-14`, identical event set, Waypoint tau, and aligned `retrain`/`isolate_buffer`/`cooldown`/telemetry contract (`harbinger` `ea942998`/`08b9975a`) |
 
 ---
 
@@ -294,8 +294,8 @@ detecção = DataFrame `[idx, event, type, (seq, seqlen)]`.
 | `data.R` — `examples_anomalies` (10 séries) | `datasets.examples_anomalies()` | ✅ (CSV, paridade exata) |
 | `data.R` — `examples_changepoints` (7 séries) | `datasets.examples_changepoints()` | ✅ (CSV, paridade exata) |
 | `data.R` — `examples_motifs` (3 séries: simple + mitdb100/102 c/ coluna `symbol`) | `datasets.examples_motifs()` | ✅ (CSV, paridade exata) |
-| miniaturas de benchmark (Yahoo A1–A4, gecco, MIT-BIH, NAB, oil_3w, UCR — 26 datasets) | `datasets.benchmark`/`list_benchmarks`/`benchmark_url`/`loadfulldata` | ✅ (0.11.0; Eidolon: mini CSV + manifest no pyharbinger, full `.csv.gz` no repo `united`) |
-| `examples_harbinger` (6 séries) | `datasets.examples_harbinger()` | ✅ (CSV embarcado, paridade exata) |
+| miniaturas de benchmark (Yahoo A1–A4, gecco, smd, psm, MIT-BIH, NAB, oil_3w, UCR, tcpd, tssb — 29 datasets) | `datasets.benchmark`/`list_benchmarks(task=...)`/`benchmark_tasks`/`benchmark_url`/`loadfulldata` | ✅ (2.3.747; Eidolon: mini CSV + manifest com taxonomia `tasks` no pyharbinger, full `.csv.gz` no repo `united`) |
+| `examples_harbinger` (11 séries: 5 `multiregime*` + 6 livro/referência) | `datasets.examples_harbinger()` | ✅ (2.3.747; CSV embarcado via ETL `united/etl/synthetic/`, paridade exata ≤1e-9) |
 
 ---
 

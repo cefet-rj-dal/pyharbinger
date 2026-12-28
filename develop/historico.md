@@ -458,3 +458,39 @@ gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot
   palavras. A suíte completa, o lint e a construção dos artefatos permaneceram verdes.
 
 
+
+## Paridade `tcpd`/`tssb` e auditoria `develop/` (2026-12-28)
+
+- Travada a paridade elemento-a-elemento (≤1e-9) das novas miniaturas UniTED `tcpd` e `tssb`
+  (commits `772872a` no Python e `27137f11` no R) em `develop/parity/datasets.R` →
+  `datasets_ref.json` → `tests/test_quality_datasets.py` (27 benchmarks no manifest).
+- Confirmada a paridade do contrato de `hcp_waypoint` (`retrain`, `isolate_buffer`, `cooldown`
+  e telemetria operacional dos commits R `ea942998`/`08b9975a`) com `pydaltoolboxdp.HcpWaypoint`.
+- Sincronizados `develop/planejamento.md` (`harbinger 2.3.737`) e `develop/parity_result.md`
+  (`HcpAmoc`/`HcpBinseg`/`HcpPelt` nativos exatos 7/7, 27 benchmarks UniTED).
+
+## 2.3.747 — Curadoria UniTED (29 datasets), `smd`/`psm` e suíte sintética `multiregime*` (2026-12-28)
+
+- Mantida a sequência Boeing (`2.3.737 → 2.3.747`) alinhada em `pyharbinger` (`pyproject.toml`,
+  `__init__.py`) e `harbinger` (`DESCRIPTION`).
+- **Taxonomia explícita por tarefa/sabor (29 datasets UniTED):** todos os 27 sabores originais
+  preservados como datasets distintos (`oil_3w_Type_*`, `nab_*`, `A1..A4Benchmark`, `ucr_*`,
+  `mit_bih_{50k,350k,650k}`, `gecco`, `tcpd`, `tssb`) + adição de `"tasks"` no `manifest.json`
+  e `datasets.list_benchmarks(task=...)` / `datasets.benchmark_tasks(name)` em Python.
+- **Benchmarks multivariados de anomalia (`smd` e `psm`):** ETL reproduzível em
+  `united/etl/{smd,psm}/` + `publish_mv_datasets.R` gerando artefatos completos (`smd`: 38×28.479
+  = 1.082.202 linhas; `psm`: 25×87.841 = 2.196.025 linhas) + miniaturas de 30 linhas no
+  `harbinger` e `pyharbinger`, documentados com `@references`/DOI (Su et al. KDD 2019; Abdulaal
+  et al. KDD 2021).
+- **Suíte sintética multirregime (`examples_harbinger`, 11 séries):** auditoria completa do
+  livro `TSED` preservando 100% das chaves usadas (`complex`, `nonstationarity`,
+  `global_temperature_*`, `seattle_*`, `mitdb102`, `tt_warped`, `simple`); ETL determinístico
+  em `united/etl/synthetic/01-build_examples_harbinger.R` adicionando 5 sabores multirregime
+  com `multiregime` em 1º lugar (`multiregime`, `multiregime_trend_season`,
+  `multiregime_drift_volatility`, `multiregime_motif_discord`, `multiregime_multivariate`),
+  sincronizados em R e Python com paridade exata ≤ 1e-9 (`datasets.R` → `datasets_ref.json` →
+  `test_quality_datasets.py`).
+- **Exemplos re-renderizados em R e Python:** `01-orientation-examples_harbinger` e
+  `06-domain-gecco` atualizados e re-renderizados nos dois repositórios (99/99 exemplos
+  intactos); `TSMD` (PVLDB 2025) registrado em `develop/planejamento.md` aguardando retorno do
+  servidor ENS-Cachan ou cópia local.

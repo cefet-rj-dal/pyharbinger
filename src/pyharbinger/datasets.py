@@ -29,6 +29,7 @@ import pandas as pd
 
 __all__ = [
     "benchmark",
+    "benchmark_tasks",
     "benchmark_url",
     "examples_anomalies",
     "examples_changepoints",
@@ -97,10 +98,13 @@ def examples_motifs() -> dict[str, pd.DataFrame]:
 def examples_harbinger() -> dict[str, pd.DataFrame]:
     """Return the general Harbinger example series.
 
-    Keys: ``nonstationarity``, ``global_temperature_yearly`` /
-    ``global_temperature_monthly``, ``multidimensional``, ``seattle_week`` /
-    ``seattle_daily``. Series carry ``serie``/``event`` plus any extra columns
-    they define (e.g. ``min``/``max``, an auxiliary dimension ``x``).
+    Keys: ``multiregime``, ``multiregime_trend_season``,
+    ``multiregime_drift_volatility``, ``multiregime_motif_discord``,
+    ``multiregime_multivariate``, ``nonstationarity``,
+    ``global_temperature_yearly`` / ``global_temperature_monthly``,
+    ``multidimensional``, ``seattle_week`` / ``seattle_daily``. Series carry
+    ``serie``/``event`` plus any extra columns they define (e.g. ``min``/``max``,
+    auxiliary dimensions ``x``/``z``).
     """
     return _load_collection("examples_harbinger.csv")
 
@@ -135,9 +139,25 @@ def _frame_list_from_csv(frame: pd.DataFrame) -> dict[str, pd.DataFrame]:
     return collection
 
 
-def list_benchmarks() -> list[str]:
-    """Return the names of the available benchmark datasets."""
-    return sorted(_united_manifest())
+def list_benchmarks(task: str | None = None) -> list[str]:
+    """Return the sorted names of available benchmark datasets.
+
+    Parameters
+    ----------
+    task:
+        Optional task filter: ``"anomaly"``, ``"multivariate_anomaly"``,
+        ``"changepoint"``, ``"discord"``, or ``"motif"``. When ``None``,
+        returns all benchmarks.
+    """
+    manifest = _united_manifest()
+    if task is None:
+        return sorted(manifest)
+    return sorted(k for k, entry in manifest.items() if task in entry.get("tasks", ()))
+
+
+def benchmark_tasks(name: str) -> list[str]:
+    """Return the event-detection tasks associated with benchmark ``name``."""
+    return list(_united_manifest()[name].get("tasks", ()))
 
 
 def benchmark_url(name: str) -> str:
