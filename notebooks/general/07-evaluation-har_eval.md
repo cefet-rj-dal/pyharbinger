@@ -19,7 +19,7 @@ Demonstrate exact (hard) event-detection evaluation with `HarEval`, computing th
 ```python
 from pyharbinger import HanrFft, HarEval, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie, event = dataset["serie"], dataset["event"]
 
 model = HanrFft().fit(serie)

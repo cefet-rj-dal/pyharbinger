@@ -27,7 +27,7 @@ from pyharbinger import (
     har_stream_experiment,
 )
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie, event = dataset["serie"], dataset["event"]
 
 res = har_stream_experiment(

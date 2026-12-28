@@ -19,7 +19,7 @@ Demonstrate SoftED (`HarEvalSoft`), which uses a tolerance window `sw` and the H
 ```python
 from pyharbinger import HanrFft, HarEvalSoft, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie, event = dataset["serie"], dataset["event"]
 
 model = HanrFft().fit(serie)

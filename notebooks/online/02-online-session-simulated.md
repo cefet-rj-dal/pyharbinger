@@ -14,7 +14,7 @@ jupyter:
 
 ## Objective
 
-Run a full online detection session over `examples_anomalies["simple"]` using `HarOnlineSession` and visualize the streaming detections with `har_plot()`.
+Run a full online detection session over `examples_anomalies["point_anomaly"]` using `HarOnlineSession` and visualize the streaming detections with `har_plot()`.
 
 ```python
 from pyharbinger import (
@@ -27,7 +27,7 @@ from pyharbinger import (
     har_plot,
 )
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie, event = dataset["serie"], dataset["event"]
 
 session = HarOnlineSession(

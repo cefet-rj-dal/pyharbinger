@@ -16,7 +16,7 @@ def _multivariate_fixture():
     an = datasets.examples_anomalies()
     return pd.DataFrame(
         {
-            "a": an["simple"]["serie"].to_numpy(dtype=float),
+            "a": an["point_anomaly"]["serie"].to_numpy(dtype=float),
             "b": an["contextual"]["serie"].to_numpy(dtype=float),
         }
     )

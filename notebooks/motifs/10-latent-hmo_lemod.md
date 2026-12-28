@@ -25,7 +25,7 @@ tied linear autoencoder whose frozen weights are executed by PyTorch (`epochs_do
 ```python
 from pyharbinger import Harbinger, HmoLemod, datasets, har_plot
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

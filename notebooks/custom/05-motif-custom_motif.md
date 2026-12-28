@@ -46,7 +46,7 @@ class ClosestPairMotif(Harbinger):
         det.loc[det["event"], "type"] = "motif"
         return det
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 model = ClosestPairMotif(w=15).fit(dataset["serie"])
 detection = model.detect(dataset["serie"])
 print(detection[detection["event"]])

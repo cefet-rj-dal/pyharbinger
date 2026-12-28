@@ -22,7 +22,7 @@ warnings.filterwarnings("ignore")
 
 from pyharbinger import HanrArima, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 model = HanrArima().fit(dataset["serie"])
 detection = model.detect(dataset["serie"])
 print(detection[detection["event"]])

@@ -14,12 +14,12 @@ jupyter:
 
 ## Objective
 
-Discover recurring motifs in `examples_motifs["simple"]` using `HmoMp` in `stomp` mode (native pure-NumPy STOMP/MASS engine with Dau & Keogh Annotation Vectors).
+Discover recurring motifs in `examples_motifs["synthetic_motif"]` using `HmoMp` in `stomp` mode (native pure-NumPy STOMP/MASS engine with Dau & Keogh Annotation Vectors).
 
 ```python
 from pyharbinger import Harbinger, HmoMp, datasets, har_plot
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

@@ -10,7 +10,7 @@ suppressWarnings(suppressMessages({
 data(examples_anomalies)
 
 # 1. Majority-vote HarEnsemble (fft + fbiad + histogram)
-ens_series <- c("simple", "contextual", "tt", "volatile")
+ens_series <- c("point_anomaly", "contextual", "train_test", "volatile")
 ens_idx <- list()
 for (sname in ens_series) {
   s <- examples_anomalies[[sname]]$serie

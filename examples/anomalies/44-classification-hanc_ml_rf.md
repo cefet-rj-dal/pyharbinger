@@ -13,7 +13,7 @@ import pandas as pd
 import pydaltoolbox as dal
 from pyharbinger import HancMl, Harbinger, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 frame = pd.DataFrame({
     "serie": dataset["serie"],
     "event": dataset["event"].map({False: "FALSE", True: "TRUE"}),

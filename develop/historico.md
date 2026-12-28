@@ -29,7 +29,7 @@ de pausar. **Escopo decidido (Eduardo): trilha enxuta, sem motif; pausar a cada 
   `evaluation.py` (`HarEval` + `HarEvalSoft`, Hungarian via scipy). **Paridade EXATA** (tudo
   ≤1e-5). Chaves de métrica unificadas em TP/FP/FN/TN (hard e soft). `idx` 0-based.
 - **M2 — Anomalias:** `HanrMl` (ponte pytspredit), `HanrFft`, `HanrHistogram` (`r_pretty` =
-  `pretty()`/`hist()` do R), `HanrFbiad`. **Paridade EXATA** em `examples_anomalies$simple`.
+  `pretty()`/`hist()` do R), `HanrFbiad`. **Paridade EXATA** em `examples_anomalies$point_anomaly`.
   Tolerância: `HanrMl` com ELM `nhid<input_size`+purelin depende do RNG (como no pytspredit).
 - **M3 — Change points + clustering + closeout:** `HcpAmoc/Binseg/Pelt` (ruptures), `HcpKswin`,
   `HcpPageHinkley`, `HanctKmeans`. **Paridade:** PageHinkley EXATO; HanctKmeans bate;
@@ -62,7 +62,7 @@ pytspredit (benchmark de detecção: Yahoo A1–A4, gecco, MIT-BIH, NAB, oil_3w,
   componentes líderes (default 90% da variância, teto `p-1`). Python alinhado → paridade exata.
 - **0.3.0 — Espectral (anomalia)** (2026-11-20): `mas` + 4 híbridos FFT-cut
   (`HanrFftAmoc/Binseg/AmocCusum/BinsegCusum`; cutoff = change-point no espectro via ruptures).
-  **Paridade EXATA** em `examples_anomalies$simple`. **`HanrFftSma` ADIADO** (bug de recycling
+  **Paridade EXATA** em `examples_anomalies$point_anomaly`. **`HanrFftSma` ADIADO** (bug de recycling
   no R: `serie - ts_sma` com lengths incompatíveis; corrigido depois no R master `cb8c89d9`).
 - **0.4.0 — Change point estendido (nativos exatos)** (2026-11-20): `HcpCfLr`, `HcpScp`,
   `HcpJoinpoint` (lm/DP/correlação puros). **Paridade:** CfLr e Scp EXATOS nas 7 séries;
@@ -494,3 +494,8 @@ gerando **165 figuras PNG** (`har_plot`, `har_ensemble_plot`, `har_ensemble_plot
   `06-domain-gecco` atualizados e re-renderizados nos dois repositórios (99/99 exemplos
   intactos); `TSMD` (PVLDB 2025) registrado em `develop/planejamento.md` aguardando retorno do
   servidor ENS-Cachan ou cópia local.
+- **Renomeação didática de chaves de séries sintéticas (alinhada ao livro `TSED`):**
+  `examples_anomalies` (`simple` → `point_anomaly`, `tt` → `train_test`, `tt_warped` →
+  `train_test_warped`), `examples_changepoints` (`simple` → `mean_shift`, `complex` →
+  `multiregime`) e `examples_motifs` (`simple` → `synthetic_motif`), propagada em `united`,
+  `harbinger`, `pyharbinger` e `C:\Git\eogasawara\TSED`.

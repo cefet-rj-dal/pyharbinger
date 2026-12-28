@@ -34,7 +34,7 @@ def _softed_f1(detection, event_bool):
 def test_hanr_arima_detects_the_simple_anomaly():
     # The single injected anomaly on ``simple`` is at index 49; HanrArima recovers
     # exactly it (the warm-up neutralisation removes statsmodels' init transient).
-    det = HanrArima(auto="aicc").detect(AN["simple"]["serie"].to_numpy(dtype=float))
+    det = HanrArima(auto="aicc").detect(AN["point_anomaly"]["serie"].to_numpy(dtype=float))
     assert _idx(det) == [49]
 
 
@@ -49,6 +49,6 @@ def test_hanr_arima_meets_action1_gate_on_sequence():
 
 def test_hanr_arima_order_and_warmup_are_set_after_fit():
     det = HanrArima(auto="aicc")
-    det.fit(AN["simple"]["serie"].to_numpy(dtype=float))
+    det.fit(AN["point_anomaly"]["serie"].to_numpy(dtype=float))
     assert det.p >= 0 and det.d >= 0 and det.q >= 0
     assert det.sw_size == max(det.p, det.d + 1, det.q)

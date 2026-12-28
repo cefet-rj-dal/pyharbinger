@@ -19,7 +19,7 @@ jupyter:
 ```python
 from pyharbinger import Harbinger, datasets, har_plot
 
-uni = datasets.examples_anomalies()["simple"]
+uni = datasets.examples_anomalies()["point_anomaly"]
 _ = har_plot(Harbinger(), uni["serie"], event=uni["event"])
 ```
 

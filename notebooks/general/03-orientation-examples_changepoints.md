@@ -25,7 +25,7 @@ print("Available series:", list(col.keys()))
 
 ```python
 model = Harbinger()
-for name in ("simple", "abrupt", "volatility", "complex"):
+for name in ("mean_shift", "abrupt", "volatility", "multiregime"):
     df = col[name]
     det = model.fit(df["serie"]).detect(df["serie"])
     _ = har_plot(model, df["serie"], det, df["event"])

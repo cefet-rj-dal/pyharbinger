@@ -14,7 +14,7 @@ from pyharbinger import (
     datasets,
 )
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie = dataset["serie"]
 
 src_sim = HarSourceSimulated(serie)

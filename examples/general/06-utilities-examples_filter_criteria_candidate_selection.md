@@ -17,7 +17,7 @@ from pyharbinger import (
     har_plot,
 )
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie, event = dataset["serie"], dataset["event"]
 
 for name, flt, sel in [

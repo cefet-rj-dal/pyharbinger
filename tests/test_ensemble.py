@@ -77,9 +77,9 @@ def _events(detection):
 # R har_ensemble(hanr_fft(), hanr_fbiad(), hanr_histogram()) on examples_anomalies
 # (0-based detected indices), verified via Rscript sourcing harbinger base + members.
 R_ENSEMBLE = {
-    "simple": [49],
+    "point_anomaly": [49],
     "contextual": [],
-    "tt": [11, 23, 37, 49, 89, 100],
+    "train_test": [11, 23, 37, 49, 89, 100],
     "volatile": [709, 749, 952],
 }
 

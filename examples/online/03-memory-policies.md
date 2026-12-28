@@ -17,7 +17,7 @@ from pyharbinger import (
     har_memory_label,
 )
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie = dataset["serie"]
 
 for mem in (HarMemoryFull(), HarMemorySliding(batches=2), HarMemoryLastObservations(n=40)):

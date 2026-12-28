@@ -11,8 +11,8 @@ data(examples_motifs)
 data(examples_anomalies)
 ev <- har_eval_soft()
 
-# 1. SAX / xSAX transforms on examples_motifs$simple
-s_simple <- examples_motifs$simple$serie
+# 1. SAX / xSAX transforms on examples_motifs$synthetic_motif
+s_simple <- examples_motifs$synthetic_motif$serie
 sax_codes  <- as.character(transform(fit(trans_sax(10), s_simple), s_simple))
 xsax_codes <- as.character(transform(fit(trans_xsax(10), s_simple), s_simple))
 

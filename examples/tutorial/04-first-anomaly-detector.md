@@ -8,7 +8,7 @@ This tutorial introduces anomaly detection with a simple, interpretable baseline
 ```python
 from pyharbinger import HanrHistogram, Harbinger, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 _ = har_plot(Harbinger(), dataset["serie"], event=dataset["event"])
 ```
 

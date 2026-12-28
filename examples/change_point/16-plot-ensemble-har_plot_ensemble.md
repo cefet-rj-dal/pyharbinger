@@ -16,7 +16,7 @@ from pyharbinger import (
     har_ensemble_plot_models,
 )
 
-dataset = datasets.examples_changepoints()["complex"]
+dataset = datasets.examples_changepoints()["multiregime"]
 serie, event = dataset["serie"], dataset["event"]
 
 model = HarEnsembleFuzzy(HcpAmoc(), HcpBinseg(Q=4), HcpPelt()).fit(serie)

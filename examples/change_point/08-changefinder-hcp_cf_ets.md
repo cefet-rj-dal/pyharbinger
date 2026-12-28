@@ -8,7 +8,7 @@
 ```python
 from pyharbinger import HcpCfEts, Harbinger, datasets, har_plot
 
-dataset = datasets.examples_changepoints()["complex"]
+dataset = datasets.examples_changepoints()["multiregime"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

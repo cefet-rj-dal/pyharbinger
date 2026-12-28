@@ -33,7 +33,7 @@ pip install pyharbinger
 from pyharbinger import HanrFft, HarEval, datasets
 
 # a labeled example series (one injected anomaly)
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie, event = dataset["serie"], dataset["event"]
 
 # fit -> detect -> evaluate

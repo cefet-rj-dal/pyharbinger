@@ -2,7 +2,7 @@
 
 Verifies:
 - Canonical Keogh motif discovery (``HmoMp``) with Flatness Annotation Vector
-  (Dau & Keogh 2017): recovers periodic motifs on ``examples_motifs$simple``,
+  (Dau & Keogh 2017): recovers periodic motifs on ``examples_motifs$synthetic_motif``,
   suppresses flat/near-constant regions, and exposes ``mp_``/``mpi_``/``av_``.
 - Canonical Keogh++ discord discovery (``HdisMp``) with Complexity Annotation
   Vector and adaptive Gaussian thresholding: beats R legacy ``tsmp`` on the
@@ -27,7 +27,7 @@ def _events(det):
 
 
 def test_hmo_mp_keogh_simple_recovers_periodic_motif():
-    df = MOTIFS["simple"]
+    df = MOTIFS["synthetic_motif"]
     serie = df["serie"].to_numpy()
     model = HmoMp(w=4, qtd=3, n_motifs=1, annotation=True).fit(serie)
     det = model.detect(serie)
@@ -76,7 +76,7 @@ def test_hdis_mp_beats_legacy_r_gate_and_matches_native_r():
 
 
 def test_hdis_mp_exposes_mp_and_respects_qtd():
-    serie = ANOMALIES["simple"]["serie"].to_numpy()
+    serie = ANOMALIES["point_anomaly"]["serie"].to_numpy()
     model = HdisMp(w=10, qtd=2, annotation=True).fit(serie)
     det = model.detect(serie)
     assert int(det["event"].sum()) == 2
@@ -84,7 +84,7 @@ def test_hdis_mp_exposes_mp_and_respects_qtd():
 
 
 def test_mp_preserves_length_with_na():
-    serie = MOTIFS["simple"]["serie"].to_numpy().copy()
+    serie = MOTIFS["synthetic_motif"]["serie"].to_numpy().copy()
     serie[2] = np.nan
     det = HmoMp(w=4, qtd=2, n_motifs=1).detect(serie)
     assert len(det) == len(serie)

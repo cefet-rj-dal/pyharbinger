@@ -8,7 +8,7 @@
 ```python
 from pyharbinger import Harbinger, datasets, har_plot, mas
 
-dataset = datasets.examples_changepoints()["simple"]
+dataset = datasets.examples_changepoints()["mean_shift"]
 _ = har_plot(Harbinger(), dataset["serie"], event=dataset["event"])
 ```
 

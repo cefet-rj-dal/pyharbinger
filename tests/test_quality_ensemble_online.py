@@ -39,7 +39,7 @@ def _events(det):
 
 
 @pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/ensemble_online.R")
-@pytest.mark.parametrize("sname", ["simple", "contextual", "tt", "volatile"])
+@pytest.mark.parametrize("sname", ["point_anomaly", "contextual", "train_test", "volatile"])
 def test_har_ensemble_matches_r(sname):
     ref = _load()
     s = ANOMALIES[sname]["serie"].to_numpy()

@@ -44,7 +44,7 @@ from .harbinger import Harbinger
 
 __all__ = ["HdisMp", "HmoMp"]
 
-_VALID_MODES = ("stomp", "stamp", "scrimp", "simple", "mstomp", "valmod", "pmp")
+_VALID_MODES = ("stomp", "stamp", "scrimp", "point_anomaly", "mstomp", "valmod", "pmp")
 
 
 def _sliding_dot(x: np.ndarray, q: np.ndarray) -> np.ndarray:

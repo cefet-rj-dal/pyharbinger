@@ -42,7 +42,7 @@ def test_hmu_pca_matches_r():
     ref = _load()
     mv_df = pd.DataFrame(
         {
-            "x1": ANOMALIES["simple"]["serie"].to_numpy(),
+            "x1": ANOMALIES["point_anomaly"]["serie"].to_numpy(),
             "x2": ANOMALIES["contextual"]["serie"].to_numpy(),
         }
     )

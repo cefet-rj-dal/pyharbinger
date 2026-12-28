@@ -28,7 +28,7 @@ def _events(detection):
 
 def test_page_hinkley_matches_r_exactly():
     # Deterministic: verified against R hcp_page_hinkley.
-    assert _events(HcpPageHinkley().detect(CP["simple"]["serie"].to_numpy())) == [29]
+    assert _events(HcpPageHinkley().detect(CP["mean_shift"]["serie"].to_numpy())) == [29]
     assert _events(HcpPageHinkley().detect(CP["sinusoidal"]["serie"].to_numpy())) == [36]
     assert _events(HcpPageHinkley().detect(CP["abrupt"]["serie"].to_numpy())) == [110]
     assert _events(HcpPageHinkley().detect(CP["volatility"]["serie"].to_numpy())) == []
@@ -51,14 +51,14 @@ def test_binseg_returns_Q_changepoints():
 
 
 def test_pelt_segments_series():
-    det = HcpPelt().detect(CP["simple"]["serie"].to_numpy())
+    det = HcpPelt().detect(CP["mean_shift"]["serie"].to_numpy())
     ev = _events(det)
     # Default 3*log(n) penalty -> a sensible number of changepoints (not over-split).
     assert 1 <= len(ev) <= 20
 
 
 def test_pelt_penalty_controls_granularity():
-    serie = CP["simple"]["serie"].to_numpy()
+    serie = CP["mean_shift"]["serie"].to_numpy()
     few = len(_events(HcpPelt(penalty=50).detect(serie)))
     many = len(_events(HcpPelt(penalty=2).detect(serie)))
     assert many > few
@@ -80,7 +80,7 @@ def test_kswin_validates_params():
 
 
 def test_changepoint_table_shape():
-    serie = CP["simple"]["serie"].to_numpy()
+    serie = CP["mean_shift"]["serie"].to_numpy()
     det = HcpPelt().detect(serie)
     assert list(det.columns) == ["idx", "event", "type"]
     assert len(det) == len(serie)

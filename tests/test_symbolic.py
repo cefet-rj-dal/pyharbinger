@@ -42,7 +42,7 @@ R_SIMPLE = {
     "hdis_sax": [16, 20, 38, 42, 63, 67, 85, 89, 93],
 }
 # Full-series discord references (motif sets are large; checked in a sweep test).
-R_DISCORD = {"simple": [16, 20, 38, 42, 63, 67, 85, 89, 93], "mitdb100": [], "mitdb102": [3337]}
+R_DISCORD = {"synthetic_motif": [16, 20, 38, 42, 63, 67, 85, 89, 93], "mitdb100": [], "mitdb102": [3337]}
 
 # First SAX/XSAX symbols of the z-normalized `simple` series (R transform output).
 R_SAX_SIMPLE_HEAD = ["K", "K", "J", "I", "H", "F", "E", "D", "C", "B", "B", "A", "A", "A", "A"]
@@ -53,7 +53,7 @@ R_XSAX_SIMPLE_HEAD = [
 
 @pytest.fixture
 def simple():
-    return MOTIFS["simple"]["serie"].to_numpy()
+    return MOTIFS["synthetic_motif"]["serie"].to_numpy()
 
 
 # --- transforms --------------------------------------------------------------
@@ -135,7 +135,7 @@ def test_hdis_sax_simple(simple):
 
 # --- discord parity across all series (incl. the large ECG series) -----------
 
-@pytest.mark.parametrize("name", ["simple", "mitdb100", "mitdb102"])
+@pytest.mark.parametrize("name", ["synthetic_motif", "mitdb100", "mitdb102"])
 def test_hdis_sax_all_series(name):
     serie = MOTIFS[name]["serie"].to_numpy()
     assert _events(HdisSax(26, 3, 3).fit(serie).detect(serie)) == R_DISCORD[name]
@@ -168,7 +168,7 @@ def test_detect_none_raises():
 
 def test_restore_over_nas():
     # A leading NA shifts the original indexing; detections must map back correctly.
-    base = MOTIFS["simple"]["serie"].to_numpy()
+    base = MOTIFS["synthetic_motif"]["serie"].to_numpy()
     serie = np.concatenate([[np.nan], base])
     det = HmoSax(26, 3, 3).fit(serie).detect(serie)
     # Same motif positions, shifted by one (the NA row is never flagged).

@@ -21,13 +21,13 @@ def _events(detection):
 # R harbinger hanr_fft_sma on examples_anomalies (0-based detected indices),
 # verified via Rscript sourcing harbinger base + hanr_fft_sma.R.
 R_EVENTS = {
-    "simple": [49],
+    "point_anomaly": [49],
     "contextual": [],
     "trend": [],
     "multiple": [49],
     "sequence": [49],
-    "tt": [37, 49, 89, 100],
-    "tt_warped": [37, 49],
+    "train_test": [37, 49, 89, 100],
+    "train_test_warped": [37, 49],
     "increasing_amplitude": [910, 940, 970],
     "decreasing_amplitude": [205, 209, 233, 268, 291, 294, 300, 329, 391, 422, 428, 488, 492],
     "volatile": [708, 714, 850, 945, 957, 960],
@@ -35,8 +35,8 @@ R_EVENTS = {
 
 # R find_best_moving_average (spec.pgram dominant period) per series.
 R_WINDOW = {
-    "simple": 27, "contextual": 27, "trend": 27, "multiple": 27, "sequence": 27,
-    "tt": 27, "tt_warped": 27, "increasing_amplitude": 64,
+    "point_anomaly": 27, "contextual": 27, "trend": 27, "multiple": 27, "sequence": 27,
+    "train_test": 27, "train_test_warped": 27, "increasing_amplitude": 64,
     "decreasing_amplitude": 64, "volatile": 171,
 }
 
@@ -55,7 +55,7 @@ def test_fft_sma_window_matches_r(name):
 
 
 def test_fft_sma_detection_table_shape():
-    serie = ANOMALIES["simple"]["serie"]
+    serie = ANOMALIES["point_anomaly"]["serie"]
     det = HanrFftSma().detect(serie)
     assert set(det.columns) == {"idx", "event", "type"}
     assert len(det) == len(serie)

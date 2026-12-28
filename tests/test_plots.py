@@ -37,7 +37,7 @@ def _close_figures():
 
 
 def test_har_plot_returns_axes_with_series():
-    serie = ANOM["simple"]["serie"].to_numpy()
+    serie = ANOM["point_anomaly"]["serie"].to_numpy()
     det = HanrFft().fit(serie).detect(serie)
     ax = har_plot(HanrFft(), serie, det)
     assert isinstance(ax, plt.Axes)
@@ -47,8 +47,8 @@ def test_har_plot_returns_axes_with_series():
 
 
 def test_har_plot_colors_tp_fp_fn():
-    serie = ANOM["simple"]["serie"].to_numpy()
-    event = ANOM["simple"]["event"].to_numpy()
+    serie = ANOM["point_anomaly"]["serie"].to_numpy()
+    event = ANOM["point_anomaly"]["event"].to_numpy()
     det = HanrFft().fit(serie).detect(serie)
     ax = har_plot(HanrFft(), serie, det, event)
     colors = {tuple(c) for c in ax.collections[0].get_facecolors()}
@@ -57,7 +57,7 @@ def test_har_plot_colors_tp_fp_fn():
 
 
 def test_har_plot_marks_change_points():
-    serie = ANOM["simple"]["serie"].to_numpy()
+    serie = ANOM["point_anomaly"]["serie"].to_numpy()
     det = HcpBinseg().fit(serie).detect(serie)
     n_cp = int((det["type"] == "changepoint").sum())
     ax = har_plot(HcpBinseg(), serie, det, mark_cp=True)
@@ -67,21 +67,21 @@ def test_har_plot_marks_change_points():
 
 
 def test_har_plot_motif_segments():
-    serie = MOTIF["simple"]["serie"].to_numpy()
+    serie = MOTIF["synthetic_motif"]["serie"].to_numpy()
     det = HmoSax(26, 3, 3).fit(serie).detect(serie)
     ax = har_plot(HmoSax(26, 3, 3), serie, det)
     assert isinstance(ax, plt.Axes)
 
 
 def test_har_plot_yline():
-    serie = ANOM["simple"]["serie"].to_numpy()
+    serie = ANOM["point_anomaly"]["serie"].to_numpy()
     ax = har_plot(HanrFft(), serie, yline=[0.0, 0.5])
     dotted = [ln for ln in ax.lines if ln.get_linestyle() in (":", "dotted")]
     assert len(dotted) == 2
 
 
 def test_har_ensemble_plot_two_panels():
-    serie = ANOM["simple"]["serie"].to_numpy()
+    serie = ANOM["point_anomaly"]["serie"].to_numpy()
     det = HarEnsembleFuzzy(HanrFft(), HanrFbiad(), HanrHistogram()).fit(serie).detect(serie)
     fig = har_ensemble_plot(det, serie)
     assert isinstance(fig, plt.Figure)
@@ -89,7 +89,7 @@ def test_har_ensemble_plot_two_panels():
 
 
 def test_har_ensemble_plot_models_one_row_per_member():
-    serie = ANOM["simple"]["serie"].to_numpy()
+    serie = ANOM["point_anomaly"]["serie"].to_numpy()
     det = HarEnsembleFuzzy(HanrFft(), HanrFbiad(), HanrHistogram()).fit(serie).detect(serie)
     fig = har_ensemble_plot_models(det, serie)
     # original series + one row per member detector.

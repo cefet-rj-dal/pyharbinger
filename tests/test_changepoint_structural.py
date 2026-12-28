@@ -53,13 +53,13 @@ def test_gft_beats_r_reference():
 # --- Regression anchors (current ++ detections, 0-based) ---------------------
 
 CHOW_EXPECTED = {
-    "simple": [48], "sinusoidal": [49], "incremental": [85], "abrupt": [99],
-    "volatility": [122], "increasing_amplitude": [504], "complex": [199],
+    "mean_shift": [48], "sinusoidal": [49], "incremental": [85], "abrupt": [99],
+    "volatility": [122], "increasing_amplitude": [504], "multiregime": [199],
 }
 GFT_EXPECTED = {
-    "simple": [48], "sinusoidal": [25, 41, 57, 73], "incremental": [85],
+    "mean_shift": [48], "sinusoidal": [25, 41, 57, 73], "incremental": [85],
     "abrupt": [99], "volatility": [122], "increasing_amplitude": [504],
-    "complex": [199, 297, 390],
+    "multiregime": [199, 297, 390],
 }
 
 

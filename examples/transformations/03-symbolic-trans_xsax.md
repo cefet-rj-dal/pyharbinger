@@ -9,7 +9,7 @@ Increase symbolic resolution over standard SAX by using `TransXsax` with a large
 import pandas as pd
 from pyharbinger import Harbinger, TransXsax, datasets, har_plot
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 _ = har_plot(Harbinger(), dataset["serie"], event=dataset["event"])
 ```
 

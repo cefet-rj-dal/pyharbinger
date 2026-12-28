@@ -11,7 +11,7 @@ warnings.filterwarnings("ignore")
 
 from pyharbinger import HanrArima, HarEval, HarEvalSoft, datasets
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 model = HanrArima().fit(dataset["serie"])
 detection = model.detect(dataset["serie"])
 

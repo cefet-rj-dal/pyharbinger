@@ -39,7 +39,7 @@ def _events(det):
 @pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/symbolic_mp.R")
 def test_sax_and_xsax_transforms_match_r():
     ref = _load()
-    s = MOTIFS["simple"]["serie"].to_numpy()
+    s = MOTIFS["synthetic_motif"]["serie"].to_numpy()
     assert TransSax(10).fit(s).transform(s).tolist() == ref["sax_codes"]
     assert TransXsax(10).fit(s).transform(s).tolist() == ref["xsax_codes"]
 

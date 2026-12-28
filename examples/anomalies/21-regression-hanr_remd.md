@@ -11,7 +11,7 @@ warnings.filterwarnings('ignore')
 
 from pyharbinger import HanrRemd, Harbinger, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

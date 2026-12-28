@@ -19,7 +19,7 @@ Change-point detection targets a transition in the regime of the series rather t
 ```python
 from pyharbinger import Harbinger, HcpAmoc, datasets, har_plot
 
-dataset = datasets.examples_changepoints()["simple"]
+dataset = datasets.examples_changepoints()["mean_shift"]
 _ = har_plot(Harbinger(), dataset["serie"], event=dataset["event"])
 ```
 

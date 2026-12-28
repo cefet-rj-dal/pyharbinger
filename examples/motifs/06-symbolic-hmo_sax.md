@@ -2,13 +2,13 @@
 
 ## Objective
 
-Discover recurring symbolic subsequences in `examples_motifs["simple"]` using `HmoSax`.
+Discover recurring symbolic subsequences in `examples_motifs["synthetic_motif"]` using `HmoSax`.
 
 
 ```python
 from pyharbinger import Harbinger, HmoSax, datasets, har_plot
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

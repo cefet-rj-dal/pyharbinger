@@ -1,7 +1,7 @@
 """Tests for the anomaly detectors, verified against the R harbinger package.
 
 Reference values were produced by running the equivalent R detectors on
-``examples_anomalies$simple`` (the series carries one ground-truth anomaly at
+``examples_anomalies$point_anomaly`` (the series carries one ground-truth anomaly at
 position 50, 1-based / 49, 0-based).
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ import numpy as np
 from pyharbinger import HanrFbiad, HanrFft, HanrHistogram, HanrMl, datasets
 from pyharbinger.anomaly import _nclass_sturges, r_pretty
 
-SIMPLE = datasets.examples_anomalies()["simple"]["serie"].to_numpy()
+SIMPLE = datasets.examples_anomalies()["point_anomaly"]["serie"].to_numpy()
 GT_ANOMALY = 49  # 0-based position of the ground-truth anomaly
 
 
@@ -37,7 +37,7 @@ def test_hanr_histogram_right_closed_bins_matches_r():
     # Regression: R graphics::hist uses right-closed bins (right=TRUE); values on
     # a break (e.g. 1.0 in `tt`) must be counted in the lower bin, else the density
     # crosses the 0.05 threshold and 0/23/49 are missed.
-    tt = datasets.examples_anomalies()["tt"]["serie"].to_numpy()
+    tt = datasets.examples_anomalies()["train_test"]["serie"].to_numpy()
     assert _events(HanrHistogram().detect(tt)) == [0, 11, 23, 37, 49, 89, 100]
 
 

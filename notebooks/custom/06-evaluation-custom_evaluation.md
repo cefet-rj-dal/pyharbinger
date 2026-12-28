@@ -32,7 +32,7 @@ class FBetaEval(HarEval):
         base["F_beta"] = (1 + b2) * p * r / (b2 * p + r) if (p + r) > 0 else 0.0
         return base
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 det = HanrFft().fit(dataset["serie"]).detect(dataset["serie"])
 res = FBetaEval(beta=2.0).evaluate(det["event"], dataset["event"])
 print(f"F1={res['F1']:.3f}, F2={res['F_beta']:.3f}")

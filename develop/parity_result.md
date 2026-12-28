@@ -150,7 +150,7 @@ output definitions) · **++** (`adapted ++`: improves on purpose; gate = beats t
 |---|---|---|---|
 | `harbinger`/utils/deviations/filters/selection | structure + values | **exact** | ≤1e-5 on all primitives |
 | `har_eval`/`har_eval_soft` → `HarEval`/`HarEvalSoft` | confusion + metrics | **exact** | hard + soft (Hungarian) ≤1e-5; keys unified to TP/FP/FN/TN |
-| `hanr_fft`/`hanr_hist`/`hanr_fbiad` → `HanrFft`/`HanrHistogram`/`HanrFbiad` | detected set + residuals | **exact** | match on `examples_anomalies$simple` (anomaly idx 50) ≤1e-4 |
+| `hanr_fft`/`hanr_hist`/`hanr_fbiad` → `HanrFft`/`HanrHistogram`/`HanrFbiad` | detected set + residuals | **exact** | match on `examples_anomalies$point_anomaly` (anomaly idx 50) ≤1e-4 |
 | `hanr_ml` → `HanrMl` | detected set + residuals | **exact / stochastic** | kNN exact; ELM `nhid<input_size`+purelin → RNG (use `nhid≥input_size`) |
 | `hanr_arima` → `HanrArima` | SoftED-F1 vs truth | **adapted ++** | reuses `pytspredit.fit_arima` (DAL auto.arima) not `forecast`; 9.03 > R `hanr_arima` 8.58 (sum/10 on `examples_anomalies`, `auto="aicc"`, §5.x) |
 | `hanr_fft_sma` → `HanrFftSma` | detected set | **exact** | all 10 `examples_anomalies`; `spec.pgram` port picks the same MA window (27/64/171); R exposes no `res`, so the set of idx is the invariant |

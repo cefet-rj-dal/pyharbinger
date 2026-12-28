@@ -11,7 +11,7 @@ Every series is a :class:`~pandas.DataFrame` with two columns:
 * ``event`` -- the boolean ground-truth events (anomaly / change point).
 
 A collection loader returns a ``dict`` mapping each series name to its
-DataFrame, mirroring the R list access ``examples_anomalies$simple``::
+DataFrame, mirroring the R list access ``examples_anomalies$point_anomaly``::
 
     from pyharbinger import datasets
     data = datasets.examples_anomalies()
@@ -70,9 +70,9 @@ def _load_collection(fname: str) -> dict[str, pd.DataFrame]:
 def examples_anomalies() -> dict[str, pd.DataFrame]:
     """Return the anomaly-detection example series.
 
-    Keys: ``simple``, ``contextual``, ``trend``, ``multiple``, ``sequence``,
-    ``tt``, ``tt_warped``, ``increasing_amplitude``, ``decreasing_amplitude``,
-    ``volatile``.
+    Keys: ``point_anomaly``, ``contextual``, ``trend``, ``multiple``,
+    ``sequence``, ``train_test``, ``train_test_warped``,
+    ``increasing_amplitude``, ``decreasing_amplitude``, ``volatile``.
     """
     return _load_collection("examples_anomalies.csv")
 
@@ -80,8 +80,8 @@ def examples_anomalies() -> dict[str, pd.DataFrame]:
 def examples_changepoints() -> dict[str, pd.DataFrame]:
     """Return the change-point example series.
 
-    Keys: ``simple``, ``sinusoidal``, ``incremental``, ``abrupt``,
-    ``volatility``, ``increasing_amplitude``, ``complex``.
+    Keys: ``mean_shift``, ``sinusoidal``, ``incremental``, ``abrupt``,
+    ``volatility``, ``increasing_amplitude``, ``multiregime``.
     """
     return _load_collection("examples_changepoints.csv")
 
@@ -89,8 +89,8 @@ def examples_changepoints() -> dict[str, pd.DataFrame]:
 def examples_motifs() -> dict[str, pd.DataFrame]:
     """Return the motif/discord example series.
 
-    Keys: ``simple`` and the ECG series ``mitdb100`` / ``mitdb102`` (which carry
-    an extra ``symbol`` column of beat-type ground-truth labels).
+    Keys: ``synthetic_motif`` and the ECG series ``mitdb100`` / ``mitdb102``
+    (which carry an extra ``symbol`` column of beat-type ground-truth labels).
     """
     return _load_collection("examples_motifs.csv")
 

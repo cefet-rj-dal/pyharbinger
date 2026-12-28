@@ -60,13 +60,13 @@ def test_bocpd_beats_r_reference_by_margin():
 # --- Regression anchors (current ++ detections, 0-based) ---------------------
 
 BOCPD_EXPECTED = {
-    "simple": [50],
+    "mean_shift": [50],
     "sinusoidal": [58],
     "incremental": [50, 103, 150, 195],
     "abrupt": [50, 100, 130, 194],
     "volatility": [50, 102, 123],
     "increasing_amplitude": [199, 501, 699, 744],
-    "complex": [200],
+    "multiregime": [200],
 }
 
 
@@ -190,4 +190,4 @@ def test_bocpd_none_input_raises():
 
 def test_bocpd_fit_is_chainable():
     model = HcpBocpd()
-    assert model.fit(CP["simple"]["serie"].to_numpy(dtype=float)) is model
+    assert model.fit(CP["mean_shift"]["serie"].to_numpy(dtype=float)) is model

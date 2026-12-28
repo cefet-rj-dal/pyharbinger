@@ -46,7 +46,7 @@ for (dname in names(detectors)) {
 }
 
 # ARIMA and REMD on the 7 short series (fast, deterministic)
-short_names <- c("simple", "contextual", "trend", "multiple", "sequence", "tt", "tt_warped")
+short_names <- c("point_anomaly", "contextual", "trend", "multiple", "sequence", "train_test", "train_test_warped")
 for (dname in c("arima", "remd")) {
   per_series <- list()
   f1_sum <- 0

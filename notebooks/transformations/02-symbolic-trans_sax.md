@@ -20,7 +20,7 @@ Discretize a numeric time series into a finite symbolic alphabet using Symbolic 
 import pandas as pd
 from pyharbinger import Harbinger, TransSax, datasets, har_plot
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 _ = har_plot(Harbinger(), dataset["serie"], event=dataset["event"])
 ```
 

@@ -8,7 +8,7 @@
 ```python
 from pyharbinger import HanrWavelet, Harbinger, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["tt"]
+dataset = datasets.examples_anomalies()["train_test"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

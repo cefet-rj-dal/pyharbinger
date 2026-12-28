@@ -12,7 +12,7 @@ warnings.filterwarnings("ignore")
 import pytspredit as ts
 from pyharbinger import HanrMl, Harbinger, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

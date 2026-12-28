@@ -8,7 +8,7 @@ Motif discovery asks which subsequences recur with similar shape. `HmoSax` conve
 ```python
 from pyharbinger import Harbinger, HmoSax, datasets, har_plot
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 _ = har_plot(Harbinger(), dataset["serie"], event=dataset["event"])
 ```
 

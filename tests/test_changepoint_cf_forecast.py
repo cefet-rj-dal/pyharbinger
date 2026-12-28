@@ -54,22 +54,22 @@ def test_cf_ets_beats_r_reference():
 # --- Regression anchors (current ++ detections, 0-based) ---------------------
 
 ARIMA_EXPECTED = {
-    "simple": [48],
+    "mean_shift": [48],
     "sinusoidal": [49],
     "incremental": [85, 145],
     "abrupt": [99, 100, 102, 195],
     "volatility": [103, 122, 126, 195],
     "increasing_amplitude": [199, 204, 501, 504, 699, 704],
-    "complex": [101, 199, 200],
+    "multiregime": [101, 199, 200],
 }
 ETS_EXPECTED = {
-    "simple": [48],
+    "mean_shift": [48],
     "sinusoidal": [49],
     "incremental": [85],
     "abrupt": [99, 106, 195],
     "volatility": [103, 122, 195],
     "increasing_amplitude": [199, 201, 204, 501, 504, 507, 699, 700, 704],
-    "complex": [109, 114, 199, 200, 205],
+    "multiregime": [109, 114, 199, 200, 205],
 }
 
 
@@ -131,4 +131,4 @@ def test_cf_none_input_raises():
 def test_cf_fit_is_chainable():
     # fit is a no-op that returns self (detect is self-contained).
     model = HcpCfArima()
-    assert model.fit(CP["simple"]["serie"].to_numpy(dtype=float)) is model
+    assert model.fit(CP["mean_shift"]["serie"].to_numpy(dtype=float)) is model

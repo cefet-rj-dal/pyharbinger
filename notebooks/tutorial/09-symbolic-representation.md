@@ -20,7 +20,7 @@ Numeric series can be discretized into symbolic strings with `TransSax` (SAX) an
 import pandas as pd
 from pyharbinger import Harbinger, TransSax, TransXsax, datasets, har_plot
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 _ = har_plot(Harbinger(), dataset["serie"], event=dataset["event"])
 ```
 

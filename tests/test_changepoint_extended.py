@@ -20,13 +20,13 @@ def _cps(detection):
 # --- HcpCfLr: exact R parity on every example series -------------------------
 
 CF_LR_REFERENCE = {
-    "simple": [],
+    "mean_shift": [],
     "sinusoidal": [],
     "incremental": [104, 185, 200],
     "abrupt": [89, 93, 95, 103],
     "volatility": [131, 140, 145, 156, 161, 168, 193],
     "increasing_amplitude": [700],
-    "complex": [],
+    "multiregime": [],
 }
 
 
@@ -39,13 +39,13 @@ def test_cf_lr_matches_r(name, expected):
 # --- HcpScp: exact R parity on every example series --------------------------
 
 SCP_REFERENCE = {
-    "simple": [50],
+    "mean_shift": [50],
     "sinusoidal": [],
     "incremental": [88, 97, 105, 186],
     "abrupt": [90],
     "volatility": [151, 159, 172, 180, 183],
     "increasing_amplitude": [701],
-    "complex": [112, 121, 131, 140, 150, 160, 170, 180, 193],
+    "multiregime": [112, 121, 131, 140, 150, 160, 170, 180, 193],
 }
 
 
@@ -70,7 +70,7 @@ def test_scp_matches_r(name, expected):
 # offline on those two as well (complex -> [161,179,201,308,392];
 # increasing_amplitude -> [697,752,817,879,943], same _cps convention).
 JOINPOINT_REFERENCE = {
-    "simple": [50],
+    "mean_shift": [50],
     "sinusoidal": [10, 26, 44, 57, 80],
     "incremental": [64, 87, 103, 164, 187],
     "abrupt": [64, 87, 101, 150, 174],

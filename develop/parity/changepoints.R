@@ -43,7 +43,7 @@ for (dname in names(detectors)) {
 }
 
 # Joinpoint on the 5 fast series (O(k * n^2))
-fast_jp <- c("simple", "sinusoidal", "incremental", "abrupt", "volatility")
+fast_jp <- c("mean_shift", "sinusoidal", "incremental", "abrupt", "volatility")
 per_jp <- list()
 f1_jp <- 0
 for (sname in fast_jp) {

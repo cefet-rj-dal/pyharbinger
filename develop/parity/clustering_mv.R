@@ -22,7 +22,7 @@ for (sname in names(examples_anomalies)) {
 
 # 2. HmuPca on simple + contextual stacked as 2-D multivariate DataFrame
 mv_df <- data.frame(
-  x1 = examples_anomalies$simple$serie,
+  x1 = examples_anomalies$point_anomaly$serie,
   x2 = examples_anomalies$contextual$serie
 )
 pca_det <- detect(fit(hmu_pca(), mv_df), mv_df)

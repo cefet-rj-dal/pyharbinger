@@ -8,7 +8,7 @@ Discover recurring motifs while XSAX adapts alphabet resolution and recurrence s
 ```python
 from pyharbinger import Harbinger, HmoXsax, datasets, har_plot
 
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

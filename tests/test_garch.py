@@ -37,7 +37,7 @@ def test_hanr_garch_beats_r_rugarch_gate():
 
 
 def test_hanr_garch_simple_and_attributes():
-    df = ANOMALIES["simple"]
+    df = ANOMALIES["point_anomaly"]
     serie = df["serie"].to_numpy()
     model = HanrGarch().fit(serie)
     det = model.detect(serie)
@@ -70,7 +70,7 @@ def test_hcp_garch_recovers_increasing_amplitude():
 
 
 def test_garch_handles_na_and_constant_series():
-    serie = ANOMALIES["simple"]["serie"].to_numpy().copy()
+    serie = ANOMALIES["point_anomaly"]["serie"].to_numpy().copy()
     serie[4] = np.nan
     det = HanrGarch().detect(serie)
     assert len(det) == len(serie)

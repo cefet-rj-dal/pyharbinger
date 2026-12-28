@@ -30,7 +30,7 @@ class ZScoreTransform:
     def transform(self, x):
         return (np.asarray(x, dtype=float) - self.mean_) / self.std_
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 z = ZScoreTransform().fit(dataset["serie"]).transform(dataset["serie"])
 _ = har_plot(Harbinger(), z, event=dataset["event"])
 ```

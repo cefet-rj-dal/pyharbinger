@@ -123,7 +123,7 @@ The portable example uses the CPU. Set `use_gpu=True` only after
 `pyscamp.gpu_supported()` returns `True`.
 
 ```python
-dataset = datasets.examples_motifs()["simple"]
+dataset = datasets.examples_motifs()["synthetic_motif"]
 model = ScampMotif(window=15, use_gpu=False, threads=2).fit(dataset["serie"])
 detection = model.detect(dataset["serie"])
 

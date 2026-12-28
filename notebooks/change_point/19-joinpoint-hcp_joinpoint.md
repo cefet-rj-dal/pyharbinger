@@ -19,7 +19,7 @@ jupyter:
 ```python
 from pyharbinger import HcpJoinpoint, Harbinger, datasets, har_plot
 
-dataset = datasets.examples_changepoints()["simple"]
+dataset = datasets.examples_changepoints()["mean_shift"]
 serie, event = dataset["serie"], dataset["event"]
 _ = har_plot(Harbinger(), serie, event=event)
 ```

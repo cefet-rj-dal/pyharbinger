@@ -12,7 +12,7 @@ from pyharbinger import (
     datasets,
 )
 
-SIMPLE = datasets.examples_anomalies()["simple"]["serie"].to_numpy(dtype=float)
+SIMPLE = datasets.examples_anomalies()["point_anomaly"]["serie"].to_numpy(dtype=float)
 
 
 def _events(detection):
@@ -23,7 +23,7 @@ def _res_sum(detection):
     return float(np.nansum(np.asarray(detection.attrs["res"], dtype=float)))
 
 
-# Reference values from R harbinger on examples_anomalies$simple (anomaly at 50).
+# Reference values from R harbinger on examples_anomalies$point_anomaly (anomaly at 50).
 R_REFERENCE = {
     HanrFftAmoc: 0.261971,
     HanrFftBinseg: 0.261971,

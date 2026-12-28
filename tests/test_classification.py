@@ -11,8 +11,8 @@ ClaKnn = pytest.importorskip("pydaltoolbox").ClaKnn
 
 
 def _tt_train_test():
-    """Reproduce R's hanc_ml example setup on examples_anomalies$tt."""
-    tt = datasets.examples_anomalies()["tt"]
+    """Reproduce R's hanc_ml example setup on examples_anomalies$train_test."""
+    tt = datasets.examples_anomalies()["train_test"]
     df = pd.DataFrame(
         {
             "serie": tt["serie"].to_numpy(dtype=float),

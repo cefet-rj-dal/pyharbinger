@@ -22,13 +22,13 @@ def _events(detection):
 # R harbinger hanr_wavelet(filter="haar") on examples_anomalies (0-based),
 # verified via Rscript sourcing harbinger base + hanr_wavelet.R (wavelets::modwt).
 R_WAVELET = {
-    "simple": [49],
+    "point_anomaly": [49],
     "contextual": [],
     "trend": [],
     "multiple": [49],
     "sequence": [49],
-    "tt": [11, 37, 49, 100],
-    "tt_warped": [11, 23, 37, 49],
+    "train_test": [11, 37, 49, 100],
+    "train_test_warped": [11, 23, 37, 49],
     "increasing_amplitude": [910, 940, 970],
     "decreasing_amplitude": [205, 209, 233, 268, 291, 294, 329, 391, 422, 428, 492],
     "volatile": [709, 835, 838, 842, 845, 863, 867],
@@ -37,13 +37,13 @@ R_WAVELET = {
 # R harbinger hanr_emd() on examples_anomalies (0-based), verified via Rscript
 # sourcing harbinger base + emd_native.R + hanr_emd.R.
 R_EMD = {
-    "simple": [],
+    "point_anomaly": [],
     "contextual": [],
     "trend": [],
     "multiple": [0],
     "sequence": [],
-    "tt": [0],
-    "tt_warped": [0],
+    "train_test": [0],
+    "train_test_warped": [0],
     "increasing_amplitude": [754, 943, 974],
     "decreasing_amplitude": [0, 66, 209, 270, 285],
     "volatile": [645, 707, 1001],
@@ -52,13 +52,13 @@ R_EMD = {
 # R harbinger hanr_rtad() on examples_anomalies (0-based), verified via Rscript
 # sourcing harbinger base + emd_native.R + hanr_rtad.R (SoftED-F1 sum = 7.7359).
 R_RTAD = {
-    "simple": [49],
+    "point_anomaly": [49],
     "contextual": [49],
     "trend": [0, 49],
     "multiple": [30, 49, 69],
     "sequence": [49, 52],
-    "tt": [11, 23, 49, 90],
-    "tt_warped": [23, 84, 96],
+    "train_test": [11, 23, 49, 90],
+    "train_test_warped": [23, 84, 96],
     "increasing_amplitude": [109, 409, 709],
     "decreasing_amplitude": [0, 109, 209, 610, 709, 993, 998],
     "volatile": [209, 709, 782, 788],
@@ -68,13 +68,13 @@ R_RTAD = {
 # on the 7 short examples_anomalies series. Full 10-series SoftED-F1 sum = 8.1327
 # vs R hanr_remd (hht::CEEMD) = 7.6020.
 REMD_SHORT = {
-    "simple": [49],
+    "point_anomaly": [49],
     "contextual": [49],
     "trend": [49],
     "multiple": [29, 49, 69],
     "sequence": [49],
-    "tt": [11, 23, 38, 50, 89, 100],
-    "tt_warped": [11, 23, 38, 49, 84, 96],
+    "train_test": [11, 23, 38, 50, 89, 100],
+    "train_test_warped": [11, 23, 38, 49, 84, 96],
 }
 
 
@@ -95,7 +95,7 @@ def test_hanr_wavelet_detect_none_raises():
 
 
 def test_hanr_wavelet_other_filter_runs():
-    serie = ANOMALIES["simple"]["serie"].to_numpy()
+    serie = ANOMALIES["point_anomaly"]["serie"].to_numpy()
     det = HanrWavelet(filter="d4").fit(serie).detect(serie)
     assert list(det.columns[:3]) == ["idx", "event", "type"]
 
@@ -112,7 +112,7 @@ def test_hanr_emd_detect_none_raises():
 
 
 def test_hanr_emd_preserves_length_with_na():
-    serie = ANOMALIES["simple"]["serie"].to_numpy().copy()
+    serie = ANOMALIES["point_anomaly"]["serie"].to_numpy().copy()
     serie[5] = np.nan
     det = HanrEmd().fit(serie).detect(serie)
     assert len(det) == len(serie)
@@ -131,11 +131,11 @@ def test_hanr_rtad_detect_none_raises():
 
 
 def test_hanr_rtad_custom_sigma_runs():
-    serie = ANOMALIES["simple"]["serie"].to_numpy()
+    serie = ANOMALIES["point_anomaly"]["serie"].to_numpy()
     det = HanrRtad(sigma=lambda seg: float(np.std(seg, ddof=1)) if len(seg) > 1 else 0.0).detect(
         serie
     )
-    assert _events(det) == R_RTAD["simple"]
+    assert _events(det) == R_RTAD["point_anomaly"]
 
 
 @pytest.mark.parametrize("name", list(REMD_SHORT))
@@ -158,7 +158,7 @@ def test_hanr_remd_detect_none_raises():
 
 
 def test_hanr_remd_preserves_length_with_na():
-    serie = ANOMALIES["simple"]["serie"].to_numpy().copy()
+    serie = ANOMALIES["point_anomaly"]["serie"].to_numpy().copy()
     serie[3] = np.nan
     det = HanrRemd().fit(serie).detect(serie)
     assert len(det) == len(serie)

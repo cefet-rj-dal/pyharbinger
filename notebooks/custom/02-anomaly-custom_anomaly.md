@@ -31,7 +31,7 @@ class ZScoreAnomaly(Harbinger):
         z = np.abs((x - np.mean(x)) / (np.std(x) or 1.0))
         return self._restore_refs(anomalies=z > self.threshold, res=z)
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 model = ZScoreAnomaly(threshold=2.5).fit(dataset["serie"])
 detection = model.detect(dataset["serie"])
 print(detection[detection["event"]])

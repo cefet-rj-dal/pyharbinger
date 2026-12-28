@@ -12,13 +12,13 @@ col = datasets.examples_anomalies()
 print("Available series:", list(col.keys()))
 ```
 
-    Available series: ['simple', 'contextual', 'trend', 'multiple', 'sequence', 'tt', 'tt_warped', 'increasing_amplitude', 'decreasing_amplitude', 'volatile']
+    Available series: ['point_anomaly', 'contextual', 'trend', 'multiple', 'sequence', 'train_test', 'train_test_warped', 'increasing_amplitude', 'decreasing_amplitude', 'volatile']
 
 
 
 ```python
 model = Harbinger()
-for name in ("simple", "contextual", "trend", "multiple"):
+for name in ("point_anomaly", "contextual", "trend", "multiple"):
     df = col[name]
     det = model.fit(df["serie"]).detect(df["serie"])
     _ = har_plot(model, df["serie"], det, df["event"])

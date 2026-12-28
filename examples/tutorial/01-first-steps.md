@@ -8,7 +8,7 @@ This tutorial introduces the basic `pyharbinger` Experiment Line workflow (`fit 
 ```python
 from pyharbinger import Harbinger, datasets, har_plot
 
-dataset = datasets.examples_anomalies()["simple"]
+dataset = datasets.examples_anomalies()["point_anomaly"]
 dataset.head()
 ```
 

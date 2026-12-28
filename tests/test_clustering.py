@@ -7,7 +7,7 @@ import pytest
 from pyharbinger import HanctDtw, HanctKmeans, datasets
 
 ANOMALIES = datasets.examples_anomalies()
-SIMPLE = ANOMALIES["simple"]["serie"].to_numpy()
+SIMPLE = ANOMALIES["point_anomaly"]["serie"].to_numpy()
 
 
 def _events(detection):
@@ -25,7 +25,7 @@ def test_kmeans_default_centers():
 
 
 def test_kmeans_flags_anomaly_like_r():
-    # Matches R hanct_kmeans on examples_anomalies$simple (anomaly at 50).
+    # Matches R hanct_kmeans on examples_anomalies$point_anomaly (anomaly at 50).
     det = HanctKmeans(random_state=0).fit(SIMPLE).detect(SIMPLE)
     assert _events(det) == [50]
 
@@ -51,22 +51,22 @@ def test_kmeans_warmup_not_flagged_for_seq_gt_1():
 # --- HanctDtw (native DTW + DBA, exact parity with R dtw_native.R) ----------
 
 R_DTW_SEQ1 = {
-    "simple": [49],
+    "point_anomaly": [49],
     "contextual": [],
     "trend": [],
     "multiple": [49],
     "sequence": [49],
-    "tt": [11, 37, 49, 89, 100],
-    "tt_warped": [11, 23, 37, 49],
+    "train_test": [11, 37, 49, 89, 100],
+    "train_test_warped": [11, 23, 37, 49],
     "increasing_amplitude": [878, 939, 971, 1000],
     "decreasing_amplitude": [209, 391],
 }
 
 R_DTW_SEQ4 = {
-    "simple": [],
+    "point_anomaly": [],
     "multiple": [69],
     "sequence": [51],
-    "tt_warped": [96],
+    "train_test_warped": [96],
     "increasing_amplitude": [709, 880, 940, 973],
     "decreasing_amplitude": [209, 394, 479],
 }
